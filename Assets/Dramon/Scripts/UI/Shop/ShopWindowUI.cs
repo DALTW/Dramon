@@ -105,6 +105,7 @@ namespace Dramon
         void Update()
         {
             if (!IsOpen || !closeWithEscape) return;
+            if (PauseInput.HandledThisFrame || PauseState.IsPaused) return; // ESC를 일시정지 메뉴가 썼으면 상점은 그대로
 #if ENABLE_INPUT_SYSTEM
             var keyboard = Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
