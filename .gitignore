@@ -54,3 +54,9 @@ Thumbs.db
 
 # Local leftovers (not part of the project)
 /_old_minesweeper/
+
+# 사운드 원본·작업 중간 파일 (Unity가 불러오지 않게 Assets 밖)
+/_AudioRaw/
+
+# 파이썬 캐시 (Tools/AudioGen)
+__pycache__/

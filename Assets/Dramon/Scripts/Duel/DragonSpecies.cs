@@ -82,6 +82,8 @@ namespace Dramon
         [SerializeField] NestSpriteSet nestSprites;
         [Tooltip("등장할 때 울음소리 (비워 두면 생략)")]
         [SerializeField] AudioClip cry;
+        [Tooltip("숨결 공격 소리 (SFX_Breath_종이름, 비워 두면 생략)")]
+        [SerializeField] AudioClip breathSound;
 
         [Header("결투 둥지")]
         [Tooltip("결투 화면 배경. 비워 두면 기본 배경(BattleBG_ForestNight)을 써요")]
@@ -147,6 +149,7 @@ namespace Dramon
         public Sprite FieldSleepingGlow => fieldSleepingGlow;
         public NestSpriteSet NestSprites => nestSprites;
         public AudioClip Cry => cry;
+        public AudioClip BreathSound => breathSound;
         public Sprite DuelBackground => duelBackground;
         public bool UseStandPoints => useStandPoints;
         public Vector2 DragonStandPoint => dragonStandPoint;

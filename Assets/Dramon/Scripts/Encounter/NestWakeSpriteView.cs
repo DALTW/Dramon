@@ -18,9 +18,13 @@ namespace Dramon
 
         void Awake() => Hide();
 
+        /// <summary>깨어나는 드래곤이 보일 때 (소리 연결용)</summary>
+        public event System.Action Shown;
+
         public void Show(Sprite sprite, Vector3 nestWorldPosition)
         {
             if (spriteRenderer == null || sprite == null) return;
+            Shown?.Invoke();
             transform.position = nestWorldPosition + offset;
             transform.localScale = Vector3.one * scale;
             spriteRenderer.sprite = sprite;

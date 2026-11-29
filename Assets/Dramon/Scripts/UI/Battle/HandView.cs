@@ -161,12 +161,16 @@ namespace Dramon
             }
         }
 
+        /// <summary>마우스가 카드에 올라갔을 때 (소리 연결용)</summary>
+        public event System.Action CardHovered;
+
         // ── CardView가 부름 ─────────────────────
         public void OnCardHover(CardView v, bool enter)
         {
             if (dragging != null) return;
             if (enter)
             {
+                CardHovered?.Invoke();
                 hovered = v;
                 v.transform.SetAsLastSibling(); // 다른 카드 위로
                 if (playerTurn != null && playerTurn.IsActive) v.SetPlayable(playerTurn.CanPlay(v.Card));

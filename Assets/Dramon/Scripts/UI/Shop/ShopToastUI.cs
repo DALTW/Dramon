@@ -89,7 +89,9 @@ namespace Dramon
                 ShopFeedbackKind.Buy => buySound,
                 _ => failSound,
             };
-            if (clip != null) audioSource.PlayOneShot(clip);
+            if (clip == null) return;
+            audioSource.PlayOneShot(clip);
+            SoundPlayLog.Report(clip.name);
         }
     }
 }

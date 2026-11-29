@@ -20,11 +20,15 @@ namespace Dramon
         public int Get(StatusType type) => values.TryGetValue(type, out var v) ? v : 0;
         public bool Has(StatusType type) => Get(type) > 0;
 
+        /// <summary>상태 효과가 걸렸을 때 (종류, 양) — 소리 연결용</summary>
+        public event Action<StatusType, int> Added;
+
         public void Add(StatusType type, int amount)
         {
             if (type == StatusType.None || amount <= 0) return;
             values[type] = Get(type) + amount;
             Notify();
+            Added?.Invoke(type, amount);
         }
 
         /// <summary>amount만큼 줄인다 (0 아래로는 안 내려감)</summary>

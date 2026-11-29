@@ -44,7 +44,8 @@ MonoBehaviour:
   fieldSleeping: {fileID: 21300000, guid: b225c2130feaa7263202246a32568af3, type: 3}
   fieldSleepingGlow: {fileID: 21300000, guid: 3e3a579a32f71b519a76303f3ecfaf32, type: 3}
   nestSprites: {fileID: 11400000, guid: 5c558a44d3d7dcf4daa411dda9e7b7c3, type: 2}
-  cry: {fileID: 0}
+  cry: {fileID: 8300000, guid: 74aa195ff35c325438455ddb27e8b5f4, type: 3}
+  breathSound: {fileID: 8300000, guid: e5ae8ffe13189a941ab93f3f22c006d6, type: 3}
   duelBackground: {fileID: 21300000, guid: 2941f9d7ef4a927468a599866b714d1e, type: 3}
   useStandPoints: 1
   dragonStandPoint: {x: 0.7, y: 0.485}

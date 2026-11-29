@@ -101,6 +101,8 @@ namespace Dramon
         /// <summary>굴에 맞게 놓인 레몬 수</summary>
         public int LemonCount { get; private set; }
         /// <summary>둥지가 아닌 칸이 모두 밝혀졌는지</summary>
+        /// <summary>지금까지 연 안전한 칸 수 (소리 등에서 한 번에 몇 칸 열렸는지 셀 때)</summary>
+        public int RevealedSafeCount => revealedSafeCount;
         public bool AllSafeRevealed => nestsPlaced && revealedSafeCount >= states.Count - nestTotal;
         public int NestCount => nestsPlaced ? nestTotal : Mathf.Clamp(nestPlacer.NestCount, 1, Mathf.Max(1, states.Count - 1));
         /// <summary>남은 둥지 수 = 전체 둥지 - 경고 표식 - 이미 처리된(봉인·결투) 둥지</summary>

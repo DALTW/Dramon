@@ -21,9 +21,13 @@ namespace Dramon
         void Awake() => Clear();
 
         /// <summary>count번 번쩍인다. 한 번 = 밝아지기(halfDuration) + 어두워지기(halfDuration).</summary>
+        /// <summary>번쩍이기 시작할 때 (소리 연결용)</summary>
+        public event System.Action Flashed;
+
         public IEnumerator Flash(int count, float halfDuration)
         {
             if (image == null) yield break;
+            Flashed?.Invoke();
             image.enabled = true;
             for (int i = 0; i < count; i++)
             {

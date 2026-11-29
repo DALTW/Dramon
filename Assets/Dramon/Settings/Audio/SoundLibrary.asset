@@ -1,0 +1,600 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d09ead7cb2ae47a8287e90f43bebb, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.SoundLibrary
+  entries:
+  - key: BGM_Title
+    clips:
+    - {fileID: 8300000, guid: f941ef4b202e6704ab35873a96cd28e3, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: BGM_Forest_Marking
+    clips:
+    - {fileID: 8300000, guid: 0936567b7ae4ec242b87b33da0d05e60, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: BGM_Forest_Hunt
+    clips:
+    - {fileID: 8300000, guid: 6edbd0ace9a00264a82bc9fdfaf93331, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: BGM_Duel
+    clips:
+    - {fileID: 8300000, guid: 4c60b84e4e31dee4396d55f461b0fb9c, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: BGM_Boss
+    clips:
+    - {fileID: 8300000, guid: ffb29ceccefd5724d9f37ae7b82edd34, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: BGM_Ending
+    clips:
+    - {fileID: 8300000, guid: 0b0b314745f01ab46a760eed317dd52c, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: Jingle_DuelWin
+    clips:
+    - {fileID: 8300000, guid: 1ec860ee665a8ec45a0c429b56372071, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: Jingle_StageClear
+    clips:
+    - {fileID: 8300000, guid: cf81c2542fd7db24c9b284a543778d9b, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: Jingle_GameOver
+    clips:
+    - {fileID: 8300000, guid: f1a7273010d11994abcfe8b22a27ed06, type: 3}
+    volume: 0.8
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -399194693025593076, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: AMB_ForestNight
+    clips:
+    - {fileID: 8300000, guid: 7ea8c4e23a632364887610917dfa4aa5, type: 3}
+    volume: 0.6
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: -902088835509340854, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Tile_Open
+    clips:
+    - {fileID: 8300000, guid: 5ab3ba11292f3fc47a902b37ce88adbd, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.04
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Tile_OpenChain
+    clips:
+    - {fileID: 8300000, guid: ef0be3523828d834aaff71ba1570d990, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Lemon_Place
+    clips:
+    - {fileID: 8300000, guid: 2c76b72b1ccce1d47af74696f70fe34f, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 3
+    playWhilePaused: 0
+  - key: SFX_Lemon_Remove
+    clips:
+    - {fileID: 8300000, guid: 930d979f7058c0341b4186cf9969d16e, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 3
+    playWhilePaused: 0
+  - key: SFX_Lemon_Wrong
+    clips:
+    - {fileID: 8300000, guid: 6f55addaf4f3c5b4f89d56b21d6a16fb, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Marking_Complete
+    clips:
+    - {fileID: 8300000, guid: 8ca99eb2d41a27449a3278ed53f7ff02, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Tool_Switch
+    clips:
+    - {fileID: 8300000, guid: 4299fe6acf40ff84ab0180caaf3d9c10, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Nest_HoverGlow
+    clips:
+    - {fileID: 8300000, guid: bdf3a802236d81a42930da7b20f678bb, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Nest_Enter
+    clips:
+    - {fileID: 8300000, guid: 8338495a4c5d24a4aae96e145d2b229f, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Encounter_Flash
+    clips:
+    - {fileID: 8300000, guid: 91829e0a07aada04588562a93fd7bc70, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Encounter_Wipe
+    clips:
+    - {fileID: 8300000, guid: efd7029d63430344ebd0947df0255046, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Nest_Rumble
+    clips:
+    - {fileID: 8300000, guid: 8f4e5d909ff124c44936a63bec22716b, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Card_Draw
+    clips:
+    - {fileID: 8300000, guid: 726d7c41168dd3b4b8eb5ddccc4c51d6, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.06
+    maxConcurrent: 3
+    playWhilePaused: 0
+  - key: SFX_Card_Shuffle
+    clips:
+    - {fileID: 8300000, guid: 5d53fc81aa699744e82c661b2f1a77dd, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Card_Hover
+    clips:
+    - {fileID: 8300000, guid: dc4f698226a7b0144905e0d7a7e3cae4, type: 3}
+    volume: 0.6
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Card_Play
+    clips:
+    - {fileID: 8300000, guid: 2e1a086a3ae86fc479bbfd632dcbcf16, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 3
+    playWhilePaused: 0
+  - key: SFX_Card_NoEnergy
+    clips:
+    - {fileID: 8300000, guid: 21bedbd7ff35b5549911022281e89f8e, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Turn_Start
+    clips:
+    - {fileID: 8300000, guid: 0b50a7382cf93874fad4564e03bae058, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Turn_End
+    clips:
+    - {fileID: 8300000, guid: c7208026ec01d2b4dbcfb5c827e72ddb, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Hero_Slash
+    clips:
+    - {fileID: 8300000, guid: 55ad5fa914807d840b913c3e5aa981ab, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_Block
+    clips:
+    - {fileID: 8300000, guid: 78db52a1379be9f4da114de27804ce51, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_Roll
+    clips:
+    - {fileID: 8300000, guid: e839b9665c8c3994e98d5afabb5dee70, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_LemonThrow
+    clips:
+    - {fileID: 8300000, guid: ed84e640b5e63ac4895f6d4f98e15ca6, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_LemonSqueeze
+    clips:
+    - {fileID: 8300000, guid: 10e1774598672a84e92cd1b5fbeed448, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_Herb
+    clips:
+    - {fileID: 8300000, guid: d99288a55fe2e7f4298d68fd1fc9867b, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_Hit
+    clips:
+    - {fileID: 8300000, guid: 33f0a7f3651d50747ba7b91a5f8d804f, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Hero_Defeat
+    clips:
+    - {fileID: 8300000, guid: d737be254d85d7e47a71326406fd70ca, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.5
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Hit_Dragon
+    clips:
+    - {fileID: 8300000, guid: 6a3d8a8171124604a92995464d8324b5, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 3
+    playWhilePaused: 0
+  - key: SFX_Block_Absorb
+    clips:
+    - {fileID: 8300000, guid: adfd2f7903dbe184692306d8064a1a94, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Heal
+    clips:
+    - {fileID: 8300000, guid: 99d25cb81aed77b4c8ec1024063b722f, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Dragon_Claw
+    clips:
+    - {fileID: 8300000, guid: 1a4f9ee4ae23e964d8f29f23fdb2400d, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Dragon_Defend
+    clips:
+    - {fileID: 8300000, guid: 960c6df2dd2e2fe41a8d14bfec8b39c7, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Dragon_Heal
+    clips:
+    - {fileID: 8300000, guid: c5c0470e88adc974ea63cf503e675139, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Dragon_Buff
+    clips:
+    - {fileID: 8300000, guid: 230ad786990e1d140895d709abae8b4a, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Dragon_Defeat
+    clips:
+    - {fileID: 8300000, guid: 16075537612441740b1898dbad6dec34, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.5
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Sour
+    clips:
+    - {fileID: 8300000, guid: 9710940e8ac61ee43bba04e4f0aa05ae, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Burn
+    clips:
+    - {fileID: 8300000, guid: fcddbf514e48dfe4489573afece17ac0, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Poison
+    clips:
+    - {fileID: 8300000, guid: 8a1f58e581253ce40ab910a079ae6fbe, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Shock
+    clips:
+    - {fileID: 8300000, guid: 7898ac2a1ff811a43a673c279eefe490, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Frozen
+    clips:
+    - {fileID: 8300000, guid: 1f596ae28fd170845af5188f6563451f, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Drenched
+    clips:
+    - {fileID: 8300000, guid: 168b5d36b308bb94f86d04f40aaad93b, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Fear
+    clips:
+    - {fileID: 8300000, guid: 200b406cbf9d7084fac2fc8b88e190a3, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Status_Bleed
+    clips:
+    - {fileID: 8300000, guid: fa69dbc86a1f2d54585a3b193b418552, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Loot_Drop
+    clips:
+    - {fileID: 8300000, guid: 48f2fb926e42ca7469cfd89bd582577a, type: 3}
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.3
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Boss_Appear
+    clips:
+    - {fileID: 8300000, guid: 4221f97c2e47984478499b65f395aaac, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.5
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Boss_Rage
+    clips:
+    - {fileID: 8300000, guid: b5b6daf62ea1e794d875ae645c4bccb5, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 1404973524152495132, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.5
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Shop_Open
+    clips:
+    - {fileID: 8300000, guid: c6a51ba7b85c21e46a9accf4be0310f8, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_Shop_Coin
+    clips:
+    - {fileID: 8300000, guid: 22e1e3693de6edc44a8b8aebeb2c5f0c, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 2
+    playWhilePaused: 0
+  - key: SFX_Shop_RemoveCard
+    clips:
+    - {fileID: 8300000, guid: e538c9b8fdd892a4eb7c174147fa6e63, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.2
+    maxConcurrent: 1
+    playWhilePaused: 0
+  - key: SFX_UI_Click
+    clips:
+    - {fileID: 8300000, guid: 1d19bd1d956956548b692987e865c8d2, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.03
+    maxConcurrent: 2
+    playWhilePaused: 1
+  - key: SFX_UI_Hover
+    clips:
+    - {fileID: 8300000, guid: 336f7820f4e074044ba76f9c06a4e693, type: 3}
+    volume: 0.5
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.05
+    maxConcurrent: 1
+    playWhilePaused: 1
+  - key: SFX_UI_PauseOpen
+    clips:
+    - {fileID: 8300000, guid: 44c7c26e9fa6f0d4da3db14d49108ade, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 1
+  - key: SFX_UI_PauseClose
+    clips:
+    - {fileID: 8300000, guid: df50a120578ba4847bf2dec95d82bbfc, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 1
+  - key: SFX_UI_Confirm
+    clips:
+    - {fileID: 8300000, guid: 9301defc35fa76c40873ea6eb994f7eb, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.1
+    maxConcurrent: 1
+    playWhilePaused: 1
+  - key: SFX_UI_Unlock
+    clips:
+    - {fileID: 8300000, guid: d81a58cc33199e143a8141973ad658a5, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    group: {fileID: 6640903928624176968, guid: a55e59862073a4545861335c45ecc51e, type: 2}
+    minInterval: 0.5
+    maxConcurrent: 1
+    playWhilePaused: 1

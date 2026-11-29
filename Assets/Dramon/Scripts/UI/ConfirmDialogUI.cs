@@ -47,11 +47,15 @@ namespace Dramon
             transform.SetAsLastSibling(); // 메뉴 창 위에
         }
 
+        /// <summary>[예]를 눌렀을 때 (소리 연결용)</summary>
+        public event Action Confirmed;
+
         /// <summary>[예] 버튼</summary>
         public void Confirm()
         {
             var action = onYes;
             Hide();
+            Confirmed?.Invoke();
             action?.Invoke();
         }
 

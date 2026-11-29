@@ -1,0 +1,106 @@
+{
+ "Jingle_DuelWin": {
+  "file": "BGM/Jingle_DuelWin.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 jingle_duelwin() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "150 BPM · C장조 · 약 3.5초 · 금관 팡파레 + 칩튠 아르페지오; 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 3.47
+ },
+ "Jingle_StageClear": {
+  "file": "BGM/Jingle_StageClear.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 jingle_stageclear() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "140 BPM · F장조 · 약 4.5초 · 올라가는 선율 + 반짝이는 종; 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 4.9
+ },
+ "Jingle_GameOver": {
+  "file": "BGM/Jingle_GameOver.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 jingle_gameover() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "84 BPM · A단조 · 약 4.5초 · 천천히 내려가는 오르골·플루트 선율 + 현악; 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 4.9
+ },
+ "BGM_Title": {
+  "file": "BGM/BGM_Title.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_title() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "90 BPM · D단조→F장조 · 24마디 루프 · 하프 아르페지오 + 플루트 선율 + 현악 패드 + 종; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 64.0
+ },
+ "BGM_Forest_Marking": {
+  "file": "BGM/BGM_Forest_Marking.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_marking() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "95 BPM · E단조 · 36마디 루프 · 마림바 반복음 + 뜯는 현 선율 + 피치카토 베이스 + 셰이커; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 90.95
+ },
+ "BGM_Forest_Hunt": {
+  "file": "BGM/BGM_Forest_Hunt.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_hunt() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "110 BPM · G장조/E단조 · 40마디 루프 · 행진 드럼 + 플루트 주선율 + 금관 + 칩튠 반주; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 87.27
+ },
+ "BGM_Duel": {
+  "file": "BGM/BGM_Duel.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_duel() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "140 BPM · A단조 · 52마디 루프 · 16분음표 칩튠 아르페지오 + 사각파 리드 + 금관 + 빠른 드럼; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 89.14
+ },
+ "BGM_Boss": {
+  "file": "BGM/BGM_Boss.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_boss() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "150 BPM · C단조 · 76마디 루프 · 무거운 드럼·타이코 + 가사 없는 합창 + 칩튠 리드 + 금관; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 121.6
+ },
+ "BGM_Ending": {
+  "file": "BGM/BGM_Ending.ogg",
+  "method": "합성",
+  "how": "Tools/AudioGen/bgm_songs.py 의 bgm_ending() — 직접 작곡한 음표 데이터 + 직접 만든 합성기(musickit.py)",
+  "mods": "76 BPM · G장조 · 24마디 루프 · 따뜻한 현악(패드·선율·베이스) + 오르골 선율 + 새벽 종; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [],
+  "synth": [],
+  "dur": 75.79
+ },
+ "AMB_ForestNight": {
+  "file": "BGM/AMB_ForestNight.ogg",
+  "method": "가공",
+  "how": "Tools/AudioGen/bgm_songs.py 의 amb_forest_night()",
+  "mods": "60초 루프 · CC0 바람 루프(피치를 바꿔 이어 붙임) + 합성 돌풍·나뭇잎 바스락 + 합성 귀뚜라미 3마리 + 먼 부엉이(합성), 음악 없음; 끝과 처음이 이어지는 루프(끝 울림을 앞에 겹쳐 이음새 없앰); 크기 맞춤(최대 -1 dBFS), 44.1kHz 스테레오 ogg",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   }
+  ],
+  "synth": [
+   "돌풍(필터 잡음)",
+   "나뭇잎 바스락(잡음 알갱이)",
+   "귀뚜라미(사인 펄스)",
+   "부엉이(사인+숨소리)"
+  ],
+  "dur": 60.0
+ }
+}

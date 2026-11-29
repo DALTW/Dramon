@@ -116,6 +116,11 @@ namespace Dramon
         /// 공격 피해: 방어로 먼저 막고 남은 만큼 체력에서 뺀다. blockIgnoreRatio = 방어를 무시하는 비율 (0.5면 방어의 절반만 계산).
         /// 막은 양, 체력 피해를 돌려준다.
         /// </summary>
+        /// <summary>공격을 받았을 때 (막은 양, 체력 피해) — 소리 연결용</summary>
+        public event Action<int, int> Damaged;
+        /// <summary>체력을 회복했을 때 (회복량) — 소리 연결용</summary>
+        public event Action<int> Healed;
+
         public (int blocked, int lost) TakeAttack(int amount, float blockIgnoreRatio = 0f)
         {
             if (amount <= 0) return (0, 0);
@@ -124,6 +129,7 @@ namespace Dramon
             Block -= blocked;
             int lost = LoseHealth(amount - blocked);
             Changed?.Invoke();
+            Damaged?.Invoke(blocked, lost);
             return (blocked, lost);
         }
 
@@ -141,6 +147,7 @@ namespace Dramon
             int before = Health;
             Health = Mathf.Min(MaxHealth, Health + amount);
             Changed?.Invoke();
+            if (Health > before) Healed?.Invoke(Health - before);
             return Health - before;
         }
 

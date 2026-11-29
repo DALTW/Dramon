@@ -30,6 +30,9 @@ namespace Dramon
             if (phaseController != null) phaseController.PhaseChanged -= HandlePhaseChanged;
         }
 
+        /// <summary>레몬을 놓았을 때 (칸, 굴에 맞게 놓았는지)</summary>
+        public event System.Action<Vector2Int, bool> Placed;
+
         /// <summary>칸에 레몬을 놓는다. 첫 칸을 열기 전에는 동작하지 않는다 (첫 클릭 안전 규칙).</summary>
         public void Place(Vector2Int pos)
         {
@@ -37,6 +40,8 @@ namespace Dramon
             if (limitToNestCount && nestMarkCounter != null && nestMarkCounter.NestsLeft <= 0) return;
 
             var result = board.PlaceLemon(pos);
+            if (result == ForestBoard.LemonPlacement.OnNest) Placed?.Invoke(pos, true);
+            else if (result == ForestBoard.LemonPlacement.OnSafeTile) Placed?.Invoke(pos, false);
             if (result == ForestBoard.LemonPlacement.OnSafeTile && phaseController != null)
                 phaseController.TriggerGameOver(GameOverReason.WrongLemon);
         }

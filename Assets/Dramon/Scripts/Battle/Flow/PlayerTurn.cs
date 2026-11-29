@@ -32,6 +32,14 @@ namespace Dramon
 
         /// <summary>카드를 냈을 때</summary>
         public event Action<CardInstance, CardEffectResolver.Result> CardPlayed;
+        /// <summary>카드를 뽑았을 때 (손패에 들어온 장수)</summary>
+        public event Action<int> CardsDrawn;
+        /// <summary>에너지가 모자라 카드를 못 냈을 때</summary>
+        public event Action<CardInstance> PlayRejected;
+        /// <summary>내 턴이 시작됐을 때 (카드를 다 뽑은 뒤)</summary>
+        public event Action TurnStarted;
+        /// <summary>내 턴이 끝났을 때</summary>
+        public event Action TurnEnded;
 
         /// <summary>결투 시작: 지속 효과 초기화</summary>
         public void ResetForDuel()
@@ -60,6 +68,7 @@ namespace Dramon
             }
             Draw(Mathf.Max(0, draw - drawPenalty));
             IsActive = true;
+            TurnStarted?.Invoke();
         }
 
         /// <summary>n장 뽑는다 (뽑을 더미가 비면 버린 더미를 섞어서). 손패가 가득이면 버린 더미로. 실제로 손패에 들어온 장수를 돌려준다</summary>
@@ -74,6 +83,7 @@ namespace Dramon
                 if (hand.IsFull) discardPile.Add(card);
                 else { hand.Add(card); drawn++; }
             }
+            if (drawn > 0) CardsDrawn?.Invoke(drawn);
             return drawn;
         }
 
@@ -86,7 +96,12 @@ namespace Dramon
         /// <summary>카드를 낸다. 성공하면 true</summary>
         public bool TryPlay(CardInstance card)
         {
-            if (!CanPlay(card)) return false;
+            if (!CanPlay(card))
+            {
+                if (IsActive && card != null && card.Data != null && stats != null && Contains(card) && stats.Energy < CostOf(card))
+                    PlayRejected?.Invoke(card);
+                return false;
+            }
             stats.TrySpendEnergy(CostOf(card));
             hand.Remove(card);
             if (motions != null) motions.PlayCard(card.Data);
@@ -104,6 +119,7 @@ namespace Dramon
         {
             IsActive = false;
             foreach (var c in hand.TakeAll()) discardPile.Add(c);
+            TurnEnded?.Invoke();
         }
 
         /// <summary>결투가 끝나 멈춤</summary>

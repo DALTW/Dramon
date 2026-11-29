@@ -46,6 +46,9 @@ namespace Dramon
         }
 
         /// <summary>공격 피해: 방어로 먼저 막고 남은 만큼 체력에서 뺀다. (막은 양, 체력 피해)</summary>
+        /// <summary>공격을 받았을 때 (막은 양, 체력 피해) — 소리 연결용</summary>
+        public event Action<int, int> Damaged;
+
         public (int blocked, int lost) TakeAttack(int amount)
         {
             if (amount <= 0 || health == null) return (0, 0);
@@ -53,6 +56,7 @@ namespace Dramon
             Block -= blocked;
             int lost = LoseHealth(amount - blocked);
             Changed?.Invoke();
+            Damaged?.Invoke(blocked, lost);
             return (blocked, lost);
         }
 

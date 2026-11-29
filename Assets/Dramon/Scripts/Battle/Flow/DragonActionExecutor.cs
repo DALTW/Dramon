@@ -60,9 +60,13 @@ namespace Dramon
             return v;
         }
 
+        /// <summary>드래곤이 행동을 시작할 때 (종, 행동) — 소리 연결용</summary>
+        public event System.Action<DragonSpecies, DragonActionData> ActionStarted;
+
         public IEnumerator Execute(DragonSpecies species, DragonActionData action)
         {
             if (action == null) yield break;
+            ActionStarted?.Invoke(species, action);
             string dragonName = species != null ? species.DisplayName : "드래곤";
             switch (action.Type)
             {

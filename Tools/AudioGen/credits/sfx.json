@@ -1,0 +1,2245 @@
+{
+ "SFX_Tile_Open": {
+  "file": "SFX/Forest/SFX_Tile_Open.wav",
+  "method": "가공",
+  "mods": "풀 밟는 소리 앞 0.22초만 사용, 저음 깎음(200Hz)",
+  "sources": [
+   {
+    "file": "footstep_grass_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.125,
+  "peak": -2.98,
+  "rms": -20.2
+ },
+ "SFX_Tile_OpenChain": {
+  "file": "SFX/Forest/SFX_Tile_OpenChain.wav",
+  "method": "가공",
+  "mods": "풀 소리 4개를 0.11초 간격으로 겹침, 뒤로 갈수록 피치 올림(+6%씩), 저음 깎음",
+  "sources": [
+   {
+    "file": "footstep_grass_001.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "footstep_grass_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "footstep_grass_003.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "footstep_grass_004.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.428,
+  "peak": -4.24,
+  "rms": -20.6
+ },
+ "SFX_Lemon_Place": {
+  "file": "SFX/Forest/SFX_Lemon_Place.wav",
+  "method": "가공",
+  "mods": "피치 +10%(밝게), 0.3초로 자름",
+  "sources": [
+   {
+    "file": "squishpop.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.157,
+  "peak": -7.75,
+  "rms": -22.8
+ },
+ "SFX_Lemon_Wrong": {
+  "file": "SFX/Forest/SFX_Lemon_Wrong.wav",
+  "method": "가공",
+  "mods": "오답 버즈 2번(두 번째 피치 -10%) + 으르렁 피치 -18%·저역 통과, 겹침",
+  "sources": [
+   {
+    "file": "error_008.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   },
+   {
+    "file": "troll_01.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   }
+  ],
+  "synth": [],
+  "dur": 1.0,
+  "peak": -3.61,
+  "rms": -20.0
+ },
+ "SFX_Marking_Complete": {
+  "file": "SFX/Forest/SFX_Marking_Complete.wav",
+  "method": "가공",
+  "mods": "파워업 소리 + 합성 반짝임(0.55초부터)",
+  "sources": [
+   {
+    "file": "powerUp1.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 1.022,
+  "peak": -10.28,
+  "rms": -22.4
+ },
+ "SFX_Nest_Enter": {
+  "file": "SFX/Forest/SFX_Nest_Enter.wav",
+  "method": "가공",
+  "mods": "금속 톡 + 바위 굴러감(피치 -30%·저역 통과) + 합성 땅울림",
+  "sources": [
+   {
+    "file": "impactMetal_light_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "bfh1_rock_falling_02.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 0.81,
+  "peak": -3.3,
+  "rms": -19.1
+ },
+ "SFX_Encounter_Flash": {
+  "file": "SFX/Encounter/SFX_Encounter_Flash.wav",
+  "method": "가공",
+  "mods": "주먹 타격 피치 -20% + 잽 소리 앞 0.45초(저음 깎음) + 합성 번쩍임 노이즈",
+  "sources": [
+   {
+    "file": "impactPunch_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "zap1.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [
+   "번쩍임(고역 노이즈)"
+  ],
+  "dur": 0.5,
+  "peak": -3.48,
+  "rms": -16.1
+ },
+ "SFX_Encounter_Wipe": {
+  "file": "SFX/Encounter/SFX_Encounter_Wipe.wav",
+  "method": "가공",
+  "mods": "바람 소리 중 가장 큰 0.5초를 부풀었다 줄게(엔벨로프) + 휙 소리 2개 피치 -30%/-20%",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "swish-9.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "swish-6.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "synth": [],
+  "dur": 0.5,
+  "peak": -6.64,
+  "rms": -17.2
+ },
+ "SFX_Nest_Rumble": {
+  "file": "SFX/Encounter/SFX_Nest_Rumble.wav",
+  "method": "가공",
+  "mods": "합성 땅울림 + 바위 떨어짐 2개·바위 깨짐 겹침(하나는 피치 -20%), 튀는 부분 눌러 줌",
+  "sources": [
+   {
+    "file": "bfh1_rock_falling_01.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_breaking_01.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_falling_03.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 1.25,
+  "peak": -1.1,
+  "rms": -14.4
+ },
+ "Cry_Ember": {
+  "file": "SFX/Dragon/Cry_Ember.wav",
+  "method": "가공",
+  "mods": "포효 피치 -10%·6kHz 위 깎음 + 불붙는 소리 + 불 소리 가장 큰 구간(2kHz 위만, 타닥거림)",
+  "sources": [
+   {
+    "file": "roar_05.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   },
+   {
+    "file": "flame_0.ogg",
+    "id": "B10",
+    "title": "Catching fire",
+    "author": "themightyglider",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/78908"
+   },
+   {
+    "file": "fire_sound_effect_0.mp3",
+    "id": "B9",
+    "title": "Synthesized Fire Sound Effect",
+    "author": "Spring Spring",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/synthesized-fire-sound-effect"
+   }
+  ],
+  "synth": [],
+  "dur": 1.279,
+  "peak": -1.1,
+  "rms": -15.2
+ },
+ "Cry_Forest": {
+  "file": "SFX/Dragon/Cry_Forest.wav",
+  "method": "가공",
+  "mods": "괴물 울음 피치 -20%·2.5kHz 위 깎음(깊고 나무 같은 느낌)·숲 에코 + 옷 스침·풀 소리(잎사귀)",
+  "sources": [
+   {
+    "file": "monster_07.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "cloth1.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "footstep_grass_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 1.031,
+  "peak": -4.07,
+  "rms": -15.0
+ },
+ "Cry_Storm": {
+  "file": "SFX/Dragon/Cry_Storm.wav",
+  "method": "가공",
+  "mods": "날카로운 비명 피치 +5%·300Hz 아래 깎음 + 전기 지직 루프 2번·전기 스냅 루프 구간(둘 다 8kHz 위 깎음)",
+  "sources": [
+   {
+    "file": "monster_01.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "crackleelectricityloop.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   },
+   {
+    "file": "snaploop.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   }
+  ],
+  "synth": [],
+  "dur": 1.12,
+  "peak": -1.1,
+  "rms": -19.5
+ },
+ "Cry_Shadow": {
+  "file": "SFX/Dragon/Cry_Shadow.wav",
+  "method": "가공",
+  "mods": "쉿 하는 울음 피치 -25%·4kHz 위 깎음 + 에코 2겹 + 낮게 늘인 바람(피치 -40%)",
+  "sources": [
+   {
+    "file": "monster_02.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   }
+  ],
+  "synth": [],
+  "dur": 1.26,
+  "peak": -1.1,
+  "rms": -18.7
+ },
+ "Cry_Gold": {
+  "file": "SFX/Dragon/Cry_Gold.wav",
+  "method": "가공",
+  "mods": "포효에 플랜저(금속 느낌) + 짧은 에코 + 무거운 종 소리(800Hz 아래 깎음) + 합성 종(880Hz)",
+  "sources": [
+   {
+    "file": "roar_04.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   },
+   {
+    "file": "impactBell_heavy_001.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [
+   "종(배음 합성)"
+  ],
+  "dur": 1.2,
+  "peak": -3.28,
+  "rms": -16.2
+ },
+ "Cry_Frost": {
+  "file": "SFX/Dragon/Cry_Frost.wav",
+  "method": "가공",
+  "mods": "포효 피치 +8%·500Hz 아래 깎음·코러스(차가운 공기) + 얼음 깨짐 2개 + 높은 바람",
+  "sources": [
+   {
+    "file": "roar_06.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   },
+   {
+    "file": "LedasLuzta.ogg",
+    "id": "B12",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   },
+   {
+    "file": "LedasLuzta4.ogg",
+    "id": "B12",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   },
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   }
+  ],
+  "synth": [],
+  "dur": 1.35,
+  "peak": -1.1,
+  "rms": -17.4
+ },
+ "Cry_Toxic": {
+  "file": "SFX/Dragon/Cry_Toxic.wav",
+  "method": "가공",
+  "mods": "괴물 울음 피치 -8%·트레몰로(꿀렁임) + 거품 루프 구간 + 슬라임 소리",
+  "sources": [
+   {
+    "file": "monster_06.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "bubbles-loop1-amp.wav",
+    "id": "B16",
+    "title": "Bubble Sound Effects",
+    "author": "BMacZero",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/bubble-sound-effects"
+   },
+   {
+    "file": "slime_01.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   }
+  ],
+  "synth": [],
+  "dur": 1.069,
+  "peak": -2.39,
+  "rms": -15.7
+ },
+ "Cry_Tide": {
+  "file": "SFX/Dragon/Cry_Tide.wav",
+  "method": "가공",
+  "mods": "괴물 울음 피치 -20%·3kHz 위 깎음(깊게) + 파도 소리 구간 + 물 튀김",
+  "sources": [
+   {
+    "file": "monster-8.wav",
+    "id": "B5",
+    "title": "Monster Sound Effects Pack",
+    "author": "Ogrebane",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/monster-sound-effects-pack"
+   },
+   {
+    "file": "wave_01_cc0-11505__transitking__wavesound.flac",
+    "id": "B15",
+    "title": "Water Waves",
+    "author": "transitking",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/water-waves"
+   },
+   {
+    "file": "cannon_miss_0.ogg",
+    "id": "B14",
+    "title": "Ocean splash",
+    "author": "Thimras",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ocean-splash"
+   }
+  ],
+  "synth": [],
+  "dur": 1.272,
+  "peak": -1.78,
+  "rms": -15.6
+ },
+ "Cry_Stone": {
+  "file": "SFX/Dragon/Cry_Stone.wav",
+  "method": "가공",
+  "mods": "깊은 포효 중 가장 큰 1.3초를 피치 -15% + 바위 굴러감 + 바위 깨짐 피치 -30%(갈리는 소리) + 합성 땅울림",
+  "sources": [
+   {
+    "file": "monster_roar.wav",
+    "id": "B3",
+    "title": "CC0 Deep Monster Roar",
+    "author": "trazzz123",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/cc0-deep-monster-roar"
+   },
+   {
+    "file": "bfh1_rock_falling_04.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_breaking_02.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 1.5,
+  "peak": -1.1,
+  "rms": -13.3
+ },
+ "Cry_Crystal": {
+  "file": "SFX/Dragon/Cry_Crystal.wav",
+  "method": "가공",
+  "mods": "울부짖음 피치 +15%(높게) + 에코 3겹(울림) + 유리 부딪힘 + 유리 핑 + 합성 종 2개(2093·3136Hz, 길게 울림)",
+  "sources": [
+   {
+    "file": "howl.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "impactGlass_light_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "glass_001.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [
+   "종(배음 합성)"
+  ],
+  "dur": 1.3,
+  "peak": -4.41,
+  "rms": -17.0
+ },
+ "SFX_Card_Draw": {
+  "file": "SFX/Battle/SFX_Card_Draw.wav",
+  "method": "가공",
+  "mods": "앞 0.22초만 사용(끝 페이드)",
+  "sources": [
+   {
+    "file": "card-slide-4.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.209,
+  "peak": -3.57,
+  "rms": -23.3
+ },
+ "SFX_Card_Play": {
+  "file": "SFX/Battle/SFX_Card_Play.wav",
+  "method": "가공",
+  "mods": "카드 내려놓기 앞 0.3초 + 합성 반짝임 3음",
+  "sources": [
+   {
+    "file": "card-place-2.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.236,
+  "peak": -1.1,
+  "rms": -24.0
+ },
+ "SFX_Card_NoEnergy": {
+  "file": "SFX/Battle/SFX_Card_NoEnergy.wav",
+  "method": "가공",
+  "mods": "부드러운 쿵 + 오류음 피치 -20%·1.5kHz 위 깎음(둔하게)",
+  "sources": [
+   {
+    "file": "impactSoft_medium_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "error_005.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.199,
+  "peak": -9.19,
+  "rms": -19.3
+ },
+ "SFX_Turn_Start": {
+  "file": "SFX/Battle/SFX_Turn_Start.wav",
+  "method": "가져옴",
+  "mods": "앞뒤 무음 자름, 크기 맞춤",
+  "sources": [
+   {
+    "file": "confirmation_002.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.5,
+  "peak": -12.41,
+  "rms": -23.1
+ },
+ "SFX_Turn_End": {
+  "file": "SFX/Battle/SFX_Turn_End.wav",
+  "method": "가공",
+  "mods": "무거운 종 피치 -15%·2.5kHz 위 깎음(부드럽게), 0.55초로 자름",
+  "sources": [
+   {
+    "file": "impactBell_heavy_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.538,
+  "peak": -3.39,
+  "rms": -20.9
+ },
+ "SFX_Hero_Slash": {
+  "file": "SFX/Battle/SFX_Hero_Slash.wav",
+  "method": "가공",
+  "mods": "휙 소리 + 칼로 베는 소리 앞 0.3초 + 금속 톡 피치 +30%·2kHz 아래 깎음(칼날 울림)",
+  "sources": [
+   {
+    "file": "swish-9.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "knifeSlice.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "impactMetal_light_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.329,
+  "peak": -6.55,
+  "rms": -19.5
+ },
+ "SFX_Hero_Block": {
+  "file": "SFX/Battle/SFX_Hero_Block.wav",
+  "method": "가공",
+  "mods": "무거운 금속 타격 + 무거운 판 타격 + 종 소리(800Hz 아래 깎음) 겹침",
+  "sources": [
+   {
+    "file": "impactMetal_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "impactPlate_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "impactBell_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.4,
+  "peak": -1.1,
+  "rms": -16.7
+ },
+ "SFX_Hero_Roll": {
+  "file": "SFX/Battle/SFX_Hero_Roll.wav",
+  "method": "가공",
+  "mods": "휙 소리 피치 -40%(느리고 묵직하게) + 옷 스침 + 풀 소리",
+  "sources": [
+   {
+    "file": "swish-4.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "cloth2.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "footstep_grass_003.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.386,
+  "peak": -4.16,
+  "rms": -17.1
+ },
+ "SFX_Hero_LemonThrow": {
+  "file": "SFX/Battle/SFX_Hero_LemonThrow.wav",
+  "method": "가공",
+  "mods": "휙 소리 피치 -20% 뒤에 철퍽 소리 겹침",
+  "sources": [
+   {
+    "file": "swish-2.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "squishsplat_impact.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.371,
+  "peak": -1.1,
+  "rms": -19.5
+ },
+ "SFX_Hero_LemonSqueeze": {
+  "file": "SFX/Battle/SFX_Hero_LemonSqueeze.wav",
+  "method": "가공",
+  "mods": "짜는 소리 + 짧은 짜는 소리 피치 +30%(물방울)",
+  "sources": [
+   {
+    "file": "squish_03.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   },
+   {
+    "file": "squish_05.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.533,
+  "peak": -1.1,
+  "rms": -20.1
+ },
+ "SFX_Hero_Herb": {
+  "file": "SFX/Battle/SFX_Hero_Herb.wav",
+  "method": "가공",
+  "mods": "옷 스침(500Hz 아래 깎음) + 풀 소리 + 합성 반짝임 5음",
+  "sources": [
+   {
+    "file": "cloth1.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "footstep_grass_004.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.537,
+  "peak": -1.1,
+  "rms": -18.8
+ },
+ "SFX_Hero_Hit": {
+  "file": "SFX/Battle/SFX_Hero_Hit.wav",
+  "method": "가져옴",
+  "mods": "앞뒤 무음 자름, 0.3초로 자름, 크기 맞춤",
+  "sources": [
+   {
+    "file": "impactPunch_medium_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.249,
+  "peak": -4.56,
+  "rms": -15.1
+ },
+ "SFX_Hero_Defeat": {
+  "file": "SFX/Battle/SFX_Hero_Defeat.wav",
+  "method": "가공",
+  "mods": "부드러운 무거운 타격 + 떨어지는 소리 + 합성 낮은 음(110→50Hz 하강)",
+  "sources": [
+   {
+    "file": "impactSoft_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "bfh1_falling_01.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   }
+  ],
+  "synth": [
+   "낮은 음(삼각파 하강)"
+  ],
+  "dur": 1.03,
+  "peak": -1.1,
+  "rms": -16.8
+ },
+ "SFX_Hit_Dragon": {
+  "file": "SFX/Battle/SFX_Hit_Dragon.wav",
+  "method": "가공",
+  "mods": "무거운 주먹 타격 + 곡괭이 타격 앞 0.3초(바삭함) 겹침",
+  "sources": [
+   {
+    "file": "impactPunch_heavy_001.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "impactMining_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.38,
+  "peak": -3.57,
+  "rms": -15.0
+ },
+ "SFX_Block_Absorb": {
+  "file": "SFX/Battle/SFX_Block_Absorb.wav",
+  "method": "가공",
+  "mods": "가벼운 판 타격 3kHz 위 깎음(둔하게) + 위상 상승음 앞 0.3초(1.5kHz 아래 깎음, 반짝임)",
+  "sources": [
+   {
+    "file": "impactPlate_light_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "phaserUp1.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.38,
+  "peak": -1.1,
+  "rms": -17.4
+ },
+ "SFX_Dragon_Claw": {
+  "file": "SFX/Battle/SFX_Dragon_Claw.wav",
+  "method": "가공",
+  "mods": "휙 소리 피치 -25% + 긁는 소리 피치 -40%",
+  "sources": [
+   {
+    "file": "swish-1.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "scratch_001.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.295,
+  "peak": -5.2,
+  "rms": -17.2
+ },
+ "SFX_Dragon_Defeat": {
+  "file": "SFX/Battle/SFX_Dragon_Defeat.wav",
+  "method": "가공",
+  "mods": "포효 피치 -30%·저역 통과·뒤로 갈수록 작게 + 부드러운 무거운 타격 피치 -20% + 합성 북(쿵)",
+  "sources": [
+   {
+    "file": "roar_02.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "impactSoft_heavy_001.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [
+   "북(사인 스윕)"
+  ],
+  "dur": 1.6,
+  "peak": -1.1,
+  "rms": -14.3
+ },
+ "SFX_Loot_Drop": {
+  "file": "SFX/Battle/SFX_Loot_Drop.wav",
+  "method": "가공",
+  "mods": "칩 쌓기·칩 놓기·칩 부딪힘 차례로 겹침 + 합성 반짝임",
+  "sources": [
+   {
+    "file": "chips-stack-1.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   },
+   {
+    "file": "chip-lay-2.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   },
+   {
+    "file": "chips-collide-2.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.441,
+  "peak": -1.1,
+  "rms": -25.0
+ },
+ "SFX_Breath_Ember": {
+  "file": "SFX/Dragon/SFX_Breath_Ember.wav",
+  "method": "가공",
+  "mods": "불 소리 가장 큰 1.1초에 확 커졌다 줄어드는 엔벨로프 + 불붙는 소리 + 합성 땅울림(낮은 화염)",
+  "sources": [
+   {
+    "file": "fire_sound_effect_0.mp3",
+    "id": "B9",
+    "title": "Synthesized Fire Sound Effect",
+    "author": "Spring Spring",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/synthesized-fire-sound-effect"
+   },
+   {
+    "file": "flame_0.ogg",
+    "id": "B10",
+    "title": "Catching fire",
+    "author": "themightyglider",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/78908"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 1.143,
+  "peak": -4.27,
+  "rms": -16.6
+ },
+ "SFX_Breath_Forest": {
+  "file": "SFX/Dragon/SFX_Breath_Forest.wav",
+  "method": "가공",
+  "mods": "침 뱉는 소리(포자 터짐) + 바람 피치 +20%·300Hz 아래 깎음 + 풀 소리 3번",
+  "sources": [
+   {
+    "file": "spit_01.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "footstep_grass_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "footstep_grass_001.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "footstep_grass_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.996,
+  "peak": -1.1,
+  "rms": -17.0
+ },
+ "SFX_Breath_Storm": {
+  "file": "SFX/Dragon/SFX_Breath_Storm.wav",
+  "method": "가공",
+  "mods": "전기 타격 + 전기 폭발 가장 큰 구간 1.5kHz 위 깎음(천둥) + 전기 지직 루프(8kHz 위 깎음)",
+  "sources": [
+   {
+    "file": "hit.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   },
+   {
+    "file": "deathboom.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   },
+   {
+    "file": "crackleelectricityloop.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   }
+  ],
+  "synth": [],
+  "dur": 1.065,
+  "peak": -1.1,
+  "rms": -14.1
+ },
+ "SFX_Breath_Shadow": {
+  "file": "SFX/Dragon/SFX_Breath_Shadow.wav",
+  "method": "가공",
+  "mods": "바람 피치 -40%·1.5kHz 위 깎음·플랜저·에코 + 휙 소리 뒤집어서(빨려 드는 소리)",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "swish-13.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "synth": [],
+  "dur": 1.2,
+  "peak": -7.45,
+  "rms": -16.0
+ },
+ "SFX_Breath_Gold": {
+  "file": "SFX/Dragon/SFX_Breath_Gold.wav",
+  "method": "가공",
+  "mods": "레이저 피치 -10%·코러스 + 무거운 종 + 합성 반짝임",
+  "sources": [
+   {
+    "file": "laser4.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   },
+   {
+    "file": "impactBell_heavy_003.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.867,
+  "peak": -6.01,
+  "rms": -16.1
+ },
+ "SFX_Breath_Frost": {
+  "file": "SFX/Dragon/SFX_Breath_Frost.wav",
+  "method": "가공",
+  "mods": "얼음 주문 소리 가장 큰 1.1초 + 얼음 깨짐 + 높은 바람(2kHz 아래 깎음)",
+  "sources": [
+   {
+    "file": "freeze.wav",
+    "id": "B11",
+    "title": "Freeze Spell",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/freeze-spell-0"
+   },
+   {
+    "file": "LedasLuzta2.ogg",
+    "id": "B12",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   },
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   }
+  ],
+  "synth": [],
+  "dur": 1.1,
+  "peak": -2.72,
+  "rms": -18.2
+ },
+ "SFX_Breath_Toxic": {
+  "file": "SFX/Dragon/SFX_Breath_Toxic.wav",
+  "method": "가공",
+  "mods": "거품 루프 구간 + 침 뱉는 소리(분사) + 불 소리 3kHz 아래 깎음(치익) + 슬라임",
+  "sources": [
+   {
+    "file": "bubbles-loop2-amp.wav",
+    "id": "B16",
+    "title": "Bubble Sound Effects",
+    "author": "BMacZero",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/bubble-sound-effects"
+   },
+   {
+    "file": "spit_02.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   },
+   {
+    "file": "fire_sound_effect_0.mp3",
+    "id": "B9",
+    "title": "Synthesized Fire Sound Effect",
+    "author": "Spring Spring",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/synthesized-fire-sound-effect"
+   },
+   {
+    "file": "slime_03.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   }
+  ],
+  "synth": [],
+  "dur": 1.097,
+  "peak": -1.1,
+  "rms": -18.4
+ },
+ "SFX_Breath_Tide": {
+  "file": "SFX/Dragon/SFX_Breath_Tide.wav",
+  "method": "가공",
+  "mods": "바다 물 튀김 + 파도 소리 가장 큰 1초",
+  "sources": [
+   {
+    "file": "cannon_miss_0.ogg",
+    "id": "B14",
+    "title": "Ocean splash",
+    "author": "Thimras",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ocean-splash"
+   },
+   {
+    "file": "wave_02_cc0-11505__transitking__wavesound.flac",
+    "id": "B15",
+    "title": "Water Waves",
+    "author": "transitking",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/water-waves"
+   }
+  ],
+  "synth": [],
+  "dur": 1.15,
+  "peak": -1.74,
+  "rms": -17.1
+ },
+ "SFX_Breath_Stone": {
+  "file": "SFX/Dragon/SFX_Breath_Stone.wav",
+  "method": "가공",
+  "mods": "바위 떨어짐 2개 + 바위 깨짐 + 합성 땅울림, 튀는 부분 눌러 줌",
+  "sources": [
+   {
+    "file": "bfh1_rock_falling_05.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_falling_06.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "rock_break_0.ogg",
+    "id": "B18",
+    "title": "Breaking Rock",
+    "author": "themightyglider",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/109952"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 1.11,
+  "peak": -1.1,
+  "rms": -16.3
+ },
+ "SFX_Breath_Crystal": {
+  "file": "SFX/Dragon/SFX_Breath_Crystal.wav",
+  "method": "가공",
+  "mods": "유리 깨짐 앞 1.1초 + 유리 조각 깨짐 + 무거운 유리 타격 + 합성 종(2637Hz)",
+  "sources": [
+   {
+    "file": "glass_breaking.wav",
+    "id": "B13",
+    "title": "Glass Break",
+    "author": "Till Behrend",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/glass-break"
+   },
+   {
+    "file": "bfh1_glass_breaking_01.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "impactGlass_heavy_000.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [
+   "종(배음 합성)"
+  ],
+  "dur": 0.968,
+  "peak": -1.1,
+  "rms": -18.7
+ },
+ "SFX_Boss_Appear": {
+  "file": "SFX/Boss/SFX_Boss_Appear.wav",
+  "method": "가공",
+  "mods": "합성 땅울림(점점 커짐) + 바위 떨어짐 2개 + 깊은 포효 가장 큰 1.6초 피치 -20%·에코",
+  "sources": [
+   {
+    "file": "bfh1_rock_falling_07.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_falling_08.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "monster_roar.wav",
+    "id": "B3",
+    "title": "CC0 Deep Monster Roar",
+    "author": "trazzz123",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/cc0-deep-monster-roar"
+   }
+  ],
+  "synth": [
+   "땅울림(저역 노이즈)"
+  ],
+  "dur": 2.594,
+  "peak": -1.1,
+  "rms": -11.8
+ },
+ "SFX_Boss_Rage": {
+  "file": "SFX/Boss/SFX_Boss_Rage.wav",
+  "method": "가공",
+  "mods": "합성 심장 박동(점점 빨라지고 커짐) + 부드러운 무거운 타격 겹침 + 포효 피치 -15%·에코",
+  "sources": [
+   {
+    "file": "impactSoft_heavy_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   },
+   {
+    "file": "roar_01.ogg",
+    "id": "B1",
+    "title": "80 CC0 creature SFX",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/85621"
+   }
+  ],
+  "synth": [
+   "북(사인 스윕)"
+  ],
+  "dur": 1.824,
+  "peak": -1.1,
+  "rms": -13.4
+ },
+ "SFX_Shop_Coin": {
+  "file": "SFX/Shop/SFX_Shop_Coin.wav",
+  "method": "가져옴",
+  "mods": "앞뒤 무음 자름, 크기 맞춤",
+  "sources": [
+   {
+    "file": "handleCoins2.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.286,
+  "peak": -3.66,
+  "rms": -22.5
+ },
+ "SFX_Shop_Sell": {
+  "file": "SFX/Shop/SFX_Shop_Sell.wav",
+  "method": "가공",
+  "mods": "동전 소리 앞 0.5초 + 칩 부딪힘",
+  "sources": [
+   {
+    "file": "handleCoins.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "chips-collide-3.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.465,
+  "peak": -1.1,
+  "rms": -23.3
+ },
+ "SFX_Shop_Buy": {
+  "file": "SFX/Shop/SFX_Shop_Buy.wav",
+  "method": "가공",
+  "mods": "동전 소리 앞 0.2초 + 합성 레트로 띵 2음(E6→A6)",
+  "sources": [
+   {
+    "file": "handleCoins2.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   }
+  ],
+  "synth": [
+   "레트로 띵(사각파)"
+  ],
+  "dur": 0.49,
+  "peak": -4.24,
+  "rms": -19.9
+ },
+ "SFX_Shop_Upgrade": {
+  "file": "SFX/Shop/SFX_Shop_Upgrade.wav",
+  "method": "가공",
+  "mods": "파워업 소리 + 합성 반짝임",
+  "sources": [
+   {
+    "file": "powerUp12.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.785,
+  "peak": -10.08,
+  "rms": -21.3
+ },
+ "SFX_Shop_Fail": {
+  "file": "SFX/Shop/SFX_Shop_Fail.wav",
+  "method": "가공",
+  "mods": "낮은 레트로 음 앞 0.3초, 2.5kHz 위 깎음(둔하게)",
+  "sources": [
+   {
+    "file": "lowRandom.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.3,
+  "peak": -12.71,
+  "rms": -18.7
+ },
+ "SFX_UI_Click": {
+  "file": "SFX/UI/SFX_UI_Click.wav",
+  "method": "가공",
+  "mods": "가벼운 나무 타격 피치 +30%·150Hz 아래 깎음, 0.1초로 자름",
+  "sources": [
+   {
+    "file": "impactWood_light_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.082,
+  "peak": -7.51,
+  "rms": -21.3
+ },
+ "SFX_Lemon_Remove": {
+  "file": "SFX/Forest/SFX_Lemon_Remove.wav",
+  "method": "가공",
+  "mods": "레몬 놓는 소리(퐁)를 뒤집고 피치 +10%, 0.25초로 자름",
+  "sources": [
+   {
+    "file": "squishpop.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.141,
+  "peak": -7.45,
+  "rms": -22.8
+ },
+ "SFX_Tool_Switch": {
+  "file": "SFX/Forest/SFX_Tool_Switch.wav",
+  "method": "가공",
+  "mods": "금속 딸깍 + 칼 뽑는 소리 앞 0.15초(2kHz 아래 깎음)",
+  "sources": [
+   {
+    "file": "metalClick.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "drawKnife2.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.22,
+  "peak": -1.1,
+  "rms": -23.4
+ },
+ "SFX_Nest_HoverGlow": {
+  "file": "SFX/Forest/SFX_Nest_HoverGlow.wav",
+  "method": "합성",
+  "mods": "합성 마법 웅웅(196Hz + 5도, 떨림) + 작은 반짝임, 부풀었다 사라짐",
+  "sources": [],
+  "synth": [
+   "마법 웅웅(사인)",
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.45,
+  "peak": -14.09,
+  "rms": -24.2
+ },
+ "SFX_Card_Shuffle": {
+  "file": "SFX/Battle/SFX_Card_Shuffle.wav",
+  "method": "가공",
+  "mods": "카드 섞는 소리 중 가장 큰 0.6초, 앞뒤 페이드",
+  "sources": [
+   {
+    "file": "card-shuffle.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.596,
+  "peak": -1.1,
+  "rms": -24.1
+ },
+ "SFX_Card_Hover": {
+  "file": "SFX/Battle/SFX_Card_Hover.wav",
+  "method": "가공",
+  "mods": "카드 내려놓기 앞 0.08초, 2kHz 아래 깎음(가벼운 종이 톡)",
+  "sources": [
+   {
+    "file": "card-place-4.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   }
+  ],
+  "synth": [],
+  "dur": 0.08,
+  "peak": -7.36,
+  "rms": -30.4
+ },
+ "SFX_Heal": {
+  "file": "SFX/Battle/SFX_Heal.wav",
+  "method": "합성",
+  "mods": "합성 따뜻한 화음(A장조) 부풀기 + 올라가는 반짝임 6음",
+  "sources": [],
+  "synth": [
+   "화음 패드(사인)",
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.62,
+  "peak": -7.92,
+  "rms": -18.4
+ },
+ "SFX_Dragon_Defend": {
+  "file": "SFX/Battle/SFX_Dragon_Defend.wav",
+  "method": "가공",
+  "mods": "바위 깨짐 피치 -15% + 바위 부딪힘 + 곡괭이 타격(바삭) 겹침, 튀는 부분 눌러 줌",
+  "sources": [
+   {
+    "file": "bfh1_rock_breaking_03.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "bfh1_rock_hit_01.ogg",
+    "id": "B8",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/comment/84931"
+   },
+   {
+    "file": "impactMining_002.ogg",
+    "id": "A3",
+    "title": "Impact Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/impact-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.52,
+  "peak": -1.1,
+  "rms": -18.1
+ },
+ "SFX_Dragon_Heal": {
+  "file": "SFX/Battle/SFX_Dragon_Heal.wav",
+  "method": "가공",
+  "mods": "괴물 숨소리 피치 -30%·저역 통과 + 위상 상승음 피치 -40% + 합성 낮은 화음 부풀기",
+  "sources": [
+   {
+    "file": "breath_02.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   },
+   {
+    "file": "phaserUp3.ogg",
+    "id": "A5",
+    "title": "Digital Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/digital-audio"
+   }
+  ],
+  "synth": [
+   "화음 패드(사인)"
+  ],
+  "dur": 0.7,
+  "peak": -4.58,
+  "rms": -16.6
+ },
+ "SFX_Dragon_Buff": {
+  "file": "SFX/Battle/SFX_Dragon_Buff.wav",
+  "method": "가공",
+  "mods": "괴물 으르렁 피치 -20% + 전기 파워업 앞 0.7초(점점 커짐)",
+  "sources": [
+   {
+    "file": "monster-3.wav",
+    "id": "B5",
+    "title": "Monster Sound Effects Pack",
+    "author": "Ogrebane",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/monster-sound-effects-pack"
+   },
+   {
+    "file": "powerup.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   }
+  ],
+  "synth": [],
+  "dur": 0.665,
+  "peak": -5.17,
+  "rms": -16.0
+ },
+ "SFX_Status_Sour": {
+  "file": "SFX/Battle/SFX_Status_Sour.wav",
+  "method": "가공",
+  "mods": "거품 소리 + 불 소리 4kHz 아래 깎음(치익) + 짜는 소리 피치 +30%",
+  "sources": [
+   {
+    "file": "bubbles-single2.wav",
+    "id": "B16",
+    "title": "Bubble Sound Effects",
+    "author": "BMacZero",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/bubble-sound-effects"
+   },
+   {
+    "file": "fire_sound_effect_0.mp3",
+    "id": "B9",
+    "title": "Synthesized Fire Sound Effect",
+    "author": "Spring Spring",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/synthesized-fire-sound-effect"
+   },
+   {
+    "file": "squish_02.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.42,
+  "peak": -3.81,
+  "rms": -20.8
+ },
+ "SFX_Status_Burn": {
+  "file": "SFX/Battle/SFX_Status_Burn.wav",
+  "method": "가공",
+  "mods": "불붙는 소리 앞 0.4초 + 불 소리 2.5kHz 아래 깎음(치익)",
+  "sources": [
+   {
+    "file": "flame_0.ogg",
+    "id": "B10",
+    "title": "Catching fire",
+    "author": "themightyglider",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/78908"
+   },
+   {
+    "file": "fire_sound_effect_0.mp3",
+    "id": "B9",
+    "title": "Synthesized Fire Sound Effect",
+    "author": "Spring Spring",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/synthesized-fire-sound-effect"
+   }
+  ],
+  "synth": [],
+  "dur": 0.4,
+  "peak": -6.31,
+  "rms": -18.4
+ },
+ "SFX_Status_Poison": {
+  "file": "SFX/Battle/SFX_Status_Poison.wav",
+  "method": "가공",
+  "mods": "거품 소리 피치 -15% + 슬라임 소리 피치 -10%(꾸르륵)",
+  "sources": [
+   {
+    "file": "bubbles-single3.wav",
+    "id": "B16",
+    "title": "Bubble Sound Effects",
+    "author": "BMacZero",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/bubble-sound-effects"
+   },
+   {
+    "file": "slime_05.ogg",
+    "id": "B2",
+    "title": "80 CC0 creture SFX #2",
+    "author": "rubberduck",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+   }
+  ],
+  "synth": [],
+  "dur": 0.42,
+  "peak": -1.1,
+  "rms": -20.3
+ },
+ "SFX_Status_Shock": {
+  "file": "SFX/Battle/SFX_Status_Shock.wav",
+  "method": "가공",
+  "mods": "전기 땅 타격 + 전기 지직 루프 앞 0.3초(8kHz 위 깎음)",
+  "sources": [
+   {
+    "file": "groundhit.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   },
+   {
+    "file": "crackleelectricityloop.wav",
+    "id": "B19",
+    "title": "Electricity Game Sound Pack",
+    "author": "faxcorp",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/150369"
+   }
+  ],
+  "synth": [],
+  "dur": 0.293,
+  "peak": -1.1,
+  "rms": -22.0
+ },
+ "SFX_Status_Frozen": {
+  "file": "SFX/Battle/SFX_Status_Frozen.wav",
+  "method": "가공",
+  "mods": "얼음 깨짐 2개 + 얼음 주문 앞부분(2kHz 아래 깎음)",
+  "sources": [
+   {
+    "file": "LedasLuzta5.ogg",
+    "id": "B12",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   },
+   {
+    "file": "LedasLuzta33.ogg",
+    "id": "B12",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   },
+   {
+    "file": "freeze.wav",
+    "id": "B11",
+    "title": "Freeze Spell",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/freeze-spell-0"
+   }
+  ],
+  "synth": [],
+  "dur": 0.42,
+  "peak": -5.12,
+  "rms": -21.4
+ },
+ "SFX_Status_Drenched": {
+  "file": "SFX/Battle/SFX_Status_Drenched.wav",
+  "method": "가공",
+  "mods": "물 튀김 앞 0.3초 + 거품 한 방울 피치 +50%(똑)",
+  "sources": [
+   {
+    "file": "cannon_miss_0.ogg",
+    "id": "B14",
+    "title": "Ocean splash",
+    "author": "Thimras",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/ocean-splash"
+   },
+   {
+    "file": "bubbles-single1.wav",
+    "id": "B16",
+    "title": "Bubble Sound Effects",
+    "author": "BMacZero",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/bubble-sound-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.42,
+  "peak": -3.77,
+  "rms": -19.2
+ },
+ "SFX_Status_Fear": {
+  "file": "SFX/Battle/SFX_Status_Fear.wav",
+  "method": "가공",
+  "mods": "바람 피치 -50%·1.2kHz 위 깎음·트레몰로(떨림) + 휙 소리 뒤집고 피치 -50%",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "swish-12.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "synth": [],
+  "dur": 0.4,
+  "peak": -5.47,
+  "rms": -18.0
+ },
+ "SFX_Status_Bleed": {
+  "file": "SFX/Battle/SFX_Status_Bleed.wav",
+  "method": "가공",
+  "mods": "짧은 휙 + 칼로 베는 소리 앞 0.15초 + 짜는 소리 피치 +20%(물방울)",
+  "sources": [
+   {
+    "file": "swish-11.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   },
+   {
+    "file": "knifeSlice2.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "squish_04.mp3",
+    "id": "B7",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/squish-sounds-effects"
+   }
+  ],
+  "synth": [],
+  "dur": 0.391,
+  "peak": -2.99,
+  "rms": -20.6
+ },
+ "SFX_Shop_Open": {
+  "file": "SFX/Shop/SFX_Shop_Open.wav",
+  "method": "합성",
+  "mods": "합성 작은 종 4번(E6·G6 번갈아, 점점 작게) — 가게 문 종",
+  "sources": [],
+  "synth": [
+   "종(배음 합성)"
+  ],
+  "dur": 0.62,
+  "peak": -9.6,
+  "rms": -21.1
+ },
+ "SFX_Shop_RemoveCard": {
+  "file": "SFX/Shop/SFX_Shop_RemoveCard.wav",
+  "method": "가공",
+  "mods": "카드 밀기 앞 0.12초 + 합성 종이 찢기 + 바람 피치 -20%(퐁 사라짐) + 내려가는 반짝임",
+  "sources": [
+   {
+    "file": "card-shove-2.ogg",
+    "id": "A1",
+    "title": "Casino Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/casino-audio"
+   },
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   }
+  ],
+  "synth": [
+   "종이 찢기(잡음 알갱이)",
+   "반짝임(사인 핑)"
+  ],
+  "dur": 0.597,
+  "peak": -4.24,
+  "rms": -21.7
+ },
+ "SFX_UI_Hover": {
+  "file": "SFX/UI/SFX_UI_Hover.wav",
+  "method": "가공",
+  "mods": "아주 짧은 톡, 5kHz 위 깎음(부드럽게)",
+  "sources": [
+   {
+    "file": "tick_001.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.03,
+  "peak": -15.23,
+  "rms": -29.6
+ },
+ "SFX_UI_PauseOpen": {
+  "file": "SFX/UI/SFX_UI_PauseOpen.wav",
+  "method": "가공",
+  "mods": "바람 피치 -30%(커졌다 줄어듦) + 휙 소리 피치 -50%·3kHz 위 깎음",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "swish-5.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "synth": [],
+  "dur": 0.3,
+  "peak": -11.3,
+  "rms": -22.0
+ },
+ "SFX_UI_PauseClose": {
+  "file": "SFX/UI/SFX_UI_PauseClose.wav",
+  "method": "가공",
+  "mods": "메뉴 여는 소리와 같은 재료를 거꾸로(뒤집은 휙)",
+  "sources": [
+   {
+    "file": "wind woosh loop.ogg",
+    "id": "B17",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "license": "CC0",
+    "page": "https://opengameart.org/node/98839"
+   },
+   {
+    "file": "swish-5.wav",
+    "id": "B6",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "license": "CC0",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "synth": [],
+  "dur": 0.3,
+  "peak": -11.3,
+  "rms": -22.0
+ },
+ "SFX_UI_Confirm": {
+  "file": "SFX/UI/SFX_UI_Confirm.wav",
+  "method": "가져옴",
+  "mods": "앞뒤 무음 자름, 크기 맞춤",
+  "sources": [
+   {
+    "file": "confirmation_001.ogg",
+    "id": "A4",
+    "title": "Interface Sounds",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/interface-sounds"
+   }
+  ],
+  "synth": [],
+  "dur": 0.295,
+  "peak": -13.58,
+  "rms": -21.3
+ },
+ "SFX_UI_Unlock": {
+  "file": "SFX/UI/SFX_UI_Unlock.wav",
+  "method": "가공",
+  "mods": "금속 걸쇠 + 금속 딸깍(자물쇠) + 합성 종 화음(C장조) + 올라가는 반짝임 8음 + 레트로 띵",
+  "sources": [
+   {
+    "file": "metalLatch.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   },
+   {
+    "file": "metalClick.ogg",
+    "id": "A2",
+    "title": "RPG Audio",
+    "author": "Kenney (kenney.nl)",
+    "license": "CC0",
+    "page": "https://kenney.nl/assets/rpg-audio"
+   }
+  ],
+  "synth": [
+   "종(배음 합성)",
+   "반짝임(사인 핑)",
+   "레트로 띵(사각파)"
+  ],
+  "dur": 1.45,
+  "peak": -1.1,
+  "rms": -21.4
+ }
+}

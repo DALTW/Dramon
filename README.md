@@ -101,8 +101,10 @@ Dramon은 게임 개발 동아리 **Yggdrasil**의 **랜덤 키워드 게임** �
 | 다시하기 | 지금 모드를 1 스테이지부터 다시 시작 (골드·덱·강화 초기화) |
 | 메인으로 | 모드 선택 화면으로 (저장된 기록은 그대로) |
 | 게임 종료 | 게임 끄기 (에디터에서는 플레이 모드 종료) |
+| 소리 (전체 · 음악 · 효과음) | 슬라이더로 크기 조절 (다음 실행에도 유지) |
 
 - 세 버튼은 누르면 확인 창이 뜹니다. 확인 창에서 ESC는 [아니오]와 같습니다.
+- 메뉴가 떠 있는 동안 배경음악은 작아지고 게임 효과음은 멈춥니다 (UI 소리는 그대로).
 - 메뉴가 떠 있는 동안 타이머·애니메이션·등장 연출이 멈추고, 숲 칸 클릭·카드·상점 버튼이 막히며, 일반 마우스 커서로 바뀝니다.
 - 게임 오버·엔딩·모드 선택 화면에서는 열리지 않습니다.
 - 상점에서 ESC를 누르면 상점은 열린 채로 일시정지 메뉴가 열립니다.
@@ -135,7 +137,7 @@ Dramon은 게임 개발 동아리 **Yggdrasil**의 **랜덤 키워드 게임** �
 1. 둥지가 깨어나는 둥지 그림으로 바뀌고, 둥지 위에 깨어나는 드래곤(빛나는 수면 그림) + 화면 번쩍임
 2. 화면을 검게 덮는 전환
 3. 결투 화면: 화면이 검게 덮인 동안 배경이 그 드래곤의 **결투 둥지**로 바뀌고, 드래곤 쪽·플레이어 쪽이 둥지 발판 위치로 양옆에서 슬라이드 인. 이때부터 드래곤은 **날갯짓 비행 모션**(프레임 반복 + 위아래 흔들림)을 계속함
-4. 드래곤이 어두운 색으로 들어왔다가 원래 색으로 돌아옴 (울음소리 자리 있음)
+4. 드래곤이 어두운 색으로 들어왔다가 원래 색으로 돌아옴 (드래곤별 울음소리)
 5. 드래곤 **체력 막대만** 표시 (이름·레벨 등 다른 정보 없음)
 6. 메시지: "앗! 둥지에서 ○○ 드래곤이 깨어났다!"
 7. 임시 [결투 승리] / [결투 패배] 버튼
@@ -213,6 +215,9 @@ Assets/
 │  │  ├─ Items/Materials/  # 재료 아이콘 시트 (원본 + 투명 사본, 아이콘 30개로 자름)
 │  │  ├─ Items/Shop/   # 상점 아이콘 (강화 4 · 아이템 3 · 동전, 원본 시트)
 │  │  └─ Dragon/Types/01_Ember … 10_Crystal
+│  ├─ Audio/          # 소리 파일 (출처·제작 방법: Audio/CREDITS.md)
+│  │  ├─ BGM/         # 배경음악 6곡 · 징글 3개 · 밤 숲 환경음 (ogg 스테레오, Streaming)
+│  │  └─ SFX/         # 효과음 79개 (wav 모노) Forest · Encounter · Dragon · Battle · Boss · Shop · UI
 │  ├─ Scenes/         # Forest.unity (메인 Scene)
 │  ├─ Prefabs/
 │  │  ├─ Board/       # ForestTile (Ground / Number / Lemon 레이어)
@@ -221,7 +226,8 @@ Assets/
 │  ├─ Settings/       # ForestTileSpriteSet, MarkingRewardSettings, PhaseCursorSettings, ToolSettings
 │  │  ├─ Dragons/     # DragonSpecies 10종, ForestDragonSpawnList, Nests/NestSprites 10종
 │  │  ├─ Materials/   # 재료 MaterialData 30개 (Mat01_Ember_Common …)
-│  │  └─ Shop/        # ShopCatalog, Upgrades/ 강화 4종, Items/ 아이템 3종
+│  │  ├─ Shop/        # ShopCatalog, Upgrades/ 강화 4종, Items/ 아이템 3종
+│  │  └─ Audio/       # DramonMixer (믹서), SoundLibrary (소리 목록), PhaseMusicMap (단계별 음악)
 │  ├─ Scripts/
 │  │  ├─ Board/       # 숲 보드 규칙, 칸 표시, 둥지 배치, 프레임 애니메이션
 │  │  ├─ Game/        # 게임 단계 관리 (GamePhaseController)
@@ -233,11 +239,15 @@ Assets/
 │  │  ├─ Economy/     # 플레이어 지갑, 인벤토리, 강화 단계, 아이템 가방
 │  │  ├─ Shop/        # 상점 데이터(강화·아이템·목록), 판매·강화·구매 처리
 │  │  ├─ Pause/       # ESC 일시정지: 입력, 일시정지 켜기·끄기, 게임 종료
+│  │  ├─ Audio/       # 소리 재생(효과음·음악·환경음), 볼륨 저장, 게임 이벤트 → 소리 연결(Hooks)
 │  │  ├─ UI/          # HUD, 커서, 완료·게임 오버·결투 화면, 체력 표시 (UI/Shop = 상점 창)
 │  │  ├─ Exploration/ # (예전 도구 전환 방식, 꺼 둠)
 │  │  └─ Tools/       # (예전 도구 전환 방식, 꺼 둠)
 │  └─ Editor/         # Scene 구성·기능 설치·보드 재생성 에디터 도구
 └─ Minesweeper/       # 초기 지뢰찾기 프로토타입 (참고용, Assets/Scenes/Minesweeper.unity)
+Tools/AudioGen/         # 소리 만드는 파이썬 스크립트 (효과음 레시피, 배경음악 작곡·합성, 크레딧 표)
+_AudioRaw/              # 소리 원본·미리듣기 (git 제외)
+Builds/                 # 빌드 결과 (git 제외)
 ```
 
 ## Scene 구성 (`Forest.unity`)
@@ -257,6 +267,11 @@ Forest
 │  ├─ SwordHunt               SealedNestHoverDetector, DragonEncounterTrigger,
 │  │                          DuelSession (드래곤 선택·결투 시작/종료, DragonHealth), LootRoller (재료 드랍)
 │  ├─ Pause                   PauseInput (ESC 입력), PauseState (일시정지 켜기·끄기), GameExitAction (게임 종료)
+│  ├─ Sound                   VolumeSettings (볼륨 저장), PhaseMusicHooks (단계별 음악·환경음), PauseSoundHooks
+│  │  ├─ SfxPlayer            효과음 재생 (GameVoice_0~7 · UiVoice_0~3)
+│  │  ├─ BgmPlayer            배경음악 (MusicA·MusicB 교차 페이드) · 징글
+│  │  ├─ AmbientPlayer        환경음 (밤 숲)
+│  │  └─ Hooks                Board · Encounter · Battle · Shop · UI SoundHooks (게임 이벤트 → 효과음)
 │  └─ (회색, 꺼 둠)           예전 도구 전환 방식 오브젝트들
 ├─ Forest
 │  └─ ForestBoard             ForestBoard + NestPlacer
@@ -272,7 +287,7 @@ Forest
    │  │  └─ Panel (평소 꺼짐) Dim · Window(Title · Money · CloseButton · Tabs · Pages/SellPage·UpgradePage·BuyPage · Toast) · ConfirmDialog
    │  ├─ EncounterOverlay     화면 번쩍임 · 화면 전환
    │  └─ PauseMenu            일시정지 메뉴 (HUD Canvas 맨 앞, 평소 꺼짐)
-   │     └─ Panel             어두운 배경 · Window(제목 · 다시하기 · 메인으로 · 게임 종료) · ConfirmDialog
+   │     └─ Panel             어두운 배경 · Window(제목 · 다시하기 · 메인으로 · 게임 종료 · Volume 슬라이더 3개) · ConfirmDialog
    ├─ Cursor Canvas
    │  └─ PhaseCursor          단계별 커서 (레몬 / 검)
    └─ EventSystem
@@ -327,6 +342,13 @@ Forest
 | Pause | `PauseState` | timeScale 0, 입력·감지 스크립트 끄기, 일반 커서 |
 | Pause | `GameExitAction` | 게임 종료 |
 | UI | `PauseMenuUI` / `ConfirmDialogUI` | 일시정지 메뉴 창 / 확인 창 |
+| Audio | `SoundLibrary` | 소리 목록: 키 → 클립(여러 개면 무작위)·크기·피치 범위·믹서 그룹·최소 간격·동시 재생 수 |
+| Audio | `SfxPlayer` / `BgmPlayer` / `AmbientPlayer` | 효과음 재생(Voice 돌려 쓰기) / 배경음악 교차 페이드·징글 / 환경음 |
+| Audio | `PhaseMusicMap` / `PhaseMusicHooks` | 단계별 음악·징글·환경음 표 / 단계가 바뀌면 음악 고르기 (타이틀·보스·결투 승리 포함) |
+| Audio | `BoardSoundHooks` / `EncounterSoundHooks` / `BattleSoundHooks` / `ShopSoundHooks` / `UISoundHooks` / `PauseSoundHooks` | 게임 이벤트 → 효과음 (칸 열기·레몬, 등장 연출·울음, 카드·전투·상태 효과, 상점, 버튼, 일시정지) |
+| Audio | `VolumeSettings` / `VolumeSliderUI` | 믹서 볼륨 저장·불러오기 / 일시정지 메뉴 슬라이더 |
+| Audio | `SoundPlayLog` | 실제로 재생된 소리 알림 (확인용, 게임 동작엔 영향 없음) |
+| Hero | `HeroAction` | 검사 동작 종류 (효과음 고르기에 사용) |
 | UI/Shop | `ShopSellListUI` / `ShopUpgradeListUI` / `ShopBuyListUI` | 탭별 목록 만들기·버튼 처리 |
 | UI/Shop | `ShopSellRow` / `ShopUpgradeRow` / `ShopBuyRow` | 목록 한 줄 표시 |
 | UI/Shop | `ShopMoneyUI` / `ShopToastUI` / `ShopConfirmDialog` | 돈 표시(G) / 거래 안내 문구·효과음 / 확인 창 |
@@ -362,6 +384,12 @@ Forest
 - **표시 문구**: 각 UI 컴포넌트 (`GameOverUI`, `PhaseNameUI`, `MarkingResultUI` 등)
 - **HUD·창 위치와 크기**: Scene에서 `UI/HUD Canvas` 아래 오브젝트를 직접 이동
 
+- **소리 (클립·크기·피치·최소 간격·동시 재생 수)**: `Settings/Audio/SoundLibrary` / **단계별 음악·징글·환경음**: `Settings/Audio/PhaseMusicMap`
+- **소리 채널 크기 (전체·음악·환경음·효과음·UI)**: `Settings/Audio/DramonMixer` / **볼륨 기본값**: `Managers/Sound`의 `VolumeSettings`
+- **어떤 이벤트에 어떤 소리**: `Managers/Sound/Hooks`의 각 `*SoundHooks` (키 이름) / **드래곤 울음·숨결**: `Dragon##_*`의 울음·숨결 소리
+- **새 소리 넣기**: `Assets/Dramon/Audio` 아래에 키 이름으로 파일을 넣고 `Dramon/사운드 - 폴더에서 소리 자동 연결` (이미 연결된 칸은 덮어쓰지 않음)
+- **소리 다시 만들기**: `Tools/AudioGen/sfx_recipes.py` (효과음) · `bgm_songs.py` (배경음악·환경음) — 원본은 `_AudioRaw/src`
+
 Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트가 덮어쓰지 않습니다.
 
 ### 에디터 메뉴 (`Dramon`)
@@ -382,6 +410,11 @@ Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트�
 | `기능 설치 - v3 4단계 (모드·보스, 현재 Scene)` | 기록 저장·보스전, 붉은 기운·보스 이름 띠(임시), 보스 힌트·모드 선택 화면(배경·제목 그림 칸)·엔딩·게임 오버 기록 창 |
 | `기능 설치 - v3 정식 그림 (현재 Scene)` | v3 정식 그림 Import 설정·이펙트 시트 자르기, 레몬 폭탄·연막 구르기 카드 그림, 잠든 둥지, 클리어 띠·붉은 기운·이름 띠·모드 선택·엔딩 그림, 연타·필살 숨결 예고, 반사·무효 아이콘 연결, 분노·숨결 이펙트 오브젝트 추가 (임시 그림이거나 비어 있을 때만 바꿈) |
 | `기능 설치 - ESC 일시정지 메뉴 (현재 Scene)` | 확인 창 Prefab, Managers/Pause, HUD Canvas/PauseMenu 추가, 위 막대 Restart 버튼 지우기 |
+| `기능 설치 - 사운드 시스템 (현재 Scene)` | 믹서·소리 목록·단계별 음악 표, Managers/Sound(재생기·이벤트 연결), 일시정지 메뉴 볼륨 슬라이더 추가 |
+| `사운드 - 폴더에서 소리 자동 연결` | `Assets/Dramon/Audio`의 파일을 이름으로 빈 소리 칸에 연결 (소리 목록 · 드래곤 울음·숨결 · 상점 안내 효과음) |
+| `사운드 - 빈 소리 목록` | 아직 비어 있는 소리 칸을 Console에 출력 |
+| `사운드 - 재생할 때마다 Console에 적기` | 켜면 소리가 날 때마다 한 줄씩 기록. 플레이를 멈추면 들린 소리 수·안 들린 목록 정리 (`Logs/Dramon_SoundPlayCheck.txt`) |
+| `빌드 - 베타 Windows 64bit (Builds 폴더)` | Build Profiles에서 켜진 Scene으로 `Builds/Beta/Dramon.exe` 빌드 (버전은 Player Settings) |
 | `포켓몬 구도 적용 (현재 Scene)` | DuelLayoutSettings 값을 PlayerSide·플레이어 체력 창에 써 넣기 (누를 때만) |
 | `기능 설치 - 상점 (현재 Scene)` | 강화 4종·아이템 3종·상점 목록 데이터, 목록 줄 Prefab 3개, 강화·아이템 보관과 판매·구매 처리, 상점 창 추가, 상점 버튼 연결 |
 | `Minesweeper/Build Minesweeper Scene` | 초기 지뢰찾기 프로토타입 Scene 구성 |
@@ -389,11 +422,24 @@ Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트�
 ## 작업 기록
 
 ### 2026-11-29
+- **사운드 시스템**: 믹서(전체 › 음악·환경음·효과음·UI), 소리 목록(SoundLibrary), 효과음·음악·환경음 재생기, 단계별 음악 표, 게임 이벤트 → 소리 연결, 일시정지 메뉴 볼륨 슬라이더 3개(저장됨)
+  - 소리 파일 자동 연결 메뉴·빈 소리 목록, 처음 들어오는 소리 Import 설정 자동 적용(효과음 모노·Decompress On Load, 음악·환경음 Streaming)
+  - 기존 스크립트에는 이벤트 알림만 추가 (게임 동작은 그대로)
+- **소리 89개 준비·연결 (빈 칸 0)**: 효과음 79 · 배경음악 6 · 징글 3 · 환경음 1
+  - 효과음: Kenney·OpenGameArt의 CC0 소리를 자르고 겹치고 피치·필터를 바꿔 만듦 (드래곤 10종 울음·숨결은 종마다 다른 재료), 일부는 합성 레이어 추가
+  - 배경음악·징글: 스크립트로 직접 작곡·합성 (타이틀·레몬 표시·검 사냥·결투·보스·엔딩, 결투 승리·스테이지 클리어·게임 오버), 마디 단위 이음새 없는 루프
+  - 밤 숲 환경음: CC0 바람 + 합성 돌풍·나뭇잎·귀뚜라미·먼 부엉이 (60초 루프)
+  - 출처·라이선스·수정 내용: `Assets/Dramon/Audio/CREDITS.md` (CC-BY 없음), 다시 만들기: `Tools/AudioGen/`
+- **플레이 확인**: 레몬 표시 → 검 사냥 → 결투 2번(바위·화염) → 상점 → 일시정지 → 게임 오버 2종까지 진행해 51개 소리가 제때 나는 것 확인, 콘솔 오류 없음
+  - 확인 도구: 플레이를 멈추면 들린 소리 수와 안 들린 목록을 Console·`Logs/`에 정리
+  - 게임에 해당 동작이 없어 안 나는 소리: SFX_Lemon_Remove(레몬 줍기 없음), SFX_Tool_Switch(도구 전환 꺼짐)
+- **베타 빌드 0.9.1-beta (Windows 64bit)**: ESC 메뉴·사운드 포함, `Builds/Beta` + `Builds/Dramon_0.9.1-beta_Win64.zip` (git 제외), 이전 0.9.0-beta 빌드는 삭제
+  - `Dramon/빌드 - 베타 Windows 64bit (Builds 폴더)` 메뉴 추가
 - **ESC 일시정지 메뉴**: 다시하기 / 메인으로 / 게임 종료 (확인 창 Prefab 하나를 같이 씀). 레몬 표시·검 사냥·등장 연출·결투(내 턴·드래곤 턴)·상점·스테이지 클리어에서 ESC → 이어하기, 타이머 정지, 입력 차단, 다시하기·메인으로 동작을 확인함
   - Inspector 조절: 키(기본 ESC), 확인 창 사용 여부, 열지 않을 단계(게임 오버·엔딩)·화면(모드 선택), 버튼 글자·확인 문구, 배경 투명도, 일시정지 중 끌 스크립트 목록
 - **위 막대 Restart 버튼 제거**: 다시하기는 ESC 메뉴로 옮김. 상점 버튼 위치 조정(Pos X −88 → −52)
 - **베타 빌드 0.9.0-beta (Windows 64bit)**: 빌드에는 Forest Scene만 포함, 결과는 `Builds/Beta` (git 제외)
-  - 주의: 이 빌드는 ESC 메뉴 추가 전 버전
+  - 주의: 이 빌드는 ESC 메뉴 추가 전 버전 (0.9.1-beta로 교체됨)
 - **README: 키워드 게임 제작 설명 추가** — 동아리 랜덤 키워드 과제에서 뽑은 키워드(용·검·신)와 각 키워드를 게임에 담은 방식, 지뢰찾기와의 대응표
 
 ### 2026-11-28

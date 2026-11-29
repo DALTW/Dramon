@@ -139,9 +139,13 @@ namespace Dramon
             Enrage();
         }
 
+        /// <summary>보스가 분노했을 때 (소리 연결용)</summary>
+        public event System.Action EnrageStarted;
+
         void Enrage()
         {
             Enraged = true;
+            EnrageStarted?.Invoke();
             finisher = BuildFinisher();
             if (intent != null && finisher != null)
             {

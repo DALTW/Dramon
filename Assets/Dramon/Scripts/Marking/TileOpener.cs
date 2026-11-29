@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Dramon
@@ -11,6 +12,9 @@ namespace Dramon
         [Tooltip("게임 오버를 알릴 단계 관리자")]
         [SerializeField] GamePhaseController phaseController;
 
+        /// <summary>안전한 칸이 열렸을 때 (이번에 열린 칸 수, 연쇄면 2 이상)</summary>
+        public event Action<int> Opened;
+
         /// <summary>가려진 칸 하나를 연다. 첫 번째로 여는 칸과 주변은 항상 안전.</summary>
         public void Open(Vector2Int pos)
         {
@@ -23,7 +27,10 @@ namespace Dramon
                 if (phaseController != null) phaseController.TriggerGameOver(GameOverReason.OpenedNest);
                 return;
             }
+            int before = board.RevealedSafeCount;
             board.RevealSafe(pos);
+            int opened = board.RevealedSafeCount - before;
+            if (opened > 0) Opened?.Invoke(opened);
         }
 
         /// <summary>열린 숫자 칸 주변의 레몬 수가 숫자와 같으면, 남은 주변 칸을 한꺼번에 연다.</summary>

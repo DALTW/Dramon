@@ -18,9 +18,13 @@ namespace Dramon
         void Awake() => Clear();
 
         /// <summary>왼쪽에서 오른쪽으로 화면을 덮는다.</summary>
+        /// <summary>화면을 덮기 시작할 때 (소리 연결용)</summary>
+        public event System.Action CoverStarted;
+
         public IEnumerator Cover(float duration)
         {
             if (image == null) yield break;
+            CoverStarted?.Invoke();
             image.enabled = true;
             image.color = color;
             for (float t = 0f; t < duration; t += Time.deltaTime)

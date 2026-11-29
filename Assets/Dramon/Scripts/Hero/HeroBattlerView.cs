@@ -104,21 +104,25 @@ namespace Dramon
 
         // ── 카드 동작 (재생 후 대기로) ─────────
 
-        public void PlaySlash() => PlayThenIdle(Set?.Slash);
-        public void PlayBlock() => PlayThenIdle(Set?.Block);
-        public void PlayRoll() => PlayThenIdle(Set?.Roll);
-        public void PlayLemonThrow() => PlayThenIdle(Set?.LemonThrow);
-        public void PlayLemonSqueeze() => PlayThenIdle(Set?.LemonSqueeze);
-        public void PlayHerb() => PlayThenIdle(Set?.Herb);
-        public void PlayDrawCard() => PlayThenIdle(Set?.DrawCard);
+        /// <summary>검사 동작이 시작될 때 (소리 연결용)</summary>
+        public event Action<HeroAction> ActionPlayed;
+
+        public void PlaySlash() { ActionPlayed?.Invoke(HeroAction.Slash); PlayThenIdle(Set?.Slash); }
+        public void PlayBlock() { ActionPlayed?.Invoke(HeroAction.Block); PlayThenIdle(Set?.Block); }
+        public void PlayRoll() { ActionPlayed?.Invoke(HeroAction.Roll); PlayThenIdle(Set?.Roll); }
+        public void PlayLemonThrow() { ActionPlayed?.Invoke(HeroAction.LemonThrow); PlayThenIdle(Set?.LemonThrow); }
+        public void PlayLemonSqueeze() { ActionPlayed?.Invoke(HeroAction.LemonSqueeze); PlayThenIdle(Set?.LemonSqueeze); }
+        public void PlayHerb() { ActionPlayed?.Invoke(HeroAction.Herb); PlayThenIdle(Set?.Herb); }
+        public void PlayDrawCard() { ActionPlayed?.Invoke(HeroAction.DrawCard); PlayThenIdle(Set?.DrawCard); }
 
         /// <summary>피격 → 자세 회복 → 대기</summary>
-        public void PlayHit() => PlaySequence(Set?.Hit, Set?.HitRecover);
+        public void PlayHit() { ActionPlayed?.Invoke(HeroAction.Hit); PlaySequence(Set?.Hit, Set?.HitRecover); }
 
         /// <summary>드래곤 브레스 반응: 그 드래곤의 속성 반응 → 자세 회복 → 대기 (반응이 없으면 기본 피격)</summary>
         public void PlayDragonBreathReaction(DragonSpecies species)
         {
             if (species != null) opponent = species;
+            ActionPlayed?.Invoke(HeroAction.Hit);
             var type = opponent != null ? opponent.PlayerHitReaction : HeroReactionType.None;
             var reaction = Set != null ? Set.Reaction(type) : null;
             if (!Has(reaction)) reaction = Set?.Hit;
@@ -138,6 +142,7 @@ namespace Dramon
         /// <summary>피격 → 쓰러짐을 보여 주고, 쓰러진 자세를 정해진 시간 동안 둔 뒤 onShown을 부른다.</summary>
         public void ShowDefeated(Action onShown)
         {
+            ActionPlayed?.Invoke(HeroAction.Defeat);
             StopRoutine();
             StopBreathing();
             if (!isActiveAndEnabled || frameAnimator == null)

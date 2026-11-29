@@ -143,7 +143,10 @@ namespace Dramon
         public void PlayCry()
         {
             if (audioSource != null && species != null && species.Cry != null)
+            {
                 audioSource.PlayOneShot(species.Cry);
+                SoundPlayLog.Report(species.Cry.name);
+            }
         }
 
         void OnDisable() => StopRevert();
