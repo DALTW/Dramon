@@ -23,7 +23,7 @@ namespace Dramon
         [SerializeField] string priceFormat = "{0} G";
 
         public void Setup(MaterialData material, int count, string rarityName, Color rarityColor,
-            Action<MaterialData> sellOne, Action<MaterialData> sellAll)
+            Action<MaterialData> sellOne, Action<MaterialData> sellAll, string nameSuffix = "")
         {
             if (icon != null)
             {
@@ -32,7 +32,7 @@ namespace Dramon
             }
             if (nameLabel != null)
             {
-                nameLabel.text = material.DisplayName;
+                nameLabel.text = material.DisplayName + nameSuffix;
                 nameLabel.color = rarityColor;
             }
             if (rarityLabel != null)

@@ -6,6 +6,7 @@ namespace Dramon
 {
     /// <summary>
     /// 재료 판매 탭: 가진 재료만 줄(ShopSellRow Prefab)로 보여 주고, 1개·모두·흔함 재료 전부 팔기를 처리한다.
+    /// 강화 재료(비늘)는 이름 옆에 "강화 재료"를 붙인다.
     /// 희귀 재료를 모두 팔 때는 확인 창을 띄울 수 있다.
     /// </summary>
     public class ShopSellListUI : MonoBehaviour
@@ -27,6 +28,8 @@ namespace Dramon
         [SerializeField] ShopConfirmDialog confirmDialog;
         [Tooltip("거래 안내 문구")]
         [SerializeField] ShopToastUI toast;
+        [Tooltip("강화 재료(비늘)인지 알려 주는 곳 (비우면 표시 안 함)")]
+        [SerializeField] UpgradeScalePicker scalePicker;
 
         [Header("희귀도 표시")]
         [SerializeField] string commonName = "흔함";
@@ -35,6 +38,10 @@ namespace Dramon
         [SerializeField] Color uncommonColor = new Color32(0x1F, 0x5F, 0xA8, 0xFF);
         [SerializeField] string rareName = "희귀";
         [SerializeField] Color rareColor = new Color32(0x8A, 0x2B, 0xB8, 0xFF);
+
+        [Header("강화 재료 표시")]
+        [Tooltip("강화 재료(비늘) 이름 뒤에 붙는 표시 (실수로 다 팔지 않게). 리치 텍스트 가능")]
+        [SerializeField] string upgradeMaterialTag = " <size=9><color=#1E7A1E>강화 재료</color></size>";
 
         [Header("버튼 색")]
         [Tooltip("누를 수 있을 때 [흔함 재료 전부 팔기] 버튼 색")]
@@ -110,7 +117,8 @@ namespace Dramon
                 foreach (var m in materials)
                 {
                     var row = Instantiate(rowPrefab, listRoot);
-                    row.Setup(m, Inventory.GetCount(m), RarityName(m.Rarity), RarityColor(m.Rarity), SellOne, SellAll);
+                    string tag = scalePicker != null && scalePicker.IsScale(m) ? upgradeMaterialTag : "";
+                    row.Setup(m, Inventory.GetCount(m), RarityName(m.Rarity), RarityColor(m.Rarity), SellOne, SellAll, tag);
                     rows.Add(row);
                     if (m.Rarity == MaterialRarity.Common) anyCommon = true;
                 }

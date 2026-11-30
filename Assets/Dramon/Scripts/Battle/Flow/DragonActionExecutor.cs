@@ -20,13 +20,13 @@ namespace Dramon
         [SerializeField] BattleMotionLink motions;
         [Tooltip("떠오르는 숫자")]
         [SerializeField] FloatingNumberUI floating;
-        [Tooltip("진행 문구")]
-        [SerializeField] BattleLogMessage log;
+        [Tooltip("결투 기록 (로그 창·메시지 창이 같이 씀)")]
+        [SerializeField] BattleLog battleLog;
         [Tooltip("숨결 공격 때 보여 줄 숨결 이펙트 (비우면 이펙트 없음)")]
         [SerializeField] BreathEffectView breathEffect;
 
         [Header("연출 시간")]
-        [Tooltip("공격 모션이 시작되고 피해가 들어가기까지(초)")]
+        [Tooltip("공격 모션이 시작되고 피해가 들어가기까지(초). 숨결은 숨결 이펙트(BreathFX의 BreathEffectView 타이밍)가 검사에게 닿는 순간을 써요")]
         [Min(0f)]
         [SerializeField] float attackLead = 0.25f;
         [Tooltip("연타에서 한 번 때리고 다음까지 기다리는 시간(초)")]
@@ -40,8 +40,10 @@ namespace Dramon
         [SerializeField] string blockedSuffix = " ({0} 막음)";
         [Tooltip("숨결 상태가 붙을 때 덧붙는 문구. {0} = 상태 이름, {1} = 수치")]
         [SerializeField] string statusSuffix = ", {0} {1}";
-        [Tooltip("{0} = 드래곤 이름, {1} = 행동 이름")]
-        [SerializeField] string negatedFormat = "연막 속으로 피했다! {0}의 {1} 무효";
+        [Tooltip("연막 구르기로 피해를 무효로 했을 때. {0} = 드래곤 이름, {1} = 행동 이름")]
+        [SerializeField] string negatedFormat = "연막으로 {1}의 피해를 피했다!";
+        [Tooltip("연막으로 피해는 막았지만 숨결 상태는 걸렸을 때 덧붙는 문구. {0} = 상태 이름, {1} = 수치")]
+        [SerializeField] string negatedStatusSuffix = " {0} {1}는 걸렸다";
         [Tooltip("반사 피해 문구. {0} = 반사 피해")]
         [SerializeField] string reflectSuffix = ", 반사 {0}";
         [Tooltip("{0} = 드래곤 이름, {1} = 방어")]
@@ -51,6 +53,20 @@ namespace Dramon
         [Tooltip("{0} = 드래곤 이름, {1} = 강화량")]
         [SerializeField] string buffFormat = "{0}이(가) 힘을 모은다! 다음 공격 +{1}";
 
+        [Header("기록 문구 — 연타·강화 공격의 한 번마다 (로그 창에만)")]
+        [Tooltip("{0} = 드래곤 이름, {1} = 행동 이름, {2} = 몇 번째/모두 (연타일 때만), {3} = 피해 계산")]
+        [SerializeField] string hitDetailFormat = "{0}의 {1}{2}! {3}";
+        [Tooltip("연타에서 몇 번째인지. {0} = 몇 번째, {1} = 모두 몇 번")]
+        [SerializeField] string hitIndexFormat = " [{0}/{1}]";
+        [Tooltip("강화로 늘어난 부분. {0} = 강화량, {1} = 합계")]
+        [SerializeField] string bonusPart = " + 강화 {0} = {1}";
+        [Tooltip("피해 끝말")]
+        [SerializeField] string damageWord = " 피해";
+        [Tooltip("내 방어에 막혔을 때. {0} = 막힌 양, {1} = 들어간 피해")]
+        [SerializeField] string blockedPart = " (방어 {0} 막힘, {1} 들어감)";
+        [Tooltip("반사 피해. {0} = 반사로 드래곤이 받은 피해")]
+        [SerializeField] string reflectPart = ", 반사 {0}";
+
         /// <summary>그 행동 한 번의 피해·수치 (공격이면 배율, 강화 보너스 포함)</summary>
         public int DamageOf(DragonActionData action)
         {
@@ -58,6 +74,21 @@ namespace Dramon
             int v = scaling != null ? scaling.Value(action) : action.Value;
             if (action.IsAttack && dragon != null) v += dragon.NextAttackBonus;
             return v;
+        }
+
+        /// <summary>강화 전 한 번의 수치 (배율 반영) — 예고 표시용</summary>
+        public int BaseDamageOf(DragonActionData action) => action == null ? 0 : scaling != null ? scaling.Value(action) : action.Value;
+
+        /// <summary>다음 공격의 첫 번째 타격에 붙을 강화 — 예고 표시용</summary>
+        public int PendingAttackBonus => dragon != null ? dragon.NextAttackBonus : 0;
+
+        /// <summary>연타 예고 숫자: "16×2" (강화가 있으면 첫 번째에만 붙으니 "16×2+3")</summary>
+        public string MultiHitLabel(DragonActionData action)
+        {
+            if (action == null) return "";
+            int bonus = PendingAttackBonus;
+            string s = $"{BaseDamageOf(action)}×{Mathf.Max(1, action.Hits)}";
+            return bonus > 0 ? $"{s}+{bonus}" : s;
         }
 
         /// <summary>드래곤이 행동을 시작할 때 (종, 행동) — 소리 연결용</summary>
@@ -78,19 +109,19 @@ namespace Dramon
                 case DragonActionType.Defend:
                     dragon.GainBlock(action.Value);
                     if (floating != null) floating.OnDragon($"+{action.Value}", FloatingNumberUI.Kind.Block);
-                    Log(string.Format(defendFormat, dragonName, action.Value));
+                    Log(string.Format(defendFormat, dragonName, action.Value), BattleLogCategory.Dragon);
                     break;
                 case DragonActionType.Heal:
                 {
                     int h = dragon.Heal(action.Value);
                     if (floating != null) floating.OnDragon($"+{h}", FloatingNumberUI.Kind.Heal);
-                    Log(string.Format(healFormat, dragonName, h));
+                    Log(string.Format(healFormat, dragonName, h), BattleLogCategory.StatusHeal);
                     break;
                 }
                 case DragonActionType.Buff:
                     dragon.AddAttackBonus(action.Value);
                     if (floating != null) floating.OnDragon($"공격 +{action.Value}", FloatingNumberUI.Kind.Status);
-                    Log(string.Format(buffFormat, dragonName, action.Value));
+                    Log(string.Format(buffFormat, dragonName, action.Value), BattleLogCategory.Dragon);
                     break;
             }
         }
@@ -103,22 +134,38 @@ namespace Dramon
             bool breath = action.Type == DragonActionType.Breath;
 
             if (action.PlayAttackMotion && motions != null) motions.DragonAttack();
-            if (breath && breathEffect != null) breathEffect.Play(species);
-            if (attackLead > 0f) yield return new WaitForSeconds(attackLead);
+            // 숨결: 입에서 나온 이펙트가 검사에게 닿는 프레임까지 기다린 뒤 피해·검사 반응 (이펙트가 없으면 다른 공격처럼 attackLead)
+            if (breath && breathEffect != null)
+            {
+                breathEffect.Play(species, action.PlayAttackMotion);
+                yield return breathEffect.WaitForHit(species, action.PlayAttackMotion);
+            }
+            else if (attackLead > 0f) yield return new WaitForSeconds(attackLead);
 
-            // 연막 구르기: 이 공격 전체를 무효
+            // 연막 구르기: 이 공격 행동의 피해만 무효 (연타면 모든 타격). 숨결의 상태 효과는 막지 못해요
             if (player.TryConsumeNegate())
             {
                 if (motions != null) motions.HeroDodge();
                 if (floating != null) floating.OnPlayer("무효", FloatingNumberUI.Kind.Block);
-                Log(string.Format(negatedFormat, dragonName, action.DisplayName));
+                string negated = string.Format(negatedFormat, dragonName, action.DisplayName);
+                if (breath && action.Status != StatusType.None && action.StatusAmount > 0 && playerStatus != null && !player.IsDead)
+                {
+                    playerStatus.Add(action.Status, action.StatusAmount);
+                    string statusName = StatusNames.Korean(action.Status);
+                    if (floating != null) floating.OnPlayer($"{statusName} +{action.StatusAmount}", FloatingNumberUI.Kind.Status);
+                    negated += string.Format(negatedStatusSuffix, statusName, action.StatusAmount);
+                }
+                Log(negated, BattleLogCategory.Dragon);
                 yield break;
             }
 
             int lost = 0, blocked = 0, reflected = 0;
+            bool detail = hits > 1 || bonus > 0; // 한 번마다 계산 과정을 로그 창에 (한 번짜리는 아래 요약 줄로 충분)
             for (int i = 0; i < hits; i++)
             {
-                int dmg = perHit + (i == 0 ? bonus : 0);
+                int hitBonus = i == 0 ? bonus : 0;
+                int dmg = perHit + hitBonus;
+                int reflectedBefore = reflected;
                 var (b, l) = player.TakeAttack(dmg, action.BlockIgnoreRatio);
                 lost += l;
                 blocked += b;
@@ -140,6 +187,7 @@ namespace Dramon
                     if (floating != null && rl > 0) floating.OnDragon($"-{rl}", FloatingNumberUI.Kind.Damage);
                     if (motions != null && rl > 0) motions.DragonHurt();
                 }
+                if (detail) LogHit(dragonName, action, i + 1, hits, perHit, hitBonus, dmg, b, l, reflected - reflectedBefore);
                 if (player.IsDead || (dragon != null && dragon.IsDead)) break;
                 if (i < hits - 1 && hitInterval > 0f) yield return new WaitForSeconds(hitInterval);
             }
@@ -156,12 +204,27 @@ namespace Dramon
                 text += string.Format(statusSuffix, name, action.StatusAmount);
             }
             if (reflected > 0) text += string.Format(reflectSuffix, reflected);
-            Log(text);
+            Log(text, BattleLogCategory.Dragon);
         }
 
-        void Log(string text)
+        /// <summary>연타·강화 공격 한 번: "화염룡의 연타 [1/3]! 4 피해 (방어 4 막힘, 0 들어감)"</summary>
+        void LogHit(string dragonName, DragonActionData action, int index, int count, int perHit, int hitBonus, int dmg, int blocked, int lost, int reflected)
         {
-            if (log != null) log.Show(text);
+            if (battleLog == null) return;
+            var sb = new System.Text.StringBuilder();
+            sb.Append(perHit);
+            if (hitBonus > 0) sb.AppendFormat(bonusPart, hitBonus, dmg);
+            sb.Append(damageWord);
+            if (blocked > 0) sb.AppendFormat(blockedPart, blocked, lost);
+            if (reflected > 0) sb.AppendFormat(reflectPart, reflected);
+            string index_ = count > 1 ? string.Format(hitIndexFormat, index, count) : "";
+            battleLog.Add(string.Format(hitDetailFormat, dragonName, action.DisplayName, index_, sb), BattleLogCategory.Dragon);
+        }
+
+        /// <summary>대표 줄 (메시지 창에도 보임)</summary>
+        void Log(string text, BattleLogCategory category)
+        {
+            if (battleLog != null) battleLog.Add(text, category, true);
         }
     }
 }

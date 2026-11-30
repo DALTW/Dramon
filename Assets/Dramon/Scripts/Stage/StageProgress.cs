@@ -65,6 +65,10 @@ namespace Dramon
         public StageRules.StageValues Next => Rules != null ? Rules.Get(Stage + 1) : default;
         /// <summary>마지막 클리어 보상</summary>
         public int LastClearGold { get; private set; }
+        /// <summary>이번 스테이지에서 기습 결투로 줄어든 깨어난 둥지 수</summary>
+        public int AmbushAwakenedReduction { get; private set; }
+        /// <summary>이번 스테이지 검 사냥 때 싸울 깨어난 둥지 수 (스테이지 값 − 기습 결투로 줄어든 수, 최소 0)</summary>
+        public int AwakenedThisStage => Mathf.Max(0, Current.awakened - AmbushAwakenedReduction);
 
         /// <summary>일반 모드 클리어 시간(초)</summary>
         public float LastClearSeconds { get; private set; }
@@ -76,6 +80,8 @@ namespace Dramon
         /// <summary>지금이 모드의 마지막 스테이지인지 (무한 모드는 항상 false)</summary>
         public bool IsLastStage => mode != null && !mode.IsEndless && Stage >= mode.LastStage;
         public ProgressSave Save => save;
+        /// <summary>결투 진행 (테스트 버튼·에디터용)</summary>
+        public DuelSession Duel => duelSession;
         public BossFight Boss => bossFight;
 
         float runStartTime;
@@ -89,8 +95,11 @@ namespace Dramon
 
         int StartStage => Application.isEditor && testStartStage > 0 ? testStartStage : 1;
 
+        GamePhase lastPhase;
+
         void OnEnable()
         {
+            if (phaseController != null) phaseController.PhaseChanged += HandlePhaseChanged;
             if (phaseController != null) phaseController.Restarted += BeginRun;
             if (duelSession != null)
             {
@@ -101,6 +110,7 @@ namespace Dramon
 
         void OnDisable()
         {
+            if (phaseController != null) phaseController.PhaseChanged -= HandlePhaseChanged;
             if (phaseController != null) phaseController.Restarted -= BeginRun;
             if (duelSession != null)
             {
@@ -144,6 +154,7 @@ namespace Dramon
         {
             Current = Rules != null ? Rules.Get(Stage) : new StageRules.StageValues { stage = Stage };
             DuelsInStage = 0;
+            AmbushAwakenedReduction = 0;
             if (applyStageBoard && Rules != null)
             {
                 if (nestPlacer != null) nestPlacer.SetStageNestCount(Current.nests);
@@ -170,6 +181,7 @@ namespace Dramon
         void HandleDuelEnded(bool won)
         {
             if (!won) return;
+            if (duelSession != null && duelSession.IsAmbush) return; // 기습 결투는 레몬 표시로 돌아가요 (스테이지 클리어와 상관없음)
             if (bossFight != null && bossFight.IsActive)
             {
                 bossFight.End();
@@ -177,9 +189,30 @@ namespace Dramon
                 return;
             }
             if (board == null || board.SealedNestCount > 0) return;
+            FinishStageDuels();
+        }
+
+        /// <summary>기습 결투로 깨어난 둥지가 줄었을 때 (NestAmbushHandler가 호출): 이번 스테이지 깨어난 둥지 −1 (최소 0)</summary>
+        public void ReduceAwakenedByAmbush()
+        {
+            if (AwakenedThisStage > 0) AmbushAwakenedReduction++;
+        }
+
+        /// <summary>검 사냥으로 싸울 둥지가 더 없음 → 마지막 스테이지면 보스전, 아니면 스테이지 클리어</summary>
+        void FinishStageDuels()
+        {
             StopAllCoroutines();
             if (IsLastStage && mode.UseBoss && bossFight != null && bossFight.Boss != null) StartCoroutine(BossLater());
             else StartCoroutine(ClearLater());
+        }
+
+        void HandlePhaseChanged(GamePhase phase)
+        {
+            var previous = lastPhase;
+            lastPhase = phase;
+            // 기습 결투로 깨어난 둥지가 0이 되면 검 사냥에서 싸울 둥지가 없음 → 바로 클리어(또는 보스전)
+            if (phase == GamePhase.SwordHunt && previous == GamePhase.MarkingComplete && board != null && board.SealedNestCount == 0)
+                FinishStageDuels();
         }
 
         IEnumerator BossLater()
@@ -234,6 +267,29 @@ namespace Dramon
             }
             if (bossFight.Boss == null) bossFight.PrepareRun(mode);
             bossFight.StartBoss();
+        }
+
+        /// <summary>
+        /// 테스트: 지금 스테이지에서 일반 결투를 바로 시작 (레몬 표시는 정답대로 자동으로 끝내고 깨어난 둥지 하나와 결투).
+        /// 같은 스테이지에서 다시 누르면 두 번째 결투 (스테이지 결투 번호가 늘어남).
+        /// </summary>
+        public void TestStartDuel()
+        {
+            if (!Application.isEditor || phaseController == null || duelSession == null || board == null) return;
+            if (phaseController.Phase == GamePhase.LemonMarking) board.TestSolveMarking();
+            if (phaseController.Phase == GamePhase.MarkingComplete) phaseController.BeginSwordHunt();
+            if (phaseController.Phase != GamePhase.SwordHunt)
+            {
+                Debug.LogWarning("[Dramon] 테스트 결투: 레몬 표시 또는 검 사냥 중에 눌러요.", this);
+                return;
+            }
+            var nests = board.GetSealedNests();
+            if (nests.Count == 0)
+            {
+                Debug.LogWarning("[Dramon] 테스트 결투: 이번 스테이지에 남은 깨어난 둥지가 없어요. [스테이지 클리어] 뒤 다음 스테이지에서 눌러요.", this);
+                return;
+            }
+            duelSession.TryStart(board.TileAt(nests[0]));
         }
 
         /// <summary>테스트: 골드 추가</summary>

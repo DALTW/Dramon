@@ -286,6 +286,7 @@ MonoBehaviour:
   reasonLabel: {fileID: 4897021887227549170}
   actionButton: {fileID: 7079447044125147484}
   actionLabel: {fileID: 8155543002110458076}
+  reducedCostColor: {r: 0.04, g: 0.38, b: 0.06, a: 1}
   enabledButtonColor: {r: 1, g: 1, b: 1, a: 1}
   disabledButtonColor: {r: 0.55, g: 0.52, b: 0.48, a: 1}
 --- !u!1 &3828555758321602553
@@ -594,9 +595,9 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 10
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 7
+    m_MaxSize: 10
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1

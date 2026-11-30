@@ -11,7 +11,7 @@ namespace Dramon.EditorTools
     /// v3 1단계: 스테이지·보스·모드 데이터 + 카드 결투 2단계(상태 효과·산미·의도 아이콘·숨결/회복/강화·모션·떠오르는 숫자·카드 강화 수치)를
     /// 지금 열린 Forest Scene에 추가한다. 카드 결투 1단계가 없으면 먼저 설치한다.
     /// - 데이터: Settings/Stage/StageRules·BossRules, Settings/Modes/Mode_Normal·Mode_Endless,
-    ///   Settings/Cards/Card_LemonBomb·Card_SmokeRoll (임시 그림), 카드 15종 강화 수치, 드래곤 보스 힌트
+    ///   Settings/Cards/Card_LemonBomb·Card_SmokeRoll (정식 그림이 없을 때만 임시 그림), 카드 15종 강화 수치, 드래곤 보스 힌트
     /// - Prefabs/UI/Battle/FloatingNumber, StatusIconView
     /// - Managers/Battle 아래: CardStatCalculator, BattleMotionLink, StatusEffectProcessor, Stats/PlayerStatus·DragonStatus,
     ///   Deck/CardUpgradeState, Dragon/DragonScaling
@@ -159,7 +159,6 @@ namespace Dramon.EditorTools
             var resolver = battle.GetComponentInChildren<CardEffectResolver>(true);
             var executor = battle.GetComponentInChildren<DragonActionExecutor>(true);
             var intent = battle.GetComponentInChildren<DragonIntentPicker>(true);
-            var log = screen.GetComponent<BattleLogMessage>();
 
             // ── 화면 ─────────────────────────────
             var floating = BuildFloatingNumbers(panel, floatingPrefab, hero, dragonView);
@@ -192,7 +191,6 @@ namespace Dramon.EditorTools
             SetRefIfEmpty(playerTurn, "dragonStatus", dragonStatus);
             SetRefIfEmpty(playerTurn, "motions", motions);
             SetRefIfEmpty(playerTurn, "floating", floating);
-            SetRefIfEmpty(playerTurn, "log", log);
 
             SetRefIfEmpty(executor, "playerStatus", playerStatus);
             SetRefIfEmpty(executor, "scaling", scaling);

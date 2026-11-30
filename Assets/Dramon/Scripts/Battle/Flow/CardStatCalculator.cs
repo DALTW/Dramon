@@ -23,15 +23,32 @@ namespace Dramon
         [Tooltip("젖음일 때 얻는 방어 배율 (0.5 = −50%, 내림)")]
         [Range(0f, 1f)] [SerializeField] float drenchedBlockMultiplier = 0.5f;
 
-        public bool IsUpgraded(CardData card) => cardUpgrades != null && cardUpgrades.IsUpgraded(card);
+        [Header("카드 이름")]
+        [Tooltip("강화한 카드 이름 형식 (상점 목록). {0} = 카드 이름, {1} = 강화 단계")]
+        [SerializeField] string levelNameFormat = "{0} +{1}";
 
-        public int Cost(CardData card) => card != null ? card.CostFor(IsUpgraded(card)) : 0;
+        /// <summary>카드 종류의 강화 단계 (0 = 강화 전)</summary>
+        public int Level(CardData card) => cardUpgrades != null ? cardUpgrades.GetLevel(card) : 0;
+
+        public bool IsUpgraded(CardData card) => Level(card) > 0;
+
+        public int Cost(CardData card) => card != null ? card.CostFor(Level(card)) : 0;
 
         /// <summary>강화만 반영한 효과 (상태 효과 전)</summary>
-        public CardEffect BaseEffect(CardData card, int i) => card.EffectFor(i, IsUpgraded(card));
+        public CardEffect BaseEffect(CardData card, int i) => card.EffectFor(i, Level(card));
 
-        /// <summary>공격 피해 한 번의 최종 값 (산미·드래곤 방어 전)</summary>
-        public int AttackDamage(CardData card, int raw)
+        /// <summary>단계를 붙인 카드 이름 ("검 베기 +3", 강화 전이면 이름만)</summary>
+        public string NameOf(CardData card) => NameAt(card, Level(card));
+
+        /// <summary>level 단계일 때의 카드 이름</summary>
+        public string NameAt(CardData card, int level) =>
+            card == null ? "" : level > 0 ? string.Format(levelNameFormat, card.DisplayName, level) : card.DisplayName;
+
+        /// <summary>지금 공포가 걸려 있어 공격 피해가 줄어드는지</summary>
+        public bool FearActive => playerStatus != null && playerStatus.Has(StatusType.Fear);
+
+        /// <summary>공격 피해 한 번: 카드 피해 + 강화까지 (공포·산미·드래곤 방어 전) — 기록에 계산 과정을 보여 줄 때 씀</summary>
+        public int AttackBeforeStatus(CardData card, int raw)
         {
             int v = raw;
             if (playerUpgrades != null)
@@ -39,7 +56,14 @@ namespace Dramon
                 if (card != null && card.HasTag(CardTag.Sword)) v += playerUpgrades.GetBonus(UpgradeStat.SwordAttack);
                 v += playerUpgrades.GetBonus(UpgradeStat.AttackPower);
             }
-            if (playerStatus != null && playerStatus.Has(StatusType.Fear)) v = Mathf.FloorToInt(v * fearDamageMultiplier);
+            return v;
+        }
+
+        /// <summary>공격 피해 한 번의 최종 값 (산미·드래곤 방어 전)</summary>
+        public int AttackDamage(CardData card, int raw)
+        {
+            int v = AttackBeforeStatus(card, raw);
+            if (FearActive) v = Mathf.FloorToInt(v * fearDamageMultiplier);
             return Mathf.Max(0, v);
         }
 
@@ -53,44 +77,91 @@ namespace Dramon
         }
 
         /// <summary>카드 설명에 넣을 효과별 최종 수치</summary>
-        public List<int> DisplayValues(CardData card) => DisplayValues(card, IsUpgraded(card));
+        public List<int> DisplayValues(CardData card) => DisplayValues(card, Level(card));
 
-        /// <summary>강화 여부를 정해서 계산한 효과별 최종 수치 (상점 강화 미리보기용)</summary>
-        public List<int> DisplayValues(CardData card, bool upgraded)
+        /// <summary>level 단계로 계산한 효과별 최종 수치 (상점 강화 미리보기용)</summary>
+        public List<int> DisplayValues(CardData card, int level) => NumbersAt(card, level).values;
+
+        /// <summary>level 단계로 계산한 효과별 최종 수치·횟수·추가 수치</summary>
+        public CardText.Numbers NumbersAt(CardData card, int level)
         {
-            var list = new List<int>();
-            if (card == null) return list;
+            var n = new CardText.Numbers();
+            if (card == null) return n;
             for (int i = 0; i < card.Effects.Count; i++)
             {
-                var e = card.EffectFor(i, upgraded);
+                var e = card.EffectFor(i, level);
                 switch (e.type)
                 {
                     case CardEffectType.Damage:
                     case CardEffectType.MultiDamage:
-                        list.Add(AttackDamage(card, e.value));
+                        n.values.Add(AttackDamage(card, e.value));
                         break;
                     case CardEffectType.Block:
-                        list.Add(Block(e.value));
+                        n.values.Add(e.value > 0 ? Block(e.value) : 0); // 0 = 아직 강화로 열리지 않은 방어 (설명 줄도 숨김)
                         break;
                     default:
-                        list.Add(e.value);
+                        n.values.Add(e.value);
                         break;
                 }
+                n.counts.Add(e.count);
+                n.bonuses.Add(e.bonus);
             }
-            return list;
+            return n;
         }
 
         /// <summary>카드 설명 (최종 수치, 바뀐 숫자는 초록색)</summary>
-        public string Describe(CardData card) => DescribeAs(card, IsUpgraded(card));
+        public string Describe(CardData card) => DescribeAt(card, Level(card));
 
-        /// <summary>강화 여부를 정해서 만든 카드 설명 (상점 강화 탭의 "지금 → 강화 후")</summary>
-        public string DescribeAs(CardData card, bool upgraded)
+        /// <summary>
+        /// 결투 중 손패 카드 설명: 드래곤에게 산미가 있으면 피해 숫자에 산미를 더하고 그 숫자는 sourColor로 (보여주기만, 계산은 그대로).
+        /// 산미가 없으면 Describe와 같아요.
+        /// </summary>
+        public string DescribeInBattle(CardData card, int sour, string sourColor)
         {
             if (card == null) return "";
-            var finals = DisplayValues(card, upgraded);
-            var counts = new List<int>();
-            for (int i = 0; i < card.Effects.Count; i++) counts.Add(card.EffectFor(i, upgraded).count);
-            return CardText.Format(card, finals, counts);
+            if (sour <= 0) return Describe(card);
+            int level = Level(card);
+            var numbers = NumbersAt(card, level);
+            var finals = numbers.values;
+            var highlight = new List<bool>();
+            int bonus = 0, bonusIndex = -1, firstDamage = -1;
+            for (int i = 0; i < card.Effects.Count; i++)
+            {
+                var e = card.EffectFor(i, level);
+                bool hit = e.type == CardEffectType.Damage || e.type == CardEffectType.MultiDamage;
+                if (hit && i < finals.Count) finals[i] += sour; // 때릴 때마다 + 산미 (CardEffectResolver와 같은 순서)
+                if (e.type == CardEffectType.Damage && firstDamage < 0) firstDamage = i;
+                if (e.type == CardEffectType.BonusDamageIfSour) { bonus += e.value; bonusIndex = i; }
+                highlight.Add(hit);
+            }
+            // 산미가 있으면 더해지는 피해(드래곤 슬레이어): 첫 피해에 더해진 뒤 공포가 함께 적용되므로 실제로 늘어나는 만큼을 보여 줌
+            if (bonusIndex >= 0 && firstDamage >= 0 && bonusIndex < finals.Count)
+            {
+                int raw = card.EffectFor(firstDamage, level).value;
+                finals[bonusIndex] = AttackDamage(card, raw + bonus) - AttackDamage(card, raw);
+                highlight[bonusIndex] = true;
+            }
+            return CardText.Format(card, finals, numbers.counts, highlight: highlight, highlightColor: sourColor, finalBonuses: numbers.bonuses);
+        }
+
+        /// <summary>level 단계로 만든 카드 설명 (카드 기본값보다 커진 숫자는 초록색)</summary>
+        public string DescribeAt(CardData card, int level)
+        {
+            if (card == null) return "";
+            var n = NumbersAt(card, level);
+            return CardText.Format(card, n.values, n.counts, finalBonuses: n.bonuses);
+        }
+
+        /// <summary>
+        /// 상점 강화 탭: level 단계에서 한 단계 올렸을 때의 설명. 지금 단계보다 바뀌는 숫자만 초록색,
+        /// changedFormat("{0}→{1}")이 있으면 "지금→다음"으로.
+        /// </summary>
+        public string DescribeNextLevel(CardData card, int level, string changedFormat = null)
+        {
+            if (card == null) return "";
+            var now = NumbersAt(card, level);
+            var next = NumbersAt(card, level + 1);
+            return CardText.Format(card, next.values, next.counts, next.bonuses, now, changedFormat: changedFormat);
         }
     }
 }

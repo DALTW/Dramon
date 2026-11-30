@@ -12,7 +12,7 @@ namespace Dramon.EditorTools
     /// <summary>
     /// v3 정식 그림 연결 (현재 Scene):
     /// - Import 설정 (처음 한 번만): Sprite, Point, 압축 없음, PPU 32. FX_BossEnrage_Sheet(4칸 128×128)·FX_Breath_Sheet(5칸 160×120)는 프레임으로 자르기
-    /// - 카드: 레몬 폭탄(그림 + 완성 카드), 연막 구르기(그림만, 완성 카드는 비워 둠)
+    /// - 카드: 레몬 폭탄·연막 구르기 (그림 + 완성 카드, 완성 카드는 비어 있을 때만 연결)
     /// - 숲: ForestTileSpriteSet의 잠든 둥지(Nest_Dormant)
     /// - Scene: 스테이지 클리어 띠, 붉은 기운, 보스 이름 띠, 모드 선택 배경·제목·잠금, 엔딩 그림, 연타·필살 숨결 예고, 반사·무효 상태 아이콘
     /// - 새 오브젝트: DuelScreen/Panel/DragonSide/Dragon/EnrageFX(분노 이펙트), DuelScreen/Panel/BreathFX(숨결 이펙트)
@@ -28,6 +28,7 @@ namespace Dramon.EditorTools
         const string LemonBombArt = "Battle/Cards/Art/CardArt_LemonBomb";
         const string LemonBombCard = "Battle/Cards/Composed/Card_LemonBomb";
         const string SmokeRollArt = "Battle/Cards/Art/CardArt_SmokeRoll";
+        const string SmokeRollCard = "Battle/Cards/Composed/Card_SmokeRoll"; // 완성 카드: 연결만 하고 Import 설정은 건드리지 않음
         const string MultiHitIcon = "Battle/Cards/Icons/Icon_Intent_MultiHit";
         const string FinisherIcon = "Battle/Cards/Icons/Icon_Intent_Finisher";
         const string ReflectIcon = "Battle/Cards/Icons/Icon_Status_Reflect";
@@ -90,7 +91,7 @@ namespace Dramon.EditorTools
 
             // ── 카드 ────────────────────────────
             SetupCard("Card_LemonBomb", "CardArt_ThrownLemon", Load(LemonBombArt), Load(LemonBombCard));
-            SetupCard("Card_SmokeRoll", "CardArt_DodgeRoll", Load(SmokeRollArt), null); // 완성 카드는 비워 둠 (기본 방어 틀 + 그림)
+            SetupCard("Card_SmokeRoll", "CardArt_DodgeRoll", Load(SmokeRollArt), Load(SmokeRollCard)); // 완성 카드는 비어 있을 때만 연결
 
             // ── 숲: 잠든 둥지 ─────────────────────
             var tileSet = AssetDatabase.LoadAssetAtPath<ForestTileSpriteSet>(DramonAssetBuilder.TileSpriteSetPath);

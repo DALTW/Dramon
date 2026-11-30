@@ -8,6 +8,7 @@ namespace Dramon
     /// 검 사냥 단계의 결투 한 판을 관리한다.
     /// 봉인된 둥지에 들어가면 DragonSpawnList에서 드래곤을 무작위로 정하고(깜짝 등장) 등장 연출 → 결투.
     /// 이기면 드래곤 패배 모션 → 재료 드랍 → 전리품 창 → [확인] → 페이드 아웃 후 그 둥지를 정화하고 검 사냥으로. 지면 바로 게임 오버.
+    /// 레몬 표시 중 둥지를 열면 기습 결투 (드래곤 선공, 이기면 레몬 표시로 돌아감).
     /// </summary>
     public class DuelSession : MonoBehaviour
     {
@@ -58,6 +59,9 @@ namespace Dramon
 
         /// <summary>지금 결투가 보스전인지</summary>
         public bool IsBossDuel { get; private set; }
+        /// <summary>지금(또는 마지막) 결투가 레몬 표시 중 둥지를 열어 생긴 기습 결투인지</summary>
+        public bool IsAmbush { get; private set; }
+        bool ambushDragonFirst;
 
         /// <summary>이번 판 일반 결투에서 뺄 드래곤 (보스). null이면 빼지 않음. DragonSpawnList 에셋은 그대로</summary>
         public void SetExcludedSpecies(DragonSpecies species)
@@ -72,6 +76,8 @@ namespace Dramon
         public event Action<DragonSpecies> EncounterStarted;
         /// <summary>결투가 끝날 때 (true = 승리)</summary>
         public event Action<bool> DuelEnded;
+        /// <summary>기습 결투에서 이겼을 때 (드래곤이 쓰러지는 순간, 전리품 창보다 먼저)</summary>
+        public event Action AmbushWon;
         /// <summary>승리해서 재료를 얻었을 때 (드래곤, 얻은 재료 목록)</summary>
         public event Action<DragonSpecies, IReadOnlyList<LootEntry>> LootGranted;
 
@@ -94,16 +100,11 @@ namespace Dramon
             var nest = nestTile.GridPosition;
             if (board == null || !board.IsSealedNest(nest)) return false;
 
-            var species = TestFixedSpecies;
-            if (species != null && excluded.Contains(species)) species = null; // 테스트 고정 드래곤이 이번 판 보스면 무작위로
-            if (species == null && spawnList != null) species = spawnList.PickRandom(lastSpecies, excluded);
-            if (species == null)
-            {
-                Debug.LogWarning("[Dramon] DuelSession: DragonSpawnList에 나올 수 있는 드래곤이 없어요.", this);
-                return false;
-            }
+            var species = PickSpecies();
+            if (species == null) return false;
 
             IsBossDuel = false;
+            IsAmbush = false;
             CurrentNest = nest;
             CurrentSpecies = species;
             lastSpecies = species;
@@ -121,6 +122,48 @@ namespace Dramon
         }
 
         /// <summary>
+        /// 기습 결투 시작 (레몬 표시 중 둥지 칸을 열었을 때 NestAmbushHandler가 호출): 등장 연출 → 카드 결투.
+        /// dragonStrikesFirst면 내 첫 턴 전에 드래곤이 첫 행동을 먼저 해요. 이기면 둥지를 정화하고 레몬 표시로 돌아가요. 시작했으면 true.
+        /// </summary>
+        public bool TryStartAmbush(ForestTile nestTile, bool dragonStrikesFirst)
+        {
+            if (nestTile == null || phaseController == null || phaseController.Phase != GamePhase.LemonMarking) return false;
+            var nest = nestTile.GridPosition;
+            if (board == null || !board.IsNest(nest) || !board.IsUntouched(nest)) return false;
+
+            var species = PickSpecies(); // 이번 판 보스는 일반 결투처럼 빼요
+            if (species == null) return false;
+
+            IsBossDuel = false;
+            IsAmbush = true;
+            ambushDragonFirst = dragonStrikesFirst;
+            CurrentNest = nest;
+            CurrentSpecies = species;
+            lastSpecies = species;
+            ending = false;
+
+            board.ActivateNest(nest, species.NestSprites);
+            EncounterPreparing?.Invoke(species);
+            if (dragonHealth != null) dragonHealth.ResetTo(scaling != null ? scaling.MaxHealth(species) : species.MaxHealth);
+            phaseController.EnterAmbushEncounter();
+            EncounterStarted?.Invoke(species);
+
+            if (introSequence != null) introSequence.PlayIntro(species, nestTile.transform.position, BeginDuel, null, true);
+            else BeginDuel();
+            return true;
+        }
+
+        /// <summary>이번 결투에 나올 드래곤 (테스트 고정 → 무작위, 이번 판 보스는 빼요). 없으면 null</summary>
+        DragonSpecies PickSpecies()
+        {
+            var species = TestFixedSpecies;
+            if (species != null && excluded.Contains(species)) species = null; // 테스트 고정 드래곤이 이번 판 보스면 무작위로
+            if (species == null && spawnList != null) species = spawnList.PickRandom(lastSpecies, excluded);
+            if (species == null) Debug.LogWarning("[Dramon] DuelSession: DragonSpawnList에 나올 수 있는 드래곤이 없어요.", this);
+            return species;
+        }
+
+        /// <summary>
         /// 보스전 시작 (StageProgress·BossFight가 호출): 봉인된 굴이 아니어도 그 칸(숲 가운데)에서 등장 연출을 시작한다.
         /// displayName = 메시지에 쓸 이름 ("숲의 주인 – 화염 드래곤")
         /// </summary>
@@ -128,6 +171,7 @@ namespace Dramon
         {
             if (species == null || tile == null || phaseController == null || phaseController.Phase != GamePhase.SwordHunt) return false;
             IsBossDuel = true;
+            IsAmbush = false;
             CurrentNest = tile.GridPosition;
             CurrentSpecies = species;
             ending = false;
@@ -148,6 +192,7 @@ namespace Dramon
             if (duelScreen != null) duelScreen.SetButtonsVisible(false);
 
             if (hero != null) hero.ShowVictory(); // 전리품 창까지 유지
+            if (IsAmbush) AmbushWon?.Invoke(); // 기습 벌칙(골드 손실 등)은 전리품 창보다 먼저
             if (battler != null) battler.ShowDefeat(GrantLoot);
             else GrantLoot();
         }
@@ -203,7 +248,7 @@ namespace Dramon
         void BeginDuel()
         {
             phaseController.EnterDuel();
-            if (cardBattle != null && cardBattle.UseCardBattle) cardBattle.Begin(CurrentSpecies); // 등장 연출 끝 → 카드 결투
+            if (cardBattle != null && cardBattle.UseCardBattle) cardBattle.Begin(CurrentSpecies, IsAmbush && ambushDragonFirst); // 등장 연출 끝 → 카드 결투
         }
 
         /// <summary>전리품 창의 [확인] 뒤: 결투 화면 페이드 아웃 → 숲으로.</summary>
@@ -216,8 +261,18 @@ namespace Dramon
 
         void FinishWin()
         {
-            if (board != null) board.PurifyNest(CurrentNest, CurrentSpecies != null ? CurrentSpecies.NestSprites : null);
-            phaseController.ReturnToSwordHunt();
+            var sprites = CurrentSpecies != null ? CurrentSpecies.NestSprites : null;
+            if (IsAmbush)
+            {
+                // 기습 결투: 레몬 표시로 돌아간 뒤 그 둥지를 '찾음 + 정화됨'으로 (마지막 둥지였으면 여기서 레몬 표시가 끝날 수 있어요)
+                phaseController.ReturnToLemonMarking();
+                if (board != null) board.PurifyAmbushedNest(CurrentNest, sprites);
+            }
+            else
+            {
+                if (board != null) board.PurifyNest(CurrentNest, sprites);
+                phaseController.ReturnToSwordHunt();
+            }
             ending = false;
             DuelEnded?.Invoke(true);
         }

@@ -18,4 +18,10 @@ MonoBehaviour:
   stat: 2
   amountPerLevel: 10
   maxLevel: 5
+  unlimitedLevels: 1
+  scaleCost: 3
+  useGrowthRule: 1
+  firstPrice: 40
+  firstIncrease: 30
+  increaseGrowth: 10
   pricesPerLevel: 28000000460000006e000000a0000000dc000000i

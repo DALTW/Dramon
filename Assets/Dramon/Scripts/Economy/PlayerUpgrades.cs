@@ -51,9 +51,10 @@ namespace Dramon
         public int GetLevel(ShopUpgradeData upgrade) =>
             upgrade != null && levels.TryGetValue(upgrade, out int n) ? n : 0;
 
-        public bool IsMaxed(ShopUpgradeData upgrade) => upgrade != null && GetLevel(upgrade) >= MaxLevelOf(upgrade);
+        /// <summary>최대 단계인지 (단계 제한 없는 강화는 항상 false)</summary>
+        public bool IsMaxed(ShopUpgradeData upgrade) => upgrade != null && !upgrade.Unlimited && GetLevel(upgrade) >= MaxLevelOf(upgrade);
 
-        /// <summary>이 강화의 최대 단계: 모드가 정한 상한이 있으면 그 값, 없으면 강화 데이터의 Max Level</summary>
+        /// <summary>이 강화의 최대 단계: 모드가 정한 상한이 있으면 그 값, 없으면 강화 데이터의 Max Level (단계 제한 없는 강화는 쓰지 않음)</summary>
         public int MaxLevelOf(ShopUpgradeData upgrade)
         {
             if (upgrade == null) return 0;

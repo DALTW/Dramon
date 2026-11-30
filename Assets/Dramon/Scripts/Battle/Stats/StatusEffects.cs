@@ -23,29 +23,37 @@ namespace Dramon
         /// <summary>상태 효과가 걸렸을 때 (종류, 양) — 소리 연결용</summary>
         public event Action<StatusType, int> Added;
 
+        /// <summary>한 상태의 수치가 바뀔 때 (종류, 바뀌기 전, 바뀐 뒤) — 결투 기록용. 결투 시작 때 전부 비우는 것(ClearAll)은 알리지 않아요</summary>
+        public event Action<StatusType, int, int> ValueChanged;
+
         public void Add(StatusType type, int amount)
         {
             if (type == StatusType.None || amount <= 0) return;
-            values[type] = Get(type) + amount;
+            int before = Get(type);
+            values[type] = before + amount;
             Notify();
+            ValueChanged?.Invoke(type, before, before + amount);
             Added?.Invoke(type, amount);
         }
 
         /// <summary>amount만큼 줄인다 (0 아래로는 안 내려감)</summary>
         public void Reduce(StatusType type, int amount = 1)
         {
-            int v = Get(type);
-            if (v <= 0) return;
-            v = Mathf.Max(0, v - amount);
+            int before = Get(type);
+            if (before <= 0) return;
+            int v = Mathf.Max(0, before - amount);
             if (v == 0) values.Remove(type);
             else values[type] = v;
             Notify();
+            if (v != before) ValueChanged?.Invoke(type, before, v);
         }
 
         public void Clear(StatusType type)
         {
+            int before = Get(type);
             if (!values.Remove(type)) return;
             Notify();
+            ValueChanged?.Invoke(type, before, 0);
         }
 
         public void ClearAll()

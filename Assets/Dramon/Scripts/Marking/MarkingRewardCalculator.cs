@@ -23,11 +23,17 @@ namespace Dramon
         [Tooltip("지금 스테이지와 숲 크기를 알려줘요")]
         [SerializeField] StageProgress stageProgress;
 
+        [Header("실수 벌칙")]
+        [Tooltip("빈칸에 레몬을 놓은 만큼 보상을 줄여요 (비우면 줄이지 않음)")]
+        [SerializeField] WrongLemonPenalty wrongLemonPenalty;
+
         /// <summary>보상금을 지급했을 때 (걸린 시간(초), 보상금)</summary>
         public event Action<float, int> RewardGranted;
 
         public float LastSeconds { get; private set; }
         public int LastReward { get; private set; }
+        /// <summary>마지막 보상에서 빈칸 레몬 때문에 줄어든 비율 (%)</summary>
+        public int LastPenaltyPercent { get; private set; }
 
         void OnEnable()
         {
@@ -53,7 +59,9 @@ namespace Dramon
         {
             if (phase != GamePhase.MarkingComplete) return;
             LastSeconds = timer != null ? timer.Elapsed : 0f;
-            LastReward = settings != null ? settings.GetReward(LastSeconds, StageLimits()) : 0;
+            int baseReward = settings != null ? settings.GetReward(LastSeconds, StageLimits()) : 0;
+            LastPenaltyPercent = wrongLemonPenalty != null ? wrongLemonPenalty.RewardPenaltyPercent : 0;
+            LastReward = Mathf.Max(0, baseReward * (100 - LastPenaltyPercent) / 100); // 내림, 0 아래로 안 내려감
             if (wallet != null) wallet.Add(LastReward);
             RewardGranted?.Invoke(LastSeconds, LastReward);
         }

@@ -51,6 +51,11 @@ namespace Dramon
         public GamePhase Phase { get; private set; } = GamePhase.LemonMarking;
         GamePhase shopReturnPhase = GamePhase.SwordHunt;
         public GameOverReason LastGameOverReason { get; private set; }
+        /// <summary>
+        /// 기습 결투에서 이기고 레몬 표시로 돌아가는 중이면 true (PhaseChanged(LemonMarking)를 받는 동안만).
+        /// 이때는 '다시 시작·새 스테이지'가 아니므로 타이머 등을 처음으로 되돌리지 않아요.
+        /// </summary>
+        public bool MarkingResumed { get; private set; }
 
         void OnEnable()
         {
@@ -85,6 +90,15 @@ namespace Dramon
             SetPhase(GamePhase.Encounter);
         }
 
+        /// <summary>레몬 표시 중 둥지 칸을 열어 기습 결투의 등장 연출 시작. (DuelSession이 호출) 시작했으면 true.</summary>
+        public bool EnterAmbushEncounter()
+        {
+            if (Phase != GamePhase.LemonMarking) return false;
+            if (board != null) board.SetLocked(true); // 연출·결투 중에는 보드 입력 잠금
+            SetPhase(GamePhase.Encounter);
+            return true;
+        }
+
         /// <summary>등장 연출이 끝나고 결투 시작. (DuelSession이 호출)</summary>
         public void EnterDuel()
         {
@@ -97,6 +111,16 @@ namespace Dramon
         {
             if (Phase != GamePhase.Duel) return;
             SetPhase(GamePhase.SwordHunt);
+        }
+
+        /// <summary>기습 결투에서 이기고 레몬 표시로 돌아가 이어서 진행. (DuelSession이 호출) 타이머·보드는 그대로</summary>
+        public void ReturnToLemonMarking()
+        {
+            if (Phase != GamePhase.Duel) return;
+            if (board != null) board.SetLocked(false);
+            MarkingResumed = true;
+            try { SetPhase(GamePhase.LemonMarking); }
+            finally { MarkingResumed = false; }
         }
 
         /// <summary>검 사냥 중 또는 스테이지 클리어 창에서 상점 열기. (ShopWindowUI가 호출) 열었으면 true.</summary>

@@ -32,15 +32,17 @@ namespace Dramon
         [Tooltip("에너지가 모자라 못 쓸 때 투명도")]
         [Range(0f, 1f)]
         [SerializeField] float unplayableAlpha = 0.55f;
-        [Tooltip("강화된 카드 이름 뒤에 붙는 글자")]
-        [SerializeField] string upgradedSuffix = "+";
+        [Tooltip("강화된 카드 이름 형식. {0} = 카드 이름, {1} = 강화 단계 (\"검 베기 +3\")")]
+        [SerializeField] string levelNameFormat = "{0} +{1}";
         [Tooltip("강화된 카드 이름 색")]
         [SerializeField] Color upgradedNameColor = new Color(0.12f, 0.48f, 0.12f);
-        [Tooltip("코스트가 기본보다 낮아졌을 때 코스트 색")]
-        [SerializeField] Color reducedCostColor = new Color(0.12f, 0.48f, 0.12f);
+        [Tooltip("강화로 코스트가 기본보다 낮아졌을 때 코스트 숫자 색 (레몬색 보석 위에서도 잘 보이게 진한 초록)")]
+        [SerializeField] Color reducedCostColor = new Color(0.04f, 0.38f, 0.06f);
 
         Color baseNameColor = Color.black;
         Color baseCostColor = Color.white;
+        int baseDescriptionSize;
+        float baseDescriptionSpacing;
         bool colorsSaved;
 
         HandView owner;
@@ -48,20 +50,22 @@ namespace Dramon
         public CardInstance Card { get; private set; }
         public RectTransform Rect => (RectTransform)transform;
 
-        /// <summary>카드 내용 채우기 (description = 숫자가 들어간 설명)</summary>
-        public void Setup(CardInstance card, string description, HandView handOwner = null, int cost = -1, bool upgraded = false)
+        /// <summary>카드 내용 채우기 (description = 숫자가 들어간 설명, level = 강화 단계, 0 = 강화 전)</summary>
+        public void Setup(CardInstance card, string description, HandView handOwner = null, int cost = -1, int level = 0)
         {
             Card = card;
             owner = handOwner;
             var data = card != null ? card.Data : null;
-            Show(data, description, cost, upgraded);
+            Show(data, description, cost, level);
         }
 
         /// <summary>카드 데이터만으로 보여 주기 (상점 미리보기 등). cost −1 = 카드 기본 코스트</summary>
-        public void Show(CardData data, string description) => Show(data, description, -1, false);
+        public void Show(CardData data, string description) => Show(data, description, -1, 0);
 
-        public void Show(CardData data, string description, int cost, bool upgraded)
+        /// <summary>카드 보여 주기. cost −1 = 카드 기본 코스트, level = 강화 단계 (이름 뒤 "+N")</summary>
+        public void Show(CardData data, string description, int cost, int level)
         {
+            bool upgraded = level > 0;
             if (data == null) return;
             SaveColors();
             if (cost < 0) cost = data.Cost;
@@ -79,10 +83,16 @@ namespace Dramon
             }
             if (nameLabel != null)
             {
-                nameLabel.text = upgraded ? data.DisplayName + upgradedSuffix : data.DisplayName;
+                nameLabel.text = upgraded ? string.Format(levelNameFormat, data.DisplayName, level) : data.DisplayName;
                 nameLabel.color = upgraded ? upgradedNameColor : baseNameColor;
             }
-            if (descriptionLabel != null) descriptionLabel.text = description;
+            if (descriptionLabel != null)
+            {
+                descriptionLabel.text = description;
+                // 카드마다 설명 글자 크기·줄 간격을 따로 정할 수 있어요 (0 = Prefab 기본)
+                descriptionLabel.fontSize = data.DescriptionFontSize > 0 ? data.DescriptionFontSize : baseDescriptionSize;
+                descriptionLabel.lineSpacing = data.DescriptionLineSpacing > 0f ? data.DescriptionLineSpacing : baseDescriptionSpacing;
+            }
         }
 
         void SaveColors()
@@ -91,6 +101,11 @@ namespace Dramon
             colorsSaved = true;
             if (nameLabel != null) baseNameColor = nameLabel.color;
             if (costLabel != null) baseCostColor = costLabel.color;
+            if (descriptionLabel != null)
+            {
+                baseDescriptionSize = descriptionLabel.fontSize;
+                baseDescriptionSpacing = descriptionLabel.lineSpacing;
+            }
         }
 
         public void SetPlayable(bool playable)

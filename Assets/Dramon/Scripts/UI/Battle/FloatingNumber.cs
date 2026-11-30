@@ -16,6 +16,19 @@ namespace Dramon
         float t;
         Color color;
 
+        /// <summary>처음 놓인 자리 (옆에 다른 숫자를 붙일 때)</summary>
+        public Vector2 StartPosition => start;
+        /// <summary>지금 글자의 너비(px, 크기 배율 전)</summary>
+        public float TextWidth => label != null ? label.preferredWidth : 0f;
+
+        /// <summary>이 숫자 Prefab의 글꼴로 text를 쓰면 너비가 얼마인지(px, 크기 배율 전)</summary>
+        public float TextWidthOf(string text)
+        {
+            if (label == null) return 0f;
+            var settings = label.GetGenerationSettings(Vector2.zero);
+            return label.cachedTextGeneratorForLayout.GetPreferredWidth(text, settings) / label.pixelsPerUnit;
+        }
+
         public void Play(Vector2 localPosition, string text, Color c)
         {
             start = localPosition;

@@ -61,9 +61,11 @@ namespace Dramon
         [Tooltip("횟수 (여러 번 피해에서만 사용)")]
         [Min(1)]
         public int count = 1;
+        [Tooltip("추가 수치 (산미 비례 피해에서만: 산미 × 수치 + 추가 수치). 설명에서는 {0b}, 줄 앞 {?0b}")]
+        public int bonus;
 
         public CardEffect() { }
-        public CardEffect(CardEffectType type, int value, int count = 1) { this.type = type; this.value = value; this.count = count; }
+        public CardEffect(CardEffectType type, int value, int count = 1, int bonus = 0) { this.type = type; this.value = value; this.count = count; this.bonus = bonus; }
     }
 
     /// <summary>상태 효과 종류</summary>

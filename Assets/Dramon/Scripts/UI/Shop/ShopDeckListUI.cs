@@ -96,11 +96,10 @@ namespace Dramon
             foreach (var card in deck.DistinctCards())
             {
                 if (card == null) continue;
-                bool up = calculator != null && calculator.IsUpgraded(card);
                 var block = remover.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
-                row.Setup(card, card.DisplayName + (up ? "+" : ""),
-                    string.Format(costFormat, calculator != null ? calculator.Cost(card) : card.Cost),
+                row.Setup(card, calculator != null ? calculator.NameOf(card) : card.DisplayName,
+                    string.Format(costFormat, row.CostNumber(calculator != null ? calculator.Cost(card) : card.Cost, card.Cost)),
                     ShopCardBuyListUI.OneLine(calculator != null ? calculator.Describe(card) : CardText.Format(card)),
                     string.Format(countFormat, deck.CountOf(card)),
                     allowRemove ? string.Format(priceFormat, remover.Price) : "", allowRemove ? Reason(block) : "",

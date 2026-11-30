@@ -25,9 +25,9 @@ namespace Dramon
         [Tooltip("창의 기준점 위치 (Pivot)")]
         [SerializeField] Vector2 playerHealthPivot = new Vector2(1f, 0f);
         [Tooltip("기준점에서의 위치 (px)")]
-        [SerializeField] Vector2 playerHealthPosition = new Vector2(-16f, 76f);
+        [SerializeField] Vector2 playerHealthPosition = new Vector2(-16f, 84f);
         [Tooltip("창 크기 (px)")]
-        [SerializeField] Vector2 playerHealthSize = new Vector2(160f, 40f);
+        [SerializeField] Vector2 playerHealthSize = new Vector2(120f, 40f);
 
         public bool StandOnNestPlatform => standOnNestPlatform;
         public Vector2 HeroFootPoint => heroFootPoint;

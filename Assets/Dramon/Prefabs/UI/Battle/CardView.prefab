@@ -195,6 +195,9 @@ MonoBehaviour:
   specialFrame: {fileID: 21300000, guid: a3a59c5f4f14ac768eef1a458a852b07, type: 3}
   powerFrame: {fileID: 21300000, guid: 95f99489c447d6fa94c4c41ae44a282e, type: 3}
   unplayableAlpha: 0.55
+  levelNameFormat: '{0} +{1}'
+  upgradedNameColor: {r: 0.12, g: 0.48, b: 0.12, a: 1}
+  reducedCostColor: {r: 0.04, g: 0.38, b: 0.06, a: 1}
 --- !u!1 &7851165996060259880
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,9 +268,9 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 20
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 12
+    m_MaxSize: 20
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1

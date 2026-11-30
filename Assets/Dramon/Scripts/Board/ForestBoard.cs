@@ -316,13 +316,31 @@ namespace Dramon
             s.view.ShowNestPurified();
         }
 
-        /// <summary>둥지를 결투 중 상태로 바꾼다 (검).</summary>
-        public void ActivateNest(Vector2Int pos)
+        /// <summary>둥지를 결투 중 상태로 바꾼다 (둥지 칸을 직접 열었을 때). nestSprites를 주면 그 드래곤의 둥지 그림</summary>
+        public void ActivateNest(Vector2Int pos, NestSpriteSet nestSprites = null)
         {
             if (!TryGetNest(pos, out var s)) return;
             s.revealed = true;
             s.nestStatus = NestStatus.Active;
-            s.view.ShowNestActive();
+            s.view.ShowNestActive(nestSprites != null ? nestSprites.ActiveFrames : null);
+        }
+
+        /// <summary>
+        /// 기습 결투에서 이긴 둥지(직접 연 둥지): 정화된 모습으로 바꾸고 '찾은 둥지'로 센다 (레몬 표시 완료 집계·남은 레몬 수에 들어가요).
+        /// 검 사냥 대상(봉인된 굴)은 아니에요.
+        /// </summary>
+        public void PurifyAmbushedNest(Vector2Int pos, NestSpriteSet nestSprites = null)
+        {
+            if (!states.TryGetValue(pos, out var s) || !s.nest) return;
+            if (!s.lemoned)
+            {
+                s.lemoned = true;
+                LemonCount++;
+            }
+            s.revealed = true;
+            s.nestStatus = NestStatus.Sealed;
+            s.view.ShowNestPurified(nestSprites != null ? nestSprites.Purified : null);
+            BoardChanged?.Invoke();
         }
 
         /// <summary>검 사냥: 봉인된 굴(레몬으로 막은 굴)에 들어가 결투 중 상태로 바꾼다.</summary>
@@ -349,10 +367,21 @@ namespace Dramon
         /// 가려진 칸에 레몬을 놓는다. 둥지면 레몬이 남고(OnNest), 둥지가 아니면 실수(OnSafeTile).
         /// 레몬을 놓은 칸은 다시 열거나 레몬을 뺄 수 없다.
         /// </summary>
-        public LemonPlacement PlaceLemon(Vector2Int pos)
+        public LemonPlacement PlaceLemon(Vector2Int pos) => PlaceLemon(pos, false);
+
+        /// <summary>
+        /// 가려진 칸에 레몬을 놓는다. revealSafeTileInstead가 true면 둥지가 아닌 칸은 레몬을 놓지 않고 평소처럼 연다 (벌칙 방식).
+        /// </summary>
+        public LemonPlacement PlaceLemon(Vector2Int pos, bool revealSafeTileInstead)
         {
             if (IsLocked || !nestsPlaced || !states.TryGetValue(pos, out var s) || s.revealed || s.marked || s.lemoned)
                 return LemonPlacement.Ignored;
+
+            if (!s.nest && revealSafeTileInstead)
+            {
+                RevealSafe(pos); // 숫자가 보이고, 0이면 연쇄로 열림
+                return LemonPlacement.OnSafeTile;
+            }
 
             s.lemoned = true;
             if (s.nest)
@@ -373,6 +402,36 @@ namespace Dramon
         {
             foreach (var s in states.Values)
                 if (s.nest && s.lemoned && s.nestStatus == NestStatus.Hidden) s.view.ShowSealedNest();
+        }
+
+        /// <summary>그 칸의 오브젝트 (없으면 null)</summary>
+        public ForestTile TileAt(Vector2Int pos) => states.TryGetValue(pos, out var s) ? s.view : null;
+
+        /// <summary>
+        /// 테스트 (에디터에서만): 레몬 표시를 정답대로 끝낸다 — 둥지마다 레몬, 나머지 칸은 모두 열기.
+        /// 실제 게임과 같은 PlaceLemon·RevealSafe를 쓰므로 NestMarkCounter가 완료를 알려요.
+        /// </summary>
+        public void TestSolveMarking()
+        {
+            if (!Application.isEditor || IsLocked || states.Count == 0) return;
+            if (!nestsPlaced)
+            {
+                var first = default(Vector2Int);
+                int best = int.MaxValue;
+                var center = new Vector2(0f, 0f);
+                foreach (var key in states.Keys) center += (Vector2)key;
+                center /= states.Count;
+                foreach (var key in states.Keys)
+                {
+                    int d = Mathf.RoundToInt(((Vector2)key - center).sqrMagnitude * 10f);
+                    if (d < best) { best = d; first = key; }
+                }
+                EnsureNestsPlaced(first);
+            }
+            foreach (var key in new List<Vector2Int>(states.Keys))
+                if (states[key].nest && !states[key].lemoned) PlaceLemon(key);
+            foreach (var key in new List<Vector2Int>(states.Keys))
+                if (!states[key].nest && !states[key].revealed) RevealSafe(key);
         }
 
         /// <summary>검 사냥 대상인 봉인된 굴 좌표 목록 (깨어난 둥지를 고를 때 씀)</summary>

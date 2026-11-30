@@ -22,6 +22,20 @@ namespace Dramon
         [SerializeField] bool loop;
 
         public bool IsPlaying { get; private set; }
+        /// <summary>지금 보여 주는 프레임 번호 (Frames 목록의 번호, 0부터). 재생 전·후는 -1</summary>
+        public int FrameIndex { get; private set; } = -1;
+        public float Fps => fps;
+        public Image FrameImage => image;
+        /// <summary>첫 번째 그림 (크기 계산용, 없으면 null)</summary>
+        public Sprite FirstFrame
+        {
+            get
+            {
+                if (frames == null) return null;
+                foreach (var f in frames) if (f != null) return f;
+                return null;
+            }
+        }
 
         void Reset() => image = GetComponent<Image>();
 
@@ -34,6 +48,7 @@ namespace Dramon
         void OnDisable()
         {
             IsPlaying = false;
+            FrameIndex = -1;
             if (image != null) image.enabled = false;
         }
 
@@ -53,6 +68,7 @@ namespace Dramon
         {
             StopAllCoroutines();
             IsPlaying = false;
+            FrameIndex = -1;
             if (image != null) image.enabled = false;
         }
 
@@ -63,15 +79,17 @@ namespace Dramon
             var wait = new WaitForSeconds(1f / fps);
             do
             {
-                foreach (var f in frames)
+                for (int i = 0; i < frames.Length; i++)
                 {
-                    if (f == null) continue;
-                    image.sprite = f;
+                    if (frames[i] == null) continue;
+                    image.sprite = frames[i];
+                    FrameIndex = i;
                     yield return wait;
                 }
             } while (loop);
             image.enabled = false;
             IsPlaying = false;
+            FrameIndex = -1;
         }
     }
 }

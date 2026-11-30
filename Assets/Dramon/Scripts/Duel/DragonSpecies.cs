@@ -98,6 +98,10 @@ namespace Dramon
         [Range(0.3f, 2f)]
         [SerializeField] float battleSizeMultiplier = 1f;
 
+        [Header("숨결 입 위치")]
+        [Tooltip("숨결 이펙트가 시작되는 입 위치. 숨결을 뿜는 공격 그림(공격 프레임) 안의 비율로 적어요 (그림 왼쪽 아래 0,0 / 오른쪽 위 1,1). 결투 화면 크기·드래곤 크기 배율·보스 확대·위아래 흔들림을 따라가요")]
+        [SerializeField] Vector2 breathMouthPoint = DefaultBreathMouthPoint;
+
         [Header("플레이어 피격 반응")]
         [Tooltip("이 드래곤의 브레스에 맞았을 때 검사가 보이는 속성 반응 (없음 = 기본 피격)")]
         [SerializeField] HeroReactionType playerHitReaction = HeroReactionType.None;
@@ -137,6 +141,7 @@ namespace Dramon
         public float HoverAmplitude => hoverAmplitude;
         public float HoverPeriod => hoverPeriod;
         public bool HasFlyFrames => HasFrames(flyFrames);
+        public bool HasAttackFrames => HasFrames(attackFrames);
 
         /// <summary>프레임 배열에 그림이 한 장이라도 있는지</summary>
         public static bool HasFrames(Sprite[] frames)
@@ -155,6 +160,9 @@ namespace Dramon
         public Vector2 DragonStandPoint => dragonStandPoint;
         public Vector2 PlayerStandPoint => playerStandPoint;
         public float BattleSizeMultiplier => battleSizeMultiplier;
+        public Vector2 BreathMouthPoint => breathMouthPoint;
+        /// <summary>입 위치를 아직 맞추지 않았을 때 값 (설치 메뉴가 이 값일 때만 종별 값으로 바꿔요)</summary>
+        public static readonly Vector2 DefaultBreathMouthPoint = new Vector2(0.3f, 0.5f);
         public HeroReactionType PlayerHitReaction => playerHitReaction;
         public IReadOnlyList<DragonActionData> BattleActions => battleActions;
         public string BossHint => bossHint;

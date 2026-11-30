@@ -23,6 +23,8 @@ namespace Dramon
         [SerializeField] string timeFormat = "걸린 시간  {0:00}:{1:00}";
         [Tooltip("보상금 문구. {0}=보상금")]
         [SerializeField] string rewardFormat = "보상금  {0}";
+        [Tooltip("빈칸에 레몬을 놓아 보상이 줄었을 때 보상금 뒤에 붙는 문구. {0}=줄어든 비율(%)")]
+        [SerializeField] string penaltySuffixFormat = "  (보상 −{0}%)";
 
         void OnEnable()
         {
@@ -41,7 +43,13 @@ namespace Dramon
         {
             int s = Mathf.FloorToInt(seconds);
             if (timeLabel != null) timeLabel.text = string.Format(timeFormat, s / 60, s % 60);
-            if (rewardLabel != null) rewardLabel.text = string.Format(rewardFormat, reward);
+            if (rewardLabel != null)
+            {
+                string text = string.Format(rewardFormat, reward);
+                int penalty = rewardCalculator != null ? rewardCalculator.LastPenaltyPercent : 0;
+                if (penalty > 0) text += string.Format(penaltySuffixFormat, penalty);
+                rewardLabel.text = text;
+            }
             if (panel != null) panel.SetActive(true);
         }
 

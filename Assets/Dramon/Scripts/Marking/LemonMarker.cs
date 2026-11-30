@@ -4,7 +4,8 @@ namespace Dramon
 {
     /// <summary>
     /// 오른쪽 클릭으로 칸에 레몬을 놓아 굴을 표시하고, 맞았는지 판정한다.
-    /// 굴이 맞으면 레몬이 남고, 굴이 아니면 즉시 게임 오버. 레몬은 다시 뺄 수 없다.
+    /// 굴이 맞으면 레몬이 남고, 굴이 아니면 그 칸이 열리고 벌칙 (WrongLemonPenalty가 없거나 규칙이 '게임 오버'면 즉시 게임 오버).
+    /// 레몬은 다시 뺄 수 없다.
     /// </summary>
     public class LemonMarker : MonoBehaviour
     {
@@ -15,6 +16,8 @@ namespace Dramon
         [SerializeField] GamePhaseController phaseController;
         [Tooltip("남은 레몬(=남은 굴) 수를 확인할 집계기")]
         [SerializeField] NestMarkCounter nestMarkCounter;
+        [Tooltip("빈칸에 레몬을 놓았을 때 벌칙 (비우거나 규칙이 '게임 오버'면 예전처럼 바로 게임 오버)")]
+        [SerializeField] WrongLemonPenalty wrongLemonPenalty;
 
         [Header("레몬 개수")]
         [Tooltip("켜면 레몬을 굴 수만큼만 가질 수 있어요. 끄면 무제한")]
@@ -39,10 +42,13 @@ namespace Dramon
             if (board == null || board.IsLocked || !board.NestsPlaced) return;
             if (limitToNestCount && nestMarkCounter != null && nestMarkCounter.NestsLeft <= 0) return;
 
-            var result = board.PlaceLemon(pos);
+            bool penalty = wrongLemonPenalty != null && wrongLemonPenalty.UsePenalty;
+            // 벌칙은 칸을 열기 전에 (그 칸이 마지막 칸이면 열자마자 레몬 표시가 끝나고 보상이 정해지므로)
+            if (penalty && board.IsUntouched(pos) && !board.IsNest(pos)) wrongLemonPenalty.Apply();
+            var result = board.PlaceLemon(pos, penalty); // 벌칙 방식이면 빈칸은 레몬 대신 평소처럼 열려요
             if (result == ForestBoard.LemonPlacement.OnNest) Placed?.Invoke(pos, true);
             else if (result == ForestBoard.LemonPlacement.OnSafeTile) Placed?.Invoke(pos, false);
-            if (result == ForestBoard.LemonPlacement.OnSafeTile && phaseController != null)
+            if (result == ForestBoard.LemonPlacement.OnSafeTile && !penalty && phaseController != null)
                 phaseController.TriggerGameOver(GameOverReason.WrongLemon);
         }
 
