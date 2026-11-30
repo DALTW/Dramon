@@ -5,9 +5,9 @@ using UnityEngine.UI;
 namespace Dramon
 {
     /// <summary>
-    /// 재료 판매 탭: 가진 재료만 줄(ShopSellRow Prefab)로 보여 주고, 1개·모두·흔함 재료 전부 팔기를 처리한다.
+    /// 재료 판매 탭: 가진 재료만 줄(ShopSellRow Prefab)로 보여 주고, 1개·모두·[재료 전부 팔기]를 처리한다.
     /// 강화 재료(비늘)는 이름 옆에 "강화 재료"를 붙인다.
-    /// 희귀 재료를 모두 팔 때는 확인 창을 띄울 수 있다.
+    /// 희귀 재료를 모두 팔 때, [재료 전부 팔기]를 누를 때는 확인 창을 띄운다 (클리어 증표는 재료가 아니라 팔리지 않음).
     /// </summary>
     public class ShopSellListUI : MonoBehaviour
     {
@@ -22,7 +22,7 @@ namespace Dramon
         [SerializeField] ShopSellRow rowPrefab;
         [Tooltip("팔 재료가 없을 때 보여 줄 글")]
         [SerializeField] GameObject emptyLabel;
-        [Tooltip("[흔함 재료 전부 팔기] 버튼 (팔 흔함 재료가 없으면 꺼져요)")]
+        [Tooltip("[재료 전부 팔기] 버튼 (팔 재료가 없으면 꺼져요). 버튼의 On Click은 SellAllMaterials")]
         [SerializeField] Button sellCommonButton;
         [Tooltip("확인 창")]
         [SerializeField] ShopConfirmDialog confirmDialog;
@@ -44,9 +44,9 @@ namespace Dramon
         [SerializeField] string upgradeMaterialTag = " <size=9><color=#1E7A1E>강화 재료</color></size>";
 
         [Header("버튼 색")]
-        [Tooltip("누를 수 있을 때 [흔함 재료 전부 팔기] 버튼 색")]
+        [Tooltip("누를 수 있을 때 [재료 전부 팔기] 버튼 색")]
         [SerializeField] Color enabledButtonColor = Color.white;
-        [Tooltip("팔 흔함 재료가 없을 때 버튼 색")]
+        [Tooltip("팔 재료가 없을 때 버튼 색")]
         [SerializeField] Color disabledButtonColor = new Color(0.55f, 0.52f, 0.48f, 1f);
 
         [Header("확인 창")]
@@ -55,11 +55,31 @@ namespace Dramon
         [Tooltip("확인 문구. {0} = 재료 이름, {1} = 개수")]
         [SerializeField] string confirmRareFormat = "희귀 재료 {0} {1}개를 정말 팔까요?";
 
+        [Header("[재료 전부 팔기] 확인 창")]
+        [Tooltip("확인 문구. {0} = 등급별 개수 (\"비늘 12개 · 고급 3개 · 희귀 2개\"), {1} = 받을 골드 합계")]
+        [TextArea(2, 3)]
+        [SerializeField] string confirmSellAllFormat = "{0}\n총 {1}골드에 모두 팔까요?";
+        [Tooltip("등급별 개수 한 칸. {0} = 등급 이름, {1} = 개수")]
+        [SerializeField] string sellAllCountFormat = "{0} {1}개";
+        [Tooltip("등급별 개수 사이")]
+        [SerializeField] string sellAllSeparator = " · ";
+        [Tooltip("확인 창의 등급 이름 (흔함·보통·희귀 순서)")]
+        [SerializeField] string[] sellAllRarityNames = { "비늘", "고급", "희귀" };
+        [Tooltip("이 등급 재료가 섞여 있으면 아래 경고를 한 줄 더해요 (비늘 = 카드 강화, 희귀 = 에너지 강화)")]
+        [SerializeField] MaterialRarity[] warnRarities = { MaterialRarity.Common, MaterialRarity.Rare };
+        [Tooltip("강화 재료가 섞여 있을 때 경고 줄 (리치 텍스트 가능)")]
+        [SerializeField] string upgradeMaterialWarning = "<color=#B02020>강화에 쓰는 재료도 함께 팔려요</color>";
+        [Tooltip("확인 창 버튼 글자")]
+        [SerializeField] string sellAllYesText = "판다";
+        [SerializeField] string sellAllNoText = "취소";
+
         [Header("안내 문구")]
         [Tooltip("{0} = 재료 이름, {1} = 개수, {2} = 받은 돈")]
         [SerializeField] string soldFormat = "{0} {1}개를 {2} G에 팔았어요";
         [Tooltip("{0} = 판 개수, {1} = 받은 돈")]
         [SerializeField] string soldCommonFormat = "흔함 재료 {0}개를 {1} G에 팔았어요";
+        [Tooltip("[재료 전부 팔기] 뒤. {0} = 판 개수, {1} = 받은 돈")]
+        [SerializeField] string soldAllFormat = "재료 {0}개를 {1} G에 팔았어요";
 
         readonly List<ShopSellRow> rows = new List<ShopSellRow>();
 
@@ -76,7 +96,44 @@ namespace Dramon
             if (Inventory != null) Inventory.Changed -= Rebuild;
         }
 
-        /// <summary>[흔함 재료 전부 팔기] 버튼</summary>
+        /// <summary>
+        /// [재료 전부 팔기] 버튼: 가진 재료를 등급 상관없이 모두 팔기 전에 확인 창
+        /// "비늘 12개 · 고급 3개 · 희귀 2개 / 총 640골드에 모두 팔까요?" (+ 강화 재료 경고) [판다] [취소]
+        /// </summary>
+        public void SellAllMaterials()
+        {
+            if (seller == null || Inventory == null) return;
+            var counts = new int[3];
+            int money = 0;
+            bool warn = false;
+            foreach (var pair in Inventory.Counts)
+            {
+                if (pair.Key == null || pair.Value <= 0) continue;
+                counts[(int)pair.Key.Rarity] += pair.Value;
+                money += pair.Key.SellPrice * pair.Value;
+                if (warnRarities != null && System.Array.IndexOf(warnRarities, pair.Key.Rarity) >= 0) warn = true;
+            }
+            var parts = new List<string>();
+            for (int r = 0; r < counts.Length; r++)
+                if (counts[r] > 0) parts.Add(string.Format(sellAllCountFormat, RarityLabel(r), counts[r]));
+            if (parts.Count == 0) return;
+
+            string message = string.Format(confirmSellAllFormat, string.Join(sellAllSeparator, parts), money);
+            if (warn && !string.IsNullOrEmpty(upgradeMaterialWarning)) message += "\n" + upgradeMaterialWarning;
+            if (confirmDialog != null) confirmDialog.Show(message, DoSellAll, sellAllYesText, sellAllNoText);
+            else DoSellAll();
+        }
+
+        void DoSellAll()
+        {
+            if (seller == null) return;
+            var (count, money) = seller.SellAllMaterials();
+            if (count > 0 && toast != null) toast.Show(string.Format(soldAllFormat, count, money), ShopFeedbackKind.Sell);
+        }
+
+        string RarityLabel(int r) => sellAllRarityNames != null && r < sellAllRarityNames.Length ? sellAllRarityNames[r] : ((MaterialRarity)r).ToString();
+
+        /// <summary>(예전) 흔함 재료만 모두 팔기. v5부터 버튼은 SellAllMaterials를 써요</summary>
         public void SellAllCommon()
         {
             if (seller == null) return;
@@ -111,7 +168,6 @@ namespace Dramon
             rows.Clear();
 
             var materials = Ordered();
-            bool anyCommon = false;
             if (rowPrefab != null && listRoot != null)
             {
                 foreach (var m in materials)
@@ -120,14 +176,14 @@ namespace Dramon
                     string tag = scalePicker != null && scalePicker.IsScale(m) ? upgradeMaterialTag : "";
                     row.Setup(m, Inventory.GetCount(m), RarityName(m.Rarity), RarityColor(m.Rarity), SellOne, SellAll, tag);
                     rows.Add(row);
-                    if (m.Rarity == MaterialRarity.Common) anyCommon = true;
                 }
             }
             if (emptyLabel != null) emptyLabel.SetActive(materials.Count == 0);
             if (sellCommonButton != null)
             {
-                sellCommonButton.interactable = anyCommon;
-                if (sellCommonButton.image != null) sellCommonButton.image.color = anyCommon ? enabledButtonColor : disabledButtonColor;
+                bool any = materials.Count > 0;
+                sellCommonButton.interactable = any;
+                if (sellCommonButton.image != null) sellCommonButton.image.color = any ? enabledButtonColor : disabledButtonColor;
             }
         }
 

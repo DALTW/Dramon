@@ -51,10 +51,10 @@ namespace Dramon
 
         public bool IsUpgraded(CardData card) => GetLevel(card) > 0;
 
-        /// <summary>한 단계 올린다 (제한 없음)</summary>
+        /// <summary>한 단계 올린다 (카드의 최대 강화 단계까지)</summary>
         public void Upgrade(CardData card)
         {
-            if (card == null) return;
+            if (card == null || card.IsMaxLevel(GetLevel(card))) return;
             levels[card] = GetLevel(card) + 1;
             Mirror();
             Changed?.Invoke();

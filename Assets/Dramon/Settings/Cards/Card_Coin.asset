@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec353857c1f2764b81c15106ae9f2ab, type: 3}
+  m_Name: Card_Coin
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.CardData
+  displayName: "\uB3D9\uC804"
+  type: 2
+  cost: 0
+  composedImage: {fileID: 0}
+  art: {fileID: 21300000, guid: 27dd558d35581e1469e4c618c7a329c9, type: 3}
+  description: "\uC774\uBC88 \uD134\n\uC5D0\uB108\uC9C0 +{0}\n{?1}\uCE74\uB4DC {1}\uC7A5 \uBF51\uAE30\n\uC18C\uBA78"
+  descriptionFontSize: 0
+  descriptionLineSpacing: 0
+  showEnergyShortTooltip: 1
+  tags: 0
+  effects:
+  - type: 6
+    value: 1
+    count: 1
+    bonus: 0
+  - type: 5
+    value: 0
+    count: 1
+    bonus: 0
+  exhaust: 1
+  heroAction: 7
+  heroActionRepeat: 1
+  upgradable: 1
+  maxUpgradeLevel: 1
+  upgradePrice: 30
+  upgradeStyle: 1
+  upgradeCostReduction: 1
+  upgradedCost: -1
+  upgradedEffects: []
+  levelGrowth:
+  - effectIndex: 1
+    target: 0
+    amount: 1
+    everyLevels: 1
+    firstLevel: 0
+  shopPrice: 60
+  maxOwned: 2
+  tempAssetNote: "\uC784\uC2DC: \uCE74\uB4DC \uADF8\uB9BC = \uC0C1\uC810 \uACE8\uB4DC \uC544\uC774\uCF58(Shop_GoldCoin, \uBC30\uACBD \uD22C\uBA85 \u2192 \uADF8\uB9BC \uCE78 \uB4A4\uC5D0 \uB2E8\uC0C9 \uBC30\uACBD\uC744 \uAE54\uC544 \uBCF4\uC5EC \uC90C). \uC815\uC2DD \uC644\uC131 \uCE74\uB4DC \uD544\uC694: Art/Battle/Cards/Composed/Card_Coin.png (260\xD7408, \uD2B9\uC218 \uD2C0) \u2192 \uB9CC\uB4E4\uBA74 Composed Image\uC5D0 \uB123\uAE30"

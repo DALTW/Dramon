@@ -11,7 +11,7 @@ namespace Dramon
         [Tooltip("상점에서 파는 카드 (위에서부터 순서대로). 가격은 각 카드의 Shop Price")]
         [SerializeField] List<CardData> cards = new List<CardData>();
 
-        [Header("능력 강화 탭 (v3: 체력 증가만)")]
+        [Header("능력 강화 탭 (체력 증가·에너지 강화·행운)")]
         [Tooltip("상점에 보일 강화 (위에서부터 순서대로)")]
         [SerializeField] List<ShopUpgradeData> upgrades = new List<ShopUpgradeData>();
 

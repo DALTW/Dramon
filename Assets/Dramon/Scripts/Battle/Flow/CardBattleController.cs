@@ -99,10 +99,12 @@ namespace Dramon
         public bool IsRunning => running;
         public bool IsPlayerTurn => running && playerTurn != null && playerTurn.IsActive;
         public int Turn { get; private set; }
-        /// <summary>이번 결투 최대 에너지</summary>
-        public int MaxEnergy => stageRules != null && scaling != null ? stageRules.Get(scaling.Stage).maxEnergy : rules != null ? rules.EnergyPerTurn : 3;
-        /// <summary>이번 결투 턴마다 뽑는 장수</summary>
-        public int DrawPerTurn => stageRules != null && scaling != null ? stageRules.Get(scaling.Stage).draw : rules != null ? rules.DrawPerTurn : 5;
+        /// <summary>이번 결투 최대 에너지 = 스테이지 기본 최대 에너지(보통 3) + 에너지 강화</summary>
+        public int MaxEnergy => BaseMaxEnergy + (playerUpgrades != null ? playerUpgrades.GetBonus(UpgradeStat.MaxEnergy) : 0);
+        /// <summary>강화 전 스테이지 기본 최대 에너지</summary>
+        public int BaseMaxEnergy => stageRules != null && scaling != null ? stageRules.Get(scaling.Stage).maxEnergy : rules != null ? rules.EnergyPerTurn : 3;
+        /// <summary>이번 결투 턴마다 뽑는 장수 (최대 에너지에 따라: 3~4는 5장, 5~6은 6장)</summary>
+        public int DrawPerTurn => stageRules != null ? stageRules.DrawFor(MaxEnergy) : rules != null ? rules.DrawPerTurn : 5;
 
         /// <summary>결투 상태가 바뀔 때 (시작·끝·턴 변경)</summary>
         public event Action StateChanged;

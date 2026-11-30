@@ -17,6 +17,7 @@ namespace Dramon
             public int hits;     // 때린 횟수
             public int block;    // 얻은 방어
             public int drawn;    // 뽑은 장수
+            public int energy;   // 얻은 에너지 (동전)
             public int sour;     // 준 산미
             public int healed;   // 회복한 체력
             public int reflect;  // 얻은 반사
@@ -134,6 +135,7 @@ namespace Dramon
                         break;
                     case CardEffectType.Energy:
                         if (player != null) player.AddEnergy(e.value);
+                        r.energy += e.value;
                         Line(string.Format(energyFormat, e.value), BattleLogCategory.Player);
                         break;
                     case CardEffectType.Reflect:
@@ -229,6 +231,7 @@ namespace Dramon
             if (r.block > 0) parts.Add($"방어 {r.block}");
             if (r.healed > 0) parts.Add($"체력 {r.healed} 회복");
             if (r.reflect > 0) parts.Add($"반사 {r.reflect}");
+            if (r.energy > 0) parts.Add($"에너지 +{r.energy}");
             if (r.drawn > 0) parts.Add($"카드 {r.drawn}장");
             if (r.negate) parts.Add("다음 공격 피해 무효");
             if (r.aura) parts.Add("내 턴마다 산미");

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Dramon
 {
     /// <summary>
-    /// 결투 승리 후 "전리품" 창: 얻은 재료 아이콘·이름을 나열하고, 메시지 창에 드랍 문구를 보여 준다.
+    /// 결투 승리 후 "전리품" 창: 얻은 재료 아이콘·이름을 나열하고(승리 골드 "골드 +20"도), 메시지 창에 드랍 문구를 보여 준다.
     /// [확인]을 누르면 창을 닫고 다음 단계(숲으로 돌아가기)를 진행한다. 재료 줄은 LootRow Prefab으로 만든다.
     /// </summary>
     public class LootResultUI : MonoBehaviour
@@ -28,6 +28,10 @@ namespace Dramon
         [SerializeField] Button confirmButton;
         [Tooltip("드랍 문구를 보여 줄 메시지 창 (결투 화면의 메시지 창)")]
         [SerializeField] EncounterMessageUI message;
+        [Tooltip("승리 골드 (비우면 골드 줄을 안 보여요)")]
+        [SerializeField] DuelWinGoldReward goldReward;
+        [Tooltip("승리 골드를 보여 줄 Text (창 위쪽 오른편)")]
+        [SerializeField] Text goldLabel;
 
         [Header("문구")]
         [Tooltip("드랍 문구. {0} = 드래곤 이름, {1} = 얻은 재료 목록")]
@@ -38,6 +42,8 @@ namespace Dramon
         [SerializeField] string separator = ", ";
         [Tooltip("아무것도 안 나왔을 때 문구. {0} = 드래곤 이름")]
         [SerializeField] string emptyMessageFormat = "{0}은(는) 아무것도 떨어뜨리지 않았다...";
+        [Tooltip("승리 골드 표시. {0} = 받은 골드")]
+        [SerializeField] string goldFormat = "골드 +{0}";
 
         [Header("확인 버튼")]
         [Tooltip("켜면 메시지가 다 나온 뒤에 [확인]을 누를 수 있어요")]
@@ -80,6 +86,7 @@ namespace Dramon
                 }
             }
             if (emptyLabel != null) emptyLabel.SetActive(shown == 0);
+            ShowGold();
             if (window != null) window.SetActive(true);
 
             string dragonName = species != null ? species.DisplayName : "드래곤";
@@ -120,6 +127,15 @@ namespace Dramon
                     : entry.material.DisplayName);
             }
             return sb.ToString();
+        }
+
+        /// <summary>승리 골드 줄 (받은 골드가 없으면 숨김)</summary>
+        void ShowGold()
+        {
+            if (goldLabel == null) return;
+            int gold = goldReward != null ? goldReward.LastGold : 0;
+            goldLabel.text = gold > 0 ? string.Format(goldFormat, gold) : "";
+            goldLabel.gameObject.SetActive(gold > 0);
         }
 
         void SetConfirmInteractable(bool on)

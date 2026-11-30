@@ -44,6 +44,7 @@ namespace Dramon.EditorTools
             ("TopBar/TimerPanel", "타이머"),
             ("TopBar/PhasePanel", "단계 이름"),
             ("TopBar/MaterialPanel", "재료 수"),
+            ("TopBar/TokenPanel", "증표 수"),
             ("TopBar/ShopButton", "상점 버튼"),
             ("HUD Canvas/TopBar", "위쪽 막대"),
             ("HUD Canvas/StageLabel", "스테이지 표시"),
@@ -56,11 +57,11 @@ namespace Dramon.EditorTools
         // 겹쳐도 되는 짝 (그림 위 UI가 아니라 원래 같이 쓰는 것)
         static readonly (string a, string b)[] Allowed =
         {
-            ("위쪽 막대", "레몬 수"), ("위쪽 막대", "타이머"), ("위쪽 막대", "단계 이름"), ("위쪽 막대", "재료 수"), ("위쪽 막대", "상점 버튼"),
+            ("위쪽 막대", "레몬 수"), ("위쪽 막대", "타이머"), ("위쪽 막대", "단계 이름"), ("위쪽 막대", "재료 수"), ("위쪽 막대", "증표 수"), ("위쪽 막대", "상점 버튼"),
         };
 
         static readonly HashSet<string> ForestLabels = new HashSet<string>
-            { "레몬 수", "타이머", "단계 이름", "재료 수", "상점 버튼", "위쪽 막대", "스테이지 표시", "도구 표시", "보상 감소 표시", "빈칸 알림" };
+            { "레몬 수", "타이머", "단계 이름", "재료 수", "증표 수", "상점 버튼", "위쪽 막대", "스테이지 표시", "도구 표시", "보상 감소 표시", "빈칸 알림" };
 
         static bool DuelScreenVisible()
         {

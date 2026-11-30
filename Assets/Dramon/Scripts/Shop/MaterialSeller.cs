@@ -33,6 +33,24 @@ namespace Dramon
         public int SellAll(MaterialData material) =>
             inventory != null ? Sell(material, inventory.GetCount(material)) : 0;
 
+        /// <summary>가진 재료를 등급 상관없이 모두 판다 (클리어 증표는 재료가 아니라서 남아요). (판 개수, 받은 돈)</summary>
+        public (int count, int money) SellAllMaterials()
+        {
+            if (inventory == null) return (0, 0);
+            var targets = new List<MaterialData>();
+            foreach (var pair in inventory.Counts)
+                if (pair.Key != null && pair.Value > 0) targets.Add(pair.Key);
+            int count = 0, money = 0;
+            foreach (var material in targets)
+            {
+                int n = inventory.GetCount(material);
+                int got = Sell(material, n);
+                if (got > 0 || material.SellPrice == 0) count += n;
+                money += got;
+            }
+            return (count, money);
+        }
+
         /// <summary>한 희귀도의 재료를 모두 판다. (판 개수, 받은 돈)</summary>
         public (int count, int money) SellAllOfRarity(MaterialRarity rarity)
         {

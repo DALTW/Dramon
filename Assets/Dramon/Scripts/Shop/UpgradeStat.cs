@@ -10,6 +10,8 @@ namespace Dramon
         [InspectorName("최대 체력")] MaxHealth,
         [InspectorName("공격력")] AttackPower,
         [InspectorName("레몬 공격력")] LemonAttack,
+        [InspectorName("최대 에너지")] MaxEnergy,
+        [InspectorName("행운")] Luck,
     }
 
     /// <summary>능력 종류의 화면 표시 이름</summary>
@@ -24,6 +26,8 @@ namespace Dramon
                 case UpgradeStat.MaxHealth: return "최대 체력";
                 case UpgradeStat.AttackPower: return "공격력";
                 case UpgradeStat.LemonAttack: return "레몬 공격력";
+                case UpgradeStat.MaxEnergy: return "최대 에너지";
+                case UpgradeStat.Luck: return "행운";
                 default: return stat.ToString();
             }
         }

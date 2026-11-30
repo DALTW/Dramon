@@ -19,8 +19,9 @@ namespace Dramon
     }
 
     /// <summary>
-    /// 드래곤의 재료 드랍표로 이번 승리에서 얻을 재료를 굴린다.
+    /// 드래곤의 재료 드랍표로 이번 승리에서 얻을 재료를 굴린다 (일반·기습·보스 결투 모두).
     /// 줄마다 확률을 따로 굴리고, 나오면 최소~최대 개수 중 하나. 아무것도 안 나오면 흔함 재료 1개를 보장할 수 있다.
+    /// 행운 강화 단계만큼 확률·비늘 개수를 더한다 (LuckRules, 드랍표 자체는 그대로).
     /// </summary>
     public class LootRoller : MonoBehaviour
     {
@@ -28,8 +29,21 @@ namespace Dramon
         [Tooltip("켜면 아무 재료도 안 나왔을 때 흔함 재료 1개를 보장해요")]
         [SerializeField] bool guaranteeCommonWhenEmpty = true;
 
-        /// <summary>얻을 재료 목록을 정한다. dropEverything이면 확률을 무시하고 모든 줄이 나온다 (테스트용).</summary>
-        public List<LootEntry> Roll(DragonSpecies species, bool dropEverything = false)
+        [Header("행운")]
+        [Tooltip("행운 강화 단계를 가져올 곳")]
+        [SerializeField] PlayerUpgrades upgrades;
+        [Tooltip("행운 1단계마다 더할 확률·비늘 개수 (비우면 행운이 드랍에 영향 없음)")]
+        [SerializeField] LuckRules luckRules;
+
+        /// <summary>지금 행운 단계 (행운 강화 보너스 합)</summary>
+        public int Luck => upgrades != null ? upgrades.GetBonus(UpgradeStat.Luck) : 0;
+        public LuckRules LuckRules => luckRules;
+
+        /// <summary>얻을 재료 목록을 정한다 (지금 행운 적용). dropEverything이면 확률을 무시하고 모든 줄이 나온다 (테스트용).</summary>
+        public List<LootEntry> Roll(DragonSpecies species, bool dropEverything = false) => Roll(species, Luck, dropEverything);
+
+        /// <summary>행운 단계를 정해서 굴린다 (Inspector 시뮬레이션 버튼도 씀)</summary>
+        public List<LootEntry> Roll(DragonSpecies species, int luck, bool dropEverything)
         {
             var result = new List<LootEntry>();
             if (species == null) return result;
@@ -37,9 +51,16 @@ namespace Dramon
             foreach (var drop in species.MaterialDrops)
             {
                 if (drop == null || drop.material == null) continue;
-                if (!dropEverything && UnityEngine.Random.value >= drop.chance) continue;
-                int min = Mathf.Max(1, drop.minCount);
-                int max = Mathf.Max(min, drop.maxCount);
+                float chance;
+                int min, max;
+                if (luckRules != null) luckRules.Apply(drop, luck, out chance, out min, out max);
+                else
+                {
+                    chance = drop.chance;
+                    min = Mathf.Max(1, drop.minCount);
+                    max = Mathf.Max(min, drop.maxCount);
+                }
+                if (!dropEverything && UnityEngine.Random.value >= chance) continue;
                 AddTo(result, drop.material, UnityEngine.Random.Range(min, max + 1));
             }
 
