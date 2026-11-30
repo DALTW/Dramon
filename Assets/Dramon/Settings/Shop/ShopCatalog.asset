@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopCatalog
   cards:
   - {fileID: 11400000, guid: 9e3484c0c264643408ed4522ecf34997, type: 2}
+  - {fileID: 11400000, guid: 1efefc8226c81a84cb09c2bdb4b71c1b, type: 2}
   - {fileID: 11400000, guid: 987d3d489b035494f8ad94f3f2a05351, type: 2}
   - {fileID: 11400000, guid: 364814882c00c5843936b2bdcacec90b, type: 2}
   - {fileID: 11400000, guid: 34cfcb15ea42ae84b9e095ab008b84c4, type: 2}
@@ -26,6 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a54c7beeac1d2444d9db2a37a94f47ec, type: 2}
   upgrades:
   - {fileID: 11400000, guid: 0f04d542ab326ea4cbd3714cf69c7bc3, type: 2}
+  - {fileID: 11400000, guid: 6bbc79303f221034cb814040117c1505, type: 2}
+  - {fileID: 11400000, guid: 26373823148aa914e82cae65490a93d9, type: 2}
   items: []
   materialOrder:
   - {fileID: 11400000, guid: d90f890eb842ccf4fbe7c65c5dce58c1, type: 2}

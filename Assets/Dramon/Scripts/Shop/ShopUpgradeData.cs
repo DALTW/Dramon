@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Dramon
 {
     /// <summary>
-    /// 상점의 능력 강화 한 종류: 이름·아이콘·설명, 올릴 능력, 단계마다 오르는 양, 최대 단계(또는 제한 없음), 비늘 수, 단계별 가격(목록 또는 증가 규칙).
+    /// 상점의 능력 강화 한 종류: 이름·아이콘·설명, 올릴 능력, 단계마다 오르는 양, 최대 단계(또는 제한 없음),
+    /// 재료(등급·개수)·클리어 증표 수, 단계별 가격(목록 또는 증가 규칙, 0이면 골드 안 듦).
     /// 강화 단계는 PlayerUpgrades에 보관한다.
     /// </summary>
     [CreateAssetMenu(fileName = "ShopUpgradeData", menuName = "Dramon/Shop Upgrade Data")]
@@ -30,9 +32,18 @@ namespace Dramon
         [SerializeField] bool unlimitedLevels;
 
         [Header("재료")]
-        [Tooltip("한 단계 올릴 때 드는 비늘 수 (0 = 골드만). 어느 비늘을 낼지는 강화 비용 규칙(UpgradeCostRules)의 순서")]
+        [Tooltip("낼 재료 등급 (일반 = 비늘, 고급, 희귀). 어느 드래곤의 재료든 상관없고, 판매가가 낮은 것부터 자동으로 골라요")]
+        [SerializeField] MaterialRarity materialRarity = MaterialRarity.Common;
+        [Tooltip("1단계로 올릴 때 드는 재료 수 (0 = 재료 없음)")]
         [Min(0)]
-        [SerializeField] int scaleCost;
+        [FormerlySerializedAs("scaleCost")]
+        [SerializeField] int materialCost;
+        [Tooltip("단계마다 늘어나는 재료 수 (n단계 = 위 개수 + 이 값 × (n − 1). 에너지 강화: 1, 2, 3)")]
+        [Min(0)]
+        [SerializeField] int materialCostPerLevel;
+        [Tooltip("한 단계 올릴 때 드는 클리어 증표 수 (0 = 안 듦)")]
+        [Min(0)]
+        [SerializeField] int tokenCost;
 
         [Header("가격")]
         [Tooltip("켜면 아래 증가 규칙으로 가격을 계산해요 (끄면 단계별 가격 목록)")]
@@ -57,8 +68,14 @@ namespace Dramon
         public int MaxLevel => maxLevel;
         /// <summary>단계 제한 없음</summary>
         public bool Unlimited => unlimitedLevels;
-        /// <summary>한 단계 올릴 때 드는 비늘 수</summary>
-        public int ScaleCost => scaleCost;
+        /// <summary>낼 재료 등급</summary>
+        public MaterialRarity MaterialRarity => materialRarity;
+        /// <summary>한 단계 올릴 때 드는 클리어 증표 수</summary>
+        public int TokenCost => tokenCost;
+
+        /// <summary>targetLevel 단계로 올릴 때 드는 재료 수 (1부터)</summary>
+        public int MaterialCostFor(int targetLevel) =>
+            materialCost <= 0 && materialCostPerLevel <= 0 ? 0 : materialCost + materialCostPerLevel * Mathf.Max(0, targetLevel - 1);
 
         /// <summary>level 단계로 올릴 때의 가격 (1부터)</summary>
         public int PriceForLevel(int level)

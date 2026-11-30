@@ -16,6 +16,10 @@ namespace Dramon
         [SerializeField] Image frame;
         [Tooltip("틀 안의 그림 (완성 카드를 쓸 때는 숨겨요)")]
         [SerializeField] Image art;
+        [Tooltip("완성 카드가 없을 때 그림 칸 뒤에 까는 단색 배경 (그림의 투명한 부분으로 카드 뒤 화면이 비치지 않게). 색은 이 Image의 Color")]
+        [SerializeField] Image artBackground;
+        [Tooltip("완성 카드가 없을 때 그림 위에 한 번 더 그리는 틀 (그림 칸 밖으로 나온 배경·그림을 틀이 가려 모서리가 사각형으로 보이지 않게)")]
+        [SerializeField] Image frameOverlay;
         [SerializeField] Text costLabel;
         [SerializeField] Text nameLabel;
         [SerializeField] Text descriptionLabel;
@@ -48,6 +52,8 @@ namespace Dramon
         HandView owner;
 
         public CardInstance Card { get; private set; }
+        /// <summary>이 카드를 가진 손패 (상점 미리보기면 null)</summary>
+        public HandView Owner => owner;
         public RectTransform Rect => (RectTransform)transform;
 
         /// <summary>카드 내용 채우기 (description = 숫자가 들어간 설명, level = 강화 단계, 0 = 강화 전)</summary>
@@ -75,6 +81,13 @@ namespace Dramon
             {
                 art.enabled = !composed && data.Art != null;
                 art.sprite = data.Art;
+            }
+            // 완성 카드가 없으면: 단색 배경 → 그림 → 틀(한 번 더) 순서로 그려 틀의 그림 창 모양대로 보이게
+            if (artBackground != null) artBackground.enabled = !composed;
+            if (frameOverlay != null)
+            {
+                frameOverlay.sprite = composed ? null : FrameFor(data.Type);
+                frameOverlay.enabled = !composed;
             }
             if (costLabel != null)
             {

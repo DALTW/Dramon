@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.CardData
   displayName: "\uB808\uBAAC \uD3ED\uD0C4"
   type: 2
-  cost: 1
+  cost: 2
   composedImage: {fileID: 21300000, guid: ba70a87edf4a2884f910156290e443cb, type: 3}
   art: {fileID: 21300000, guid: c48c744683bacf744afcbe9d1ad28b67, type: 3}
   description: "\uD53C\uD574 {0}\n\uC0B0\uBBF8 {1}\n\uC18C\uBA78"
@@ -35,6 +35,8 @@ MonoBehaviour:
   heroActionRepeat: 1
   upgradable: 1
   upgradePrice: 45
+  upgradeStyle: 2
+  upgradeCostReduction: 1
   upgradedCost: -1
   upgradedEffects:
   - type: 0
@@ -50,6 +52,12 @@ MonoBehaviour:
     target: 0
     amount: 1
     everyLevels: 1
+    firstLevel: 0
+  - effectIndex: 1
+    target: 0
+    amount: 1
+    everyLevels: 3
+    firstLevel: 3
   shopPrice: 70
   maxOwned: 3
   tempAssetNote: 

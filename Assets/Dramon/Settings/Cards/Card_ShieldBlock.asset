@@ -31,6 +31,8 @@ MonoBehaviour:
   heroActionRepeat: 1
   upgradable: 1
   upgradePrice: 90
+  upgradeStyle: 1
+  upgradeCostReduction: 1
   upgradedCost: -1
   upgradedEffects:
   - type: 2
@@ -42,6 +44,7 @@ MonoBehaviour:
     target: 0
     amount: 1
     everyLevels: 1
+    firstLevel: 0
   shopPrice: 0
   maxOwned: 3
   tempAssetNote: 

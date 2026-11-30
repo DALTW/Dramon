@@ -24,8 +24,10 @@ namespace Dramon
         [SerializeField] bool allowRemove = true;
 
         [Header("문구")]
-        [Tooltip("{0} = 덱 장수, {1} = 지금 제거 가격, {2} = 최소 장수")]
-        [SerializeField] string summaryFormat = "덱 {0}장 · 카드 제거 {1} G (뺄 때마다 +25, 최소 {2}장)";
+        [Tooltip("제거 가격이 오를 때. {0} = 덱 장수, {1} = 지금 제거 가격, {2} = 최소 장수, {3} = 오르는 가격")]
+        [SerializeField] string summaryFormat = "덱 {0}장 · 카드 제거 {1} G (뺄 때마다 +{3}, 최소 {2}장)";
+        [Tooltip("제거 가격이 늘지 않을 때 (오르는 가격 0). {0} = 덱 장수, {1} = 제거 가격, {2} = 최소 장수")]
+        [SerializeField] string fixedPriceSummaryFormat = "덱 {0}장 · 카드 제거 {1} G (최소 {2}장)";
         [Tooltip("{0} = 코스트")]
         [SerializeField] string costFormat = "코스트 {0}";
         [Tooltip("{0} = 장수")]
@@ -91,7 +93,9 @@ namespace Dramon
             rows.Clear();
             if (remover == null || remover.Deck == null) return;
             var deck = remover.Deck;
-            if (summaryLabel != null) summaryLabel.text = string.Format(summaryFormat, deck.Count, remover.Price, remover.MinDeckSize);
+            if (summaryLabel != null)
+                summaryLabel.text = string.Format(remover.PriceStep > 0 ? summaryFormat : fixedPriceSummaryFormat,
+                    deck.Count, remover.Price, remover.MinDeckSize, remover.PriceStep);
             if (rowPrefab == null || listRoot == null) return;
             foreach (var card in deck.DistinctCards())
             {

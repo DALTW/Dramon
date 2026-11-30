@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Dramon
 {
@@ -10,7 +11,7 @@ namespace Dramon
     }
 
     /// <summary>
-    /// 강화 비용 규칙: 강화 재료로 쓰는 비늘(재료 등급), 카드 강화 한 번에 드는 비늘 수, 낼 비늘 순서, 카드 강화 골드의 단계당 증가량.
+    /// 강화 비용 규칙: 강화 재료로 쓰는 비늘(재료 등급), 카드 강화 비늘 수(단계에 따라 늘어남), 낼 비늘 순서, 카드 강화 골드의 단계당 증가량.
     /// (체력 증가 같은 능력 강화의 비늘 수·가격은 각 ShopUpgradeData에서 정해요)
     /// </summary>
     [CreateAssetMenu(fileName = "UpgradeCostRules", menuName = "Dramon/Upgrade Cost Rules")]
@@ -23,16 +24,25 @@ namespace Dramon
         [SerializeField] ScaleSpendOrder spendOrder = ScaleSpendOrder.CheapestFirst;
 
         [Header("카드 강화")]
-        [Tooltip("카드 강화 한 번에 드는 비늘 수 (단계와 상관없이 고정)")]
+        [Tooltip("카드 강화 비늘 시작 개수 (+1에 드는 비늘)")]
         [Min(0)]
-        [SerializeField] int cardScaleCost = 3;
+        [FormerlySerializedAs("cardScaleCost")]
+        [SerializeField] int cardScaleStart = 1;
+        [Tooltip("비늘이 1개씩 늘어나는 간격 (2 = +1·+2는 1개, +3·+4는 2개, +5·+6은 3개 …). 0 = 늘지 않고 고정")]
+        [Min(0)]
+        [SerializeField] int cardScaleEveryLevels = 2;
         [Tooltip("+2부터 단계마다 더해지는 골드 (+1 = 카드의 시작 금액, +2 = 시작 + 이 값, +3 = 시작 + 이 값 × 2 …)")]
         [Min(0)]
         [SerializeField] int cardGoldStepPerLevel = 10;
 
         public MaterialRarity ScaleRarity => scaleRarity;
         public ScaleSpendOrder SpendOrder => spendOrder;
-        public int CardScaleCost => cardScaleCost;
+        public int CardScaleStart => cardScaleStart;
+        public int CardScaleEveryLevels => cardScaleEveryLevels;
+
+        /// <summary>카드를 targetLevel 단계로 올릴 때 드는 비늘 (n단계 = 시작 + ⌊(n − 1) ÷ 간격⌋)</summary>
+        public int CardScalesFor(int targetLevel) =>
+            cardScaleStart + (cardScaleEveryLevels > 0 ? Mathf.Max(0, targetLevel - 1) / cardScaleEveryLevels : 0);
         public int CardGoldStepPerLevel => cardGoldStepPerLevel;
 
         /// <summary>강화 재료(비늘)인지</summary>

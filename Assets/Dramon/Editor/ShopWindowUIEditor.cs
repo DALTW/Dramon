@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Dramon.EditorTools
 {
-    /// <summary>ShopWindowUI Inspector 아래에 Play 중 테스트 버튼(상점 열기·닫기, 돈·재료 넣기, 강화 초기화)을 보여 준다.</summary>
+    /// <summary>ShopWindowUI Inspector 아래에 Play 중 테스트 버튼(상점 열기·닫기, 돈·재료·희귀 재료 넣기, 강화 초기화)을 보여 준다.</summary>
     [CustomEditor(typeof(ShopWindowUI))]
     public class ShopWindowUIEditor : Editor
     {
@@ -31,6 +31,7 @@ namespace Dramon.EditorTools
                 if (GUILayout.Button("재료 30종 넣기")) ui.TestAddMaterials();
                 if (GUILayout.Button("강화 초기화")) ui.TestResetUpgrades();
             }
+            if (GUILayout.Button("희귀 재료 넣기 (10종 × 개수)")) ui.TestAddRareMaterials();
         }
     }
 }

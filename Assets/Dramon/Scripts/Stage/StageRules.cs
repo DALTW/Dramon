@@ -41,7 +41,7 @@ namespace Dramon
             [Min(0)] public int nests;
             [Tooltip("깨어난 둥지 수 = 결투 수 (0 = 공식)")]
             [Min(0)] public int awakened;
-            [Tooltip("최대 에너지 (0 = 공식)")]
+            [Tooltip("최대 에너지 (0 = 공식). 스테이지별 에너지 증가를 끄면 쓰지 않아요")]
             [Min(0)] public int maxEnergy;
 
             [Tooltip("드래곤 종류별 체력 직접 지정 (목록에 없는 드래곤은 기본 체력 × 스테이지 배율)")]
@@ -75,7 +75,9 @@ namespace Dramon
         [Min(1)] [SerializeField] int maxAwakened = 6;
 
         [Header("최대 에너지")]
-        [Tooltip("1 스테이지 최대 에너지")]
+        [Tooltip("켜면 스테이지가 오를 때 최대 에너지가 아래 규칙대로 늘어나요. 끄면 기본 최대 에너지는 항상 아래 '1 스테이지 최대 에너지'(3)이고, 상점의 에너지 강화로만 올라요 (덮어쓰기 목록의 최대 에너지도 안 씀)")]
+        [SerializeField] bool useStageEnergyIncrease;
+        [Tooltip("1 스테이지 최대 에너지 (스테이지별 증가를 끄면 모든 스테이지의 기본 최대 에너지)")]
         [Min(1)] [SerializeField] int baseEnergy = 3;
         [Tooltip("이 스테이지까지는 스테이지마다 +1 (4 = 1~4 스테이지에서 3 → 6)")]
         [Min(1)] [SerializeField] int fastEnergyUntilStage = 4;
@@ -134,18 +136,25 @@ namespace Dramon
                 if (o.height > 0) v.height = o.height;
                 if (o.nests > 0) v.nests = o.nests;
                 if (o.awakened > 0) v.awakened = o.awakened;
-                if (o.maxEnergy > 0) v.maxEnergy = o.maxEnergy;
+                if (o.maxEnergy > 0 && useStageEnergyIncrease) v.maxEnergy = o.maxEnergy;
             }
             // 숲 최대 크기에서는 둥지도 그만큼까지만 (밀도 20%)
             int maxNests = Mathf.FloorToInt(maxWidth * maxHeight / cellsPerNest);
             v.nests = Mathf.Clamp(v.nests, 1, Mathf.Min(maxNests, v.width * v.height - 9));
             v.awakened = Mathf.Clamp(v.awakened, 1, v.nests);
-            v.draw = baseDraw + Mathf.Max(0, v.maxEnergy - 3) / energyPerExtraDraw;
+            v.draw = DrawFor(v.maxEnergy);
             return v;
         }
 
+        /// <summary>최대 에너지에 따른 턴당 뽑기 수 (3~4: 5장, 5~6: 6장 …)</summary>
+        public int DrawFor(int maxEnergy) => baseDraw + Mathf.Max(0, maxEnergy - 3) / energyPerExtraDraw;
+
+        /// <summary>스테이지별 에너지 증가를 쓰는지</summary>
+        public bool UseStageEnergyIncrease => useStageEnergyIncrease;
+
         int Energy(int stage)
         {
+            if (!useStageEnergyIncrease) return Mathf.Min(energyCap, baseEnergy);
             int e = stage <= fastEnergyUntilStage
                 ? baseEnergy + (stage - 1)
                 : baseEnergy + (fastEnergyUntilStage - 1) + (stage - fastEnergyUntilStage) / stagesPerExtraEnergy;

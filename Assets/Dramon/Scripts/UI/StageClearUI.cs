@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace Dramon
 {
     /// <summary>
-    /// 스테이지 클리어 창: 클리어한 스테이지, 보상 골드, 다음 스테이지 안내. [다음 스테이지] 버튼은 StageProgress.GoToNextStage에 연결.
+    /// 스테이지 클리어 창: 클리어한 스테이지, 보상 골드·클리어 증표, 다음 스테이지 안내. [다음 스테이지] 버튼은 StageProgress.GoToNextStage에 연결.
     /// </summary>
     public class StageClearUI : MonoBehaviour
     {
@@ -21,13 +21,19 @@ namespace Dramon
         [SerializeField] Image banner;
         [Tooltip("다음 스테이지 결투 수를 알려 줘요 (깨어난 둥지만 결투인지, 모든 둥지와 결투인지)")]
         [SerializeField] AwakenedNestPicker nestPicker;
+        [Tooltip("클리어 증표 보상 (\"클리어 증표 +1\" 표시, 비우면 안 보임)")]
+        [SerializeField] ClearTokenReward tokenReward;
+        [Tooltip("다음 스테이지 최대 에너지에 에너지 강화를 더해서 보여 줘요")]
+        [SerializeField] PlayerUpgrades playerUpgrades;
 
         [Header("문구")]
         [Tooltip("{0} = 클리어한 스테이지")]
         [SerializeField] string titleFormat = "{0} 스테이지 클리어!";
         [Tooltip("{0} = 보상 골드")]
         [SerializeField] string rewardFormat = "클리어 보상  {0}G";
-        [Tooltip("{0} = 다음 스테이지, {1}×{2} = 숲 크기, {3} = 둥지, {4} = 결투, {5} = 최대 에너지")]
+        [Tooltip("보상 뒤에 붙는 클리어 증표. {0} = 받은 증표 수")]
+        [SerializeField] string tokenRewardFormat = "  ·  클리어 증표 +{0}";
+        [Tooltip("{0} = 다음 스테이지, {1}×{2} = 숲 크기, {3} = 둥지, {4} = 결투, {5} = 최대 에너지 (에너지 강화 포함)")]
         [TextArea(2, 3)]
         [SerializeField] string nextFormat = "다음: {0} 스테이지\n숲 {1}×{2} · 둥지 {3} · 결투 {4} · 에너지 {5}";
 
@@ -43,6 +49,7 @@ namespace Dramon
         {
             if (stageProgress != null) stageProgress.StageCleared += Show;
             if (phaseController != null) phaseController.PhaseChanged += HandlePhaseChanged;
+            if (playerUpgrades != null) playerUpgrades.Changed += RefreshNext;
             if (panel != null) panel.SetActive(false);
         }
 
@@ -50,21 +57,32 @@ namespace Dramon
         {
             if (stageProgress != null) stageProgress.StageCleared -= Show;
             if (phaseController != null) phaseController.PhaseChanged -= HandlePhaseChanged;
+            if (playerUpgrades != null) playerUpgrades.Changed -= RefreshNext;
         }
 
         void Show(int stage, int gold)
         {
             if (titleLabel != null) titleLabel.text = string.Format(titleFormat, stage);
-            if (rewardLabel != null) rewardLabel.text = string.Format(rewardFormat, gold);
-            if (nextLabel != null && stageProgress != null)
+            if (rewardLabel != null)
             {
-                var n = stageProgress.Next;
-                int duels = nestPicker != null ? nestPicker.DuelCount(n) : n.awakened;
-                nextLabel.text = string.Format(nextFormat, n.stage, n.width, n.height, n.nests, duels, n.maxEnergy);
+                string reward = string.Format(rewardFormat, gold);
+                if (tokenReward != null && tokenReward.TokensPerClear > 0) reward += string.Format(tokenRewardFormat, tokenReward.TokensPerClear);
+                rewardLabel.text = reward;
             }
-            if (banner != null) banner.gameObject.SetActive(banner.sprite != null);
             hasResult = true;
+            RefreshNext();
+            if (banner != null) banner.gameObject.SetActive(banner.sprite != null);
             if (panel != null) panel.SetActive(true);
+        }
+
+        /// <summary>다음 스테이지 안내 (상점에서 에너지 강화를 하면 다시 계산)</summary>
+        void RefreshNext()
+        {
+            if (!hasResult || nextLabel == null || stageProgress == null) return;
+            var n = stageProgress.Next;
+            int duels = nestPicker != null ? nestPicker.DuelCount(n) : n.awakened;
+            int energy = n.maxEnergy + (playerUpgrades != null ? playerUpgrades.GetBonus(UpgradeStat.MaxEnergy) : 0);
+            nextLabel.text = string.Format(nextFormat, n.stage, n.width, n.height, n.nests, duels, energy);
         }
 
         void HandlePhaseChanged(GamePhase phase)

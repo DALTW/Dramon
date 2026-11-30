@@ -132,6 +132,13 @@ namespace Dramon
             return calculator.DescribeInBattle(data, sour, "#" + ColorUtility.ToHtmlStringRGB(sourNumberColor));
         }
         int CostOf(CardInstance c) => playerTurn != null ? playerTurn.CostOf(c) : c.Data.Cost;
+
+        /// <summary>이 카드를 내는 데 드는 에너지 (설명 창용)</summary>
+        public int EnergyCostOf(CardInstance c) => c == null || c.Data == null ? 0 : CostOf(c);
+        /// <summary>지금 가진 에너지 (설명 창용, 결투 밖이면 -1)</summary>
+        public int EnergyNow => playerStats != null ? playerStats.Energy : -1;
+        /// <summary>이 카드를 끌고 있는 중인지</summary>
+        public bool IsDragging(CardView v) => v != null && dragging == v;
         int LevelOf(CardData data) => calculator != null ? calculator.Level(data) : 0;
 
         /// <summary>설명·코스트를 다시 쓴다 (공포·젖음·강화·드래곤 산미가 바뀔 때)</summary>

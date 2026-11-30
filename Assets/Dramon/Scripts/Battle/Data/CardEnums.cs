@@ -92,4 +92,12 @@ namespace Dramon
         [InspectorName("회복")] Heal,
         [InspectorName("강화 (다음 공격 + 피해)")] Buff,
     }
+
+    /// <summary>카드 강화 방식</summary>
+    public enum CardUpgradeStyle
+    {
+        [InspectorName("예전 방식 (+1 강화 값 사용)")] Legacy,
+        [InspectorName("+1부터 수치 증가 (코스트 그대로)")] GrowFromFirst,
+        [InspectorName("+1은 코스트 −1, 수치는 +2부터")] CostDownFirst,
+    }
 }

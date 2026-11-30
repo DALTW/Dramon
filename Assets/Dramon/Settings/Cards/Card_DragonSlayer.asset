@@ -20,6 +20,7 @@ MonoBehaviour:
   description: "\uD53C\uD574 {0}\n\uC0B0\uBBF8\uAC00 \uC788\uC73C\uBA74 +{1}"
   descriptionFontSize: 0
   descriptionLineSpacing: 0
+  showEnergyShortTooltip: 0
   tags: 1
   effects:
   - type: 0
@@ -34,14 +35,18 @@ MonoBehaviour:
   heroAction: 1
   heroActionRepeat: 1
   upgradable: 1
+  maxUpgradeLevel: 0
   upgradePrice: 90
+  upgradeStyle: 1
+  upgradeCostReduction: 1
   upgradedCost: 2
   upgradedEffects: []
   levelGrowth:
   - effectIndex: 0
     target: 0
-    amount: 3
+    amount: 1
     everyLevels: 1
+    firstLevel: 0
   shopPrice: 160
   maxOwned: 3
   tempAssetNote: 

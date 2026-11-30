@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Dramon
 {
     /// <summary>
-    /// 카드 강화 탭: 지금 덱에 있는 카드 종류마다 줄을 만들고 [강화]를 처리한다 (카드 종류 단위, 단계 제한 없음).
+    /// 카드 강화 탭: 지금 덱에 있는 카드 종류마다 줄을 만들고 [강화]를 처리한다 (카드 종류 단위, 카드의 최대 강화 단계까지).
     /// 줄에는 현재 단계(이름 "+N"), 다음 단계에서 바뀌는 숫자(초록색), 필요한 비늘·골드(모자라면 빨간색), 사용될 비늘 미리보기.
     /// </summary>
     public class ShopCardUpgradeListUI : MonoBehaviour
@@ -49,6 +49,10 @@ namespace Dramon
         [SerializeField] string notEnoughScalesText = "비늘이 모자라요";
         [SerializeField] string notEnoughBothText = "비늘·돈이 모자라요";
         [SerializeField] string notUpgradableText = "강화할 수 없어요";
+        [Tooltip("최대 강화 단계일 때 (동전 +1 등)")]
+        [SerializeField] string maxLevelText = "최대 강화";
+        [Tooltip("최대 강화 단계일 때 비용 칸")]
+        [SerializeField] string maxCostText = "-";
         [Tooltip("강화 완료 안내. {0} = 새 이름(\"검 베기 +2\"), {1} = 카드 이름, {2} = 낸 골드, {3} = 낸 비늘 수")]
         [SerializeField] string levelUpFormat = "{0} 강화 완료! 덱의 {1} 모두에 적용돼요 (골드 -{2}, 비늘 -{3})";
 
@@ -80,7 +84,7 @@ namespace Dramon
         {
             if (upgrader == null) return;
             int gold = upgrader.NextGold(card);
-            int scales = upgrader.ScaleCost;
+            int scales = upgrader.ScaleCost(card);
             if (upgrader.TryUpgrade(card))
             {
                 if (toast != null)
@@ -93,7 +97,8 @@ namespace Dramon
             b == CardUpgrader.Block.NotEnoughMoney ? notEnoughMoneyText
             : b == CardUpgrader.Block.NotEnoughScales ? notEnoughScalesText
             : b == CardUpgrader.Block.NotEnoughBoth ? notEnoughBothText
-            : b == CardUpgrader.Block.NotUpgradable ? notUpgradableText : "";
+            : b == CardUpgrader.Block.NotUpgradable ? notUpgradableText
+            : b == CardUpgrader.Block.MaxLevel ? maxLevelText : "";
 
         string NameAt(CardData card, int level) =>
             calculator != null ? calculator.NameAt(card, level) : level > 0 ? $"{card.DisplayName} +{level}" : card.DisplayName;
@@ -104,25 +109,29 @@ namespace Dramon
             rows.Clear();
             if (upgrader == null || upgrader.Deck == null || rowPrefab == null || listRoot == null) return;
             int ownedScales = Picker != null ? Picker.TotalScales() : 0;
-            int scaleCost = upgrader.ScaleCost;
-            string preview = Preview(scaleCost);
+            var previews = new Dictionary<int, string>(); // 비늘 수 → 미리보기 (같은 수면 같은 비늘이 골라져요)
             int money = upgrader.Wallet != null ? upgrader.Wallet.Money : 0;
             foreach (var card in upgrader.Deck.DistinctCards())
             {
                 if (card == null || !card.Upgradable) continue;
                 int level = upgrader.LevelOf(card);
-                string next = ShopCardBuyListUI.OneLine(calculator != null
-                    ? calculator.DescribeNextLevel(card, level, changedNumberFormat)
-                    : CardText.Format(card));
-                int c0 = card.CostFor(level), c1 = card.CostFor(level + 1);
+                bool maxed = card.IsMaxLevel(level);
+                // 최대 강화면 지금 단계 설명 그대로 (바뀌는 숫자 없음)
+                string next = ShopCardBuyListUI.OneLine(calculator == null ? CardText.Format(card)
+                    : maxed ? calculator.DescribeAt(card, level)
+                    : calculator.DescribeNextLevel(card, level, changedNumberFormat));
+                int c0 = card.CostFor(level), c1 = maxed ? c0 : card.CostFor(level + 1);
                 int gold = upgrader.NextGold(card);
+                int scaleCost = upgrader.ScaleCost(card);
+                string preview = "";
+                if (!maxed && !previews.TryGetValue(scaleCost, out preview)) previews[scaleCost] = preview = Preview(scaleCost);
                 var block = upgrader.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
                 string cost = c0 != c1 ? string.Format(costChangeFormat, row.CostNumber(c0, card.Cost), row.CostNumber(c1, card.Cost))
                     : string.Format(costFormat, row.CostNumber(c0, card.Cost));
                 row.Setup(card, NameAt(card, level), cost, next,
                     string.Format(countFormat, upgrader.Deck.CountOf(card)),
-                    Costs(scaleCost, ownedScales, gold, money), Reason(block),
+                    maxed ? maxCostText : Costs(scaleCost, ownedScales, gold, money), Reason(block),
                     buttonText, block == CardUpgrader.Block.None, Upgrade);
                 row.SetPreview(preview);
                 rows.Add(row);

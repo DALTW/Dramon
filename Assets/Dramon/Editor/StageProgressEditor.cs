@@ -19,7 +19,7 @@ namespace Dramon.EditorTools
             {
                 var v = Application.isPlaying ? p.Current : p.Rules.Get(1);
                 EditorGUILayout.HelpBox(
-                    $"{v.stage} 스테이지: 숲 {v.width}×{v.height} ({v.Cells}칸) · 둥지 {v.nests} · 깨어난 둥지 {v.awakened} · 최대 에너지 {v.maxEnergy} · 뽑기 {v.draw}" +
+                    $"{v.stage} 스테이지: 숲 {v.width}×{v.height} ({v.Cells}칸) · 둥지 {v.nests} · 깨어난 둥지 {v.awakened} · 최대 에너지 {v.maxEnergy}(강화 전) · 뽑기 {v.draw}" +
                     (Application.isPlaying ? $"\n이번 스테이지 결투 {p.DuelsInStage}번 · 이번 판 결투 {p.TotalDuels}번" +
                         (p.AmbushAwakenedReduction > 0 ? $" · 기습 결투로 깨어난 둥지 −{p.AmbushAwakenedReduction} (남은 {p.AwakenedThisStage})" : "") : ""),
                     MessageType.None);

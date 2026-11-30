@@ -32,6 +32,8 @@ namespace Dramon
         [Tooltip("0보다 크면 이 카드 설명만 이 줄 간격으로 (0 = 카드 기본)")]
         [Min(0f)]
         [SerializeField] float descriptionLineSpacing;
+        [Tooltip("켜면 에너지가 모자라 낼 수 없을 때 손패에서 마우스를 올리면 \"에너지 N 필요\" 설명 창을 띄워요 (흐리게 표시는 이 칸과 상관없이 항상)")]
+        [SerializeField] bool showEnergyShortTooltip = true;
 
         [Header("효과")]
         [Tooltip("검·레몬 태그 (검 단련 강화는 검 태그 카드에만)")]
@@ -47,18 +49,26 @@ namespace Dramon
         [Min(1)]
         [SerializeField] int heroActionRepeat = 1;
 
-        [Header("카드 강화 (카드 종류 단위, 단계 제한 없음: +1, +2, +3 …)")]
+        [Header("카드 강화 (카드 종류 단위: +1, +2, +3 …)")]
         [Tooltip("켜면 상점에서 이 카드를 강화할 수 있어요")]
         [SerializeField] bool upgradable = true;
+        [Tooltip("최대 강화 단계 (0 = 제한 없음). 동전 = 1 (+1에서 더 강화되지 않음)")]
+        [Min(0)]
+        [SerializeField] int maxUpgradeLevel;
         [Tooltip("+1 골드 (시작 금액). +2부터는 강화 비용 규칙(UpgradeCostRules)의 단계당 증가량만큼 더해져요 (+2 = 시작 + 10 …). 비늘은 따로 들어요")]
         [Min(0)]
         [SerializeField] int upgradePrice = 100;
-        [Tooltip("+1 이상일 때 코스트 (-1 = 그대로)")]
+        [Tooltip("강화 방식\n· 예전 방식: +1은 아래 '+1 강화 값', +2부터 단계당 증가량\n· +1부터 수치 증가: 코스트 그대로, 단계당 증가량이 +1부터\n· +1은 코스트 −1: +1에서 코스트만 줄고, 수치는 +2부터")]
+        [SerializeField] CardUpgradeStyle upgradeStyle = CardUpgradeStyle.Legacy;
+        [Tooltip("'+1은 코스트 −1' 방식에서 +1 때 줄어드는 코스트 (한 번뿐, 0 아래로는 안 내려감)")]
+        [Min(0)]
+        [SerializeField] int upgradeCostReduction = 1;
+        [Tooltip("(예전 방식일 때만) +1 이상일 때 코스트 (-1 = 그대로)")]
         [Min(-1)]
         [SerializeField] int upgradedCost = -1;
-        [Tooltip("+1 효과 수치. 위 효과 목록과 같은 순서로 수치·횟수·추가 수치만 바꿔 넣어요 (비우면 그대로)")]
+        [Tooltip("(예전 방식일 때만) +1 효과 수치. 위 효과 목록과 같은 순서로 수치·횟수·추가 수치만 바꿔 넣어요 (비우면 그대로)")]
         [SerializeField] List<CardEffect> upgradedEffects = new List<CardEffect>();
-        [Tooltip("단계당 증가량: +2부터 단계마다 +1 수치에 더해지는 양 (효과 번호·항목·양·몇 단계마다)")]
+        [Tooltip("단계당 증가량: 강화 단계마다 더해지는 양 (효과 번호·항목·양·몇 단계마다·처음 오르는 단계)")]
         [SerializeField] List<CardLevelGrowth> levelGrowth = new List<CardLevelGrowth>();
 
         [Header("상점")]
@@ -83,6 +93,8 @@ namespace Dramon
         public int DescriptionFontSize => descriptionFontSize;
         /// <summary>이 카드만 쓰는 설명 줄 간격 (0 = 카드 기본)</summary>
         public float DescriptionLineSpacing => descriptionLineSpacing;
+        /// <summary>에너지가 모자랄 때 "에너지 N 필요" 설명 창을 띄울지</summary>
+        public bool ShowEnergyShortTooltip => showEnergyShortTooltip;
         public CardTag Tags => tags;
         public IReadOnlyList<CardEffect> Effects => effects;
         public bool Exhaust => exhaust;
@@ -92,39 +104,58 @@ namespace Dramon
         public int MaxOwned => maxOwned;
         public bool HasTag(CardTag tag) => (tags & tag) != 0;
         public bool Upgradable => upgradable;
+        /// <summary>최대 강화 단계 (0 = 제한 없음)</summary>
+        public int MaxUpgradeLevel => maxUpgradeLevel;
+        /// <summary>level 단계가 최대 강화 단계인지</summary>
+        public bool IsMaxLevel(int level) => maxUpgradeLevel > 0 && level >= maxUpgradeLevel;
         public int UpgradePrice => upgradePrice;
         public string TempAssetNote => tempAssetNote;
 
-        /// <summary>단계당 증가량 목록 (+2부터)</summary>
+        /// <summary>단계당 증가량 목록</summary>
         public IReadOnlyList<CardLevelGrowth> LevelGrowth => levelGrowth;
+        /// <summary>강화 방식</summary>
+        public CardUpgradeStyle UpgradeStyle => upgradeStyle;
 
-        /// <summary>level 단계(0 = 강화 전)의 코스트: +1 이상이면 강화 코스트</summary>
-        public int CostFor(int level) => level > 0 && upgradedCost >= 0 ? upgradedCost : cost;
+        /// <summary>level 단계(0 = 강화 전)의 코스트</summary>
+        public int CostFor(int level)
+        {
+            if (level <= 0) return cost;
+            switch (upgradeStyle)
+            {
+                case CardUpgradeStyle.CostDownFirst: return Mathf.Max(0, cost - upgradeCostReduction);
+                case CardUpgradeStyle.GrowFromFirst: return cost;
+                default: return upgradedCost >= 0 ? upgradedCost : cost;
+            }
+        }
 
         /// <summary>강화 여부에 따른 코스트 (+1 기준)</summary>
         public int CostFor(bool upgraded) => CostFor(upgraded ? 1 : 0);
 
         /// <summary>
-        /// level 단계(0 = 강화 전)의 효과 i: +1은 강화 수치(없으면 기본), +2부터는 단계당 증가량을 더함.
+        /// level 단계(0 = 강화 전)의 효과 i. 예전 방식은 +1 강화 값 위에 +2부터 단계당 증가량,
+        /// 다른 방식은 기본 효과 위에 단계당 증가량 (+1부터 / 코스트 −1 방식은 +2부터).
         /// </summary>
         public CardEffect EffectFor(int i, int level)
         {
             var e = effects[i];
             if (level <= 0) return e;
             int value = e.value, count = e.count, bonus = e.bonus;
-            if (upgradedEffects != null && i < upgradedEffects.Count && upgradedEffects[i] != null)
+            bool legacy = upgradeStyle == CardUpgradeStyle.Legacy;
+            if (legacy && upgradedEffects != null && i < upgradedEffects.Count && upgradedEffects[i] != null)
             {
                 var u = upgradedEffects[i];
                 value = u.value;
                 count = u.count;
                 bonus = u.bonus;
             }
-            if (level >= 2 && levelGrowth != null)
+            if (levelGrowth != null)
             {
                 foreach (var g in levelGrowth)
                 {
                     if (g == null || g.effectIndex != i) continue;
-                    int add = g.amount * g.StepsAt(level);
+                    int autoFirst = legacy ? 1 + Mathf.Max(1, g.everyLevels)
+                        : upgradeStyle == CardUpgradeStyle.CostDownFirst ? 2 : 1;
+                    int add = g.amount * g.StepsAt(level, autoFirst);
                     if (g.target == CardGrowthTarget.Count) count += add;
                     else if (g.target == CardGrowthTarget.Bonus) bonus += add;
                     else value += add;

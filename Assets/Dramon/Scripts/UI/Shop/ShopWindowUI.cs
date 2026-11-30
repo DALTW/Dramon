@@ -50,6 +50,8 @@ namespace Dramon
         [SerializeField] int testMoney = 500;
         [Tooltip("[재료 넣기] 버튼으로 재료마다 넣을 개수")]
         [SerializeField] int testMaterialCount = 3;
+        [Tooltip("[희귀 재료 넣기] 버튼으로 희귀 재료마다 넣을 개수 (희귀 재료 10종)")]
+        [SerializeField] int testRareCount = 1;
 
         int currentTab;
 
@@ -137,6 +139,16 @@ namespace Dramon
             var loot = new System.Collections.Generic.List<LootEntry>();
             foreach (var m in testCatalog.MaterialOrder)
                 if (m != null) loot.Add(new LootEntry(m, testMaterialCount));
+            testInventory.AddAll(loot);
+        }
+
+        [ContextMenu("테스트/희귀 재료 넣기")]
+        public void TestAddRareMaterials()
+        {
+            if (!Application.isEditor || testInventory == null || testCatalog == null) return;
+            var loot = new System.Collections.Generic.List<LootEntry>();
+            foreach (var m in testCatalog.MaterialOrder)
+                if (m != null && m.Rarity == MaterialRarity.Rare) loot.Add(new LootEntry(m, testRareCount));
             testInventory.AddAll(loot);
         }
 

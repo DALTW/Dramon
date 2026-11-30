@@ -33,17 +33,17 @@ MonoBehaviour:
   healthMultipliers:
   - 1
   - 3
-  - 3.5
-  - 4
-  - 4.5
-  healthMultiplierPerStageAfter: 0.5
+  - 2.4
+  - 2.6
+  - 2.8
+  healthMultiplierPerStageAfter: 0.2
   attackMultipliers:
   - 1
+  - 1
+  - 1.1
+  - 1.15
   - 1.2
-  - 1.5
-  - 2
-  - 2.2
-  attackMultiplierPerStageAfter: 0.2
+  attackMultiplierPerStageAfter: 0.05
   perDuelInStage: 0.05
   clearGoldPerStage: 30
   overrides:

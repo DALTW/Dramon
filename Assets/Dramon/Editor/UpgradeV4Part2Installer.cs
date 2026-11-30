@@ -170,7 +170,7 @@ namespace Dramon.EditorTools
             var so = new SerializedObject(up);
             var unlimited = so.FindProperty("unlimitedLevels");
             var rule = so.FindProperty("useGrowthRule");
-            var scales = so.FindProperty("scaleCost");
+            var scales = so.FindProperty("materialCost");
             // 처음 설치할 때만 (새 칸이 모두 기본값일 때). 그 뒤로 바꾼 값은 그대로 둬요
             if (unlimited.boolValue || rule.boolValue || scales.intValue != 0) return;
             unlimited.boolValue = true;

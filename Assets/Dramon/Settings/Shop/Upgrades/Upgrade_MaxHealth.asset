@@ -19,9 +19,9 @@ MonoBehaviour:
   amountPerLevel: 10
   maxLevel: 5
   unlimitedLevels: 1
-  scaleCost: 3
+  scaleCost: 0
   useGrowthRule: 1
   firstPrice: 40
   firstIncrease: 30
-  increaseGrowth: 10
+  increaseGrowth: 0
   pricesPerLevel: 28000000460000006e000000a0000000dc000000i

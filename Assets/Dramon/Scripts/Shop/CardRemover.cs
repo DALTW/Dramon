@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Dramon
 {
-    /// <summary>카드 제거: 덱에서 카드 1장을 뺀다. 가격은 처음 50골드, 뺄 때마다 +25 (이번 판 기준, 다시 시작하면 처음 가격).</summary>
+    /// <summary>카드 제거: 덱에서 카드 1장을 뺀다. 가격 = 처음 가격 + 뺀 횟수 × 오르는 가격 (오르는 가격 0이면 항상 같음, 이번 판 기준, 다시 시작하면 처음 가격).</summary>
     public class CardRemover : MonoBehaviour
     {
         public enum Block { None, NotEnoughMoney, DeckTooSmall, Missing }
@@ -17,7 +17,7 @@ namespace Dramon
         [Header("가격")]
         [Tooltip("처음 제거 가격")]
         [Min(0)] [SerializeField] int basePrice = 50;
-        [Tooltip("한 번 뺄 때마다 오르는 가격")]
+        [Tooltip("한 번 뺄 때마다 오르는 가격 (0 = 몇 번을 빼도 같은 가격)")]
         [Min(0)] [SerializeField] int priceStep = 25;
 
         [Header("안전장치")]
@@ -30,6 +30,7 @@ namespace Dramon
         public int RemovedCount { get; private set; }
         public int Price => basePrice + priceStep * RemovedCount;
         public int MinDeckSize => minDeckSize;
+        public int PriceStep => priceStep;
         public PlayerDeck Deck => deck;
         public PlayerWallet Wallet => wallet;
 
