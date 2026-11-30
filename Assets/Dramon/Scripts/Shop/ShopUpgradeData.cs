@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Dramon
 {
     /// <summary>
-    /// 상점의 능력 강화 한 종류: 이름·아이콘·설명, 올릴 능력, 단계마다 오르는 양, 최대 단계, 단계별 가격.
+    /// 상점의 능력 강화 한 종류: 이름·아이콘·설명, 올릴 능력, 단계마다 오르는 양, 최대 단계(또는 제한 없음), 비늘 수, 단계별 가격(목록 또는 증가 규칙).
     /// 강화 단계는 PlayerUpgrades에 보관한다.
     /// </summary>
     [CreateAssetMenu(fileName = "ShopUpgradeData", menuName = "Dramon/Shop Upgrade Data")]
@@ -23,12 +23,30 @@ namespace Dramon
         [SerializeField] UpgradeStat stat = UpgradeStat.SwordAttack;
         [Tooltip("한 단계마다 오르는 양")]
         [SerializeField] int amountPerLevel = 1;
-        [Tooltip("최대 단계")]
+        [Tooltip("최대 단계 (아래 '단계 제한 없음'을 켜면 무시)")]
         [Min(1)]
         [SerializeField] int maxLevel = 5;
+        [Tooltip("켜면 최대 단계 없이 계속 강화할 수 있어요 (모드별 상한도 무시)")]
+        [SerializeField] bool unlimitedLevels;
+
+        [Header("재료")]
+        [Tooltip("한 단계 올릴 때 드는 비늘 수 (0 = 골드만). 어느 비늘을 낼지는 강화 비용 규칙(UpgradeCostRules)의 순서")]
+        [Min(0)]
+        [SerializeField] int scaleCost;
 
         [Header("가격")]
-        [Tooltip("단계별 가격 (첫 칸 = 1단계로 올릴 때). 칸이 최대 단계보다 적으면 마지막 가격을 계속 써요")]
+        [Tooltip("켜면 아래 증가 규칙으로 가격을 계산해요 (끄면 단계별 가격 목록)")]
+        [SerializeField] bool useGrowthRule;
+        [Tooltip("증가 규칙: 1단계로 올릴 때 가격")]
+        [Min(0)]
+        [SerializeField] int firstPrice = 40;
+        [Tooltip("증가 규칙: 2단계 가격 = 1단계 가격 + 이 값")]
+        [Min(0)]
+        [SerializeField] int firstIncrease = 30;
+        [Tooltip("증가 규칙: 오르는 폭이 단계마다 이만큼 커져요 (n단계 = 이전 가격 + 첫 증가폭 + 이 값 × (n − 2) → 40, 70, 110, 160, 220, 290 …)")]
+        [Min(0)]
+        [SerializeField] int increaseGrowth = 10;
+        [Tooltip("단계별 가격 (증가 규칙을 끄면 씀. 첫 칸 = 1단계로 올릴 때). 칸이 모자라면 마지막 가격을 계속 써요")]
         [SerializeField] int[] pricesPerLevel = { 50, 80, 120, 170, 230 };
 
         public string DisplayName => displayName;
@@ -37,12 +55,22 @@ namespace Dramon
         public UpgradeStat Stat => stat;
         public int AmountPerLevel => amountPerLevel;
         public int MaxLevel => maxLevel;
+        /// <summary>단계 제한 없음</summary>
+        public bool Unlimited => unlimitedLevels;
+        /// <summary>한 단계 올릴 때 드는 비늘 수</summary>
+        public int ScaleCost => scaleCost;
 
         /// <summary>level 단계로 올릴 때의 가격 (1부터)</summary>
         public int PriceForLevel(int level)
         {
+            int n = Mathf.Max(1, level);
+            if (useGrowthRule)
+            {
+                long p = firstPrice + (long)firstIncrease * (n - 1) + (long)increaseGrowth * (n - 1) * (n - 2) / 2;
+                return (int)System.Math.Min(int.MaxValue, System.Math.Max(0L, p));
+            }
             if (pricesPerLevel == null || pricesPerLevel.Length == 0) return 0;
-            int i = Mathf.Clamp(level - 1, 0, pricesPerLevel.Length - 1);
+            int i = Mathf.Clamp(n - 1, 0, pricesPerLevel.Length - 1);
             return Mathf.Max(0, pricesPerLevel[i]);
         }
 

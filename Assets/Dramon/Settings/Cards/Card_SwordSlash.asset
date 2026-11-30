@@ -18,21 +18,30 @@ MonoBehaviour:
   composedImage: {fileID: 21300000, guid: 8028751704fb3d7bdf002ed0f046928a, type: 3}
   art: {fileID: 21300000, guid: 706b71a2ae075810c52771bb887b1187, type: 3}
   description: "\uD53C\uD574 {0}"
+  descriptionFontSize: 0
+  descriptionLineSpacing: 0
   tags: 1
   effects:
   - type: 0
     value: 6
     count: 1
+    bonus: 0
   exhaust: 0
   heroAction: 1
   heroActionRepeat: 1
   upgradable: 1
-  upgradePrice: 120
+  upgradePrice: 90
   upgradedCost: -1
   upgradedEffects:
   - type: 0
     value: 9
     count: 1
+    bonus: 0
+  levelGrowth:
+  - effectIndex: 0
+    target: 0
+    amount: 1
+    everyLevels: 1
   shopPrice: 0
   maxOwned: 3
   tempAssetNote: 

@@ -23,8 +23,24 @@ namespace Dramon
         [SerializeField] BattleMotionLink motions;
         [Tooltip("떠오르는 숫자")]
         [SerializeField] FloatingNumberUI floating;
-        [Tooltip("진행 문구")]
-        [SerializeField] BattleLogMessage log;
+        [Tooltip("결투 기록 (로그 창·메시지 창이 같이 씀)")]
+        [SerializeField] BattleLog battleLog;
+
+        [Header("기록 문구")]
+        [Tooltip("카드를 뽑았을 때. {0} = 장수")]
+        [SerializeField] string drawFormat = "카드 {0}장 뽑음";
+        [Tooltip("손패가 가득 차 뽑은 카드가 버린 더미로 갈 때. {0} = 카드 이름")]
+        [SerializeField] string handFullFormat = "손패가 가득 차서 {0}을(를) 버린 더미로";
+        [Tooltip("버린 더미를 섞어 뽑을 더미로 만들 때. {0} = 장수")]
+        [SerializeField] string reshuffleFormat = "버린 카드 {0}장을 섞어 뽑을 더미로";
+        [Tooltip("소멸 카드를 썼을 때. {0} = 카드 이름")]
+        [SerializeField] string exhaustFormat = "{0} 소멸 (이번 결투에서 다시 안 나와요)";
+        [Tooltip("감전으로 에너지가 줄 때. {0} = 줄어든 양")]
+        [SerializeField] string shockFormat = "감전! 이번 턴 에너지 −{0}";
+        [Tooltip("빙결로 뽑기가 줄 때. {0} = 줄어든 장수")]
+        [SerializeField] string frozenFormat = "빙결! 이번 턴 뽑기 −{0}";
+        [Tooltip("출혈 피해. {0} = 받은 피해")]
+        [SerializeField] string bleedFormat = "출혈로 {0} 피해";
 
         int sourAura;
 
@@ -61,6 +77,8 @@ namespace Dramon
                 stats.RefillEnergy(maxEnergy);
                 if (energyPenalty > 0) stats.AddEnergy(-energyPenalty);
             }
+            if (energyPenalty > 0) Log(string.Format(shockFormat, energyPenalty), BattleLogCategory.StatusHeal);
+            if (drawPenalty > 0) Log(string.Format(frozenFormat, drawPenalty), BattleLogCategory.StatusHeal);
             if (sourAura > 0 && dragonStatus != null)
             {
                 dragonStatus.Add(StatusType.Sour, sourAura);
@@ -77,13 +95,26 @@ namespace Dramon
             int drawn = 0;
             for (int i = 0; i < n; i++)
             {
-                if (drawPile.Count == 0 && discardPile.Count > 0) drawPile.AddAndShuffle(discardPile.TakeAll());
+                if (drawPile.Count == 0 && discardPile.Count > 0)
+                {
+                    var cards = discardPile.TakeAll();
+                    Log(string.Format(reshuffleFormat, cards.Count), BattleLogCategory.System);
+                    drawPile.AddAndShuffle(cards);
+                }
                 var card = drawPile.DrawTop();
                 if (card == null) break;
-                if (hand.IsFull) discardPile.Add(card);
+                if (hand.IsFull)
+                {
+                    discardPile.Add(card);
+                    Log(string.Format(handFullFormat, card.Data != null ? card.Data.DisplayName : "카드"), BattleLogCategory.System);
+                }
                 else { hand.Add(card); drawn++; }
             }
-            if (drawn > 0) CardsDrawn?.Invoke(drawn);
+            if (drawn > 0)
+            {
+                Log(string.Format(drawFormat, drawn), BattleLogCategory.System);
+                CardsDrawn?.Invoke(drawn);
+            }
             return drawn;
         }
 
@@ -105,13 +136,23 @@ namespace Dramon
             stats.TrySpendEnergy(CostOf(card));
             hand.Remove(card);
             if (motions != null) motions.PlayCard(card.Data);
-            var result = resolver != null ? resolver.Apply(card.Data) : default;
-            if (card.Data.Exhaust && exhaustPile != null) exhaustPile.Add(card);
+            var result = resolver != null ? resolver.Apply(card.Data) : default; // 효과마다 결투 기록(로그 창)에 남김
+            if (battleLog != null) battleLog.Announce(CardEffectResolver.Describe(card.Data, result)); // 메시지 창에는 짧은 요약만
+            if (card.Data.Exhaust && exhaustPile != null)
+            {
+                exhaustPile.Add(card);
+                Log(string.Format(exhaustFormat, card.Data.DisplayName), BattleLogCategory.System);
+            }
             else discardPile.Add(card);
-            if (log != null) log.Show(CardEffectResolver.Describe(card.Data, result));
-            if (statusProcessor != null) statusProcessor.OnCardPlayed(); // 출혈
+            int bleed = statusProcessor != null ? statusProcessor.OnCardPlayed() : 0; // 출혈
+            if (bleed > 0) Log(string.Format(bleedFormat, bleed), BattleLogCategory.StatusHeal);
             CardPlayed?.Invoke(card, result);
             return true;
+        }
+
+        void Log(string text, BattleLogCategory category)
+        {
+            if (battleLog != null) battleLog.Add(text, category);
         }
 
         /// <summary>내 턴 끝: 남은 손패를 버린 더미로</summary>

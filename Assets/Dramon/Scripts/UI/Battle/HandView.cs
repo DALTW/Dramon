@@ -21,10 +21,16 @@ namespace Dramon
         [SerializeField] StatusEffects playerStatus;
         [Tooltip("카드 강화가 바뀌면 다시 써요")]
         [SerializeField] CardUpgradeState cardUpgrades;
+        [Tooltip("드래곤 상태 효과: 산미가 있으면 설명의 피해 숫자에 산미를 더해 보여 줘요 (보여주기만)")]
+        [SerializeField] StatusEffects dragonStatus;
         [Tooltip("카드 한 장 Prefab")]
         [SerializeField] CardView cardPrefab;
         [Tooltip("카드가 놓일 곳 (이 오브젝트의 아래 가운데 기준)")]
         [SerializeField] RectTransform container;
+
+        [Header("설명 숫자 색")]
+        [Tooltip("드래곤의 산미가 더해진 피해 숫자 색 (강화로 바뀐 숫자는 지금처럼 초록색)")]
+        [SerializeField] Color sourNumberColor = new Color32(0xB8, 0x8A, 0x00, 0xFF);
 
         [Header("부채꼴 배치")]
         [Tooltip("손패 카드 크기 배율 (카드 원본 260×408)")]
@@ -67,6 +73,7 @@ namespace Dramon
             if (playerStats != null) playerStats.Changed += RefreshPlayable;
             if (playerStatus != null) playerStatus.Changed += RefreshTexts;
             if (cardUpgrades != null) cardUpgrades.Changed += RefreshTexts;
+            if (dragonStatus != null) dragonStatus.Changed += RefreshTexts;
             Rebuild();
         }
 
@@ -76,6 +83,7 @@ namespace Dramon
             if (playerStats != null) playerStats.Changed -= RefreshPlayable;
             if (playerStatus != null) playerStatus.Changed -= RefreshTexts;
             if (cardUpgrades != null) cardUpgrades.Changed -= RefreshTexts;
+            if (dragonStatus != null) dragonStatus.Changed -= RefreshTexts;
             hovered = null;
             dragging = null;
         }
@@ -102,7 +110,7 @@ namespace Dramon
                 if (v == null)
                 {
                     v = Instantiate(cardPrefab, container);
-                    v.Setup(c, Describe(c.Data), this, CostOf(c), IsUpgraded(c.Data));
+                    v.Setup(c, Describe(c.Data), this, CostOf(c), LevelOf(c.Data));
                     var rt = v.Rect;
                     rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
                     rt.pivot = new Vector2(0.5f, 0f);
@@ -117,15 +125,20 @@ namespace Dramon
             RefreshPlayable();
         }
 
-        string Describe(CardData data) => calculator != null ? calculator.Describe(data) : CardText.Format(data);
+        string Describe(CardData data)
+        {
+            if (calculator == null) return CardText.Format(data);
+            int sour = dragonStatus != null ? dragonStatus.Get(StatusType.Sour) : 0;
+            return calculator.DescribeInBattle(data, sour, "#" + ColorUtility.ToHtmlStringRGB(sourNumberColor));
+        }
         int CostOf(CardInstance c) => playerTurn != null ? playerTurn.CostOf(c) : c.Data.Cost;
-        bool IsUpgraded(CardData data) => calculator != null && calculator.IsUpgraded(data);
+        int LevelOf(CardData data) => calculator != null ? calculator.Level(data) : 0;
 
-        /// <summary>설명·코스트를 다시 쓴다 (공포·젖음·강화가 바뀔 때)</summary>
+        /// <summary>설명·코스트를 다시 쓴다 (공포·젖음·강화·드래곤 산미가 바뀔 때)</summary>
         void RefreshTexts()
         {
             foreach (var v in views)
-                if (v != null && v.Card != null) v.Show(v.Card.Data, Describe(v.Card.Data), CostOf(v.Card), IsUpgraded(v.Card.Data));
+                if (v != null && v.Card != null) v.Show(v.Card.Data, Describe(v.Card.Data), CostOf(v.Card), LevelOf(v.Card.Data));
             RefreshPlayable();
         }
 

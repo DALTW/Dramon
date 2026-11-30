@@ -59,7 +59,7 @@ namespace Dramon
                 int v = executor != null ? executor.DamageOf(action) : action.Value;
                 switch (action.Type)
                 {
-                    case DragonActionType.MultiHit: valueLabel.text = $"{v}×{action.Hits}"; break;
+                    case DragonActionType.MultiHit: valueLabel.text = executor != null ? executor.MultiHitLabel(action) : $"{v}×{action.Hits}"; break;
                     case DragonActionType.Defend:
                     case DragonActionType.Heal:
                     case DragonActionType.Buff: valueLabel.text = $"+{v}"; break;

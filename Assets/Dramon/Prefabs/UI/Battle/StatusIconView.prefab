@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 467325811877043431}
   - component: {fileID: 5103601088549893720}
   - component: {fileID: 178730313708024969}
+  - component: {fileID: 1664733195326163319}
   m_Layer: 5
   m_Name: StatusIconView
   m_TagString: Untagged
@@ -245,3 +246,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.StatusIconView
   icon: {fileID: 4426675988433704281}
   countLabel: {fileID: 4471658897148035331}
+--- !u!114 &1664733195326163319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8013979131854976779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41d305c49a2127f4897e2681ddf446b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.TooltipTrigger
+  source: {fileID: 178730313708024969}
+  target: {fileID: 0}

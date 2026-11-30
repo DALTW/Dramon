@@ -95,6 +95,8 @@ namespace Dramon
         [SerializeField] bool showMessage = true;
         [Tooltip("{0} 자리에 드래곤 이름이 들어가요")]
         [SerializeField] string messageFormat = "앗! 둥지에서 {0}이(가) 깨어났다!";
+        [Tooltip("기습 결투(레몬 표시 중 둥지를 열었을 때) 메시지. {0} 자리에 드래곤 이름")]
+        [SerializeField] string ambushMessageFormat = "기습! 둥지를 건드리자 {0}이(가) 덮쳐 왔다!";
         [Tooltip("메시지가 다 나온 뒤 버튼이 나타나기까지 기다리는 시간(초)")]
         [Min(0f)]
         [SerializeField] float afterMessageDelay = 0.3f;
@@ -122,15 +124,21 @@ namespace Dramon
             PlayIntro(species, nestWorldPosition, onFinished, null);
 
         /// <summary>등장 연출 시작 (displayName = 메시지에 쓸 이름, 비우면 드래곤 이름 / 보스면 "숲의 주인 – …")</summary>
-        public void PlayIntro(DragonSpecies species, Vector3 nestWorldPosition, Action onFinished, string displayName)
+        public void PlayIntro(DragonSpecies species, Vector3 nestWorldPosition, Action onFinished, string displayName) =>
+            PlayIntro(species, nestWorldPosition, onFinished, displayName, false);
+
+        /// <summary>등장 연출 시작. ambush면 기습 결투 메시지</summary>
+        public void PlayIntro(DragonSpecies species, Vector3 nestWorldPosition, Action onFinished, string displayName, bool ambush)
         {
             StopAll();
             IsPlaying = true;
             introName = displayName;
+            introAmbush = ambush;
             StartCoroutine(Intro(species, nestWorldPosition, onFinished));
         }
 
         string introName;
+        bool introAmbush;
 
         /// <summary>결투 화면을 페이드 아웃하고 숲으로 돌아간다. 끝나면 onFinished 호출.</summary>
         public void PlayOutro(Action onFinished)
@@ -201,7 +209,8 @@ namespace Dramon
             // ⑥ 메시지
             if (showMessage && message != null && species != null)
             {
-                yield return message.Show(string.Format(messageFormat, string.IsNullOrEmpty(introName) ? species.DisplayName : introName));
+                string format = introAmbush && !string.IsNullOrEmpty(ambushMessageFormat) ? ambushMessageFormat : messageFormat;
+                yield return message.Show(string.Format(format, string.IsNullOrEmpty(introName) ? species.DisplayName : introName));
                 if (afterMessageDelay > 0f) yield return new WaitForSeconds(afterMessageDelay);
             }
 
@@ -237,6 +246,15 @@ namespace Dramon
                 if (species.UseStandPoints) slideIn.SetArrivalFromStandPoints(species.DragonStandPoint, species.PlayerStandPoint);
                 else slideIn.ResetArrival();
             }
+        }
+
+        /// <summary>테스트(에디터에서만): 결투 화면을 그 드래곤의 둥지 배경·발판 자리로 바로 바꾸고 드래곤 그림도 바꾼다 (전투 값은 그대로, 숨결 미리보기용)</summary>
+        public void TestPreviewNestStage(DragonSpecies species)
+        {
+            if (!Application.isEditor || species == null) return;
+            ApplyNestStage(species);
+            if (slideIn != null) slideIn.SnapHome();
+            if (battler != null) battler.SetSpecies(species);
         }
 
         /// <summary>기본 배경과 Scene 배치 위치로 되돌린다.</summary>

@@ -72,13 +72,12 @@ namespace Dramon
             foreach (var card in catalog.Cards)
             {
                 if (card == null) continue;
-                bool up = calculator != null && calculator.IsUpgraded(card);
                 int owned = purchaser.Deck != null ? purchaser.Deck.CountOf(card) : 0;
                 string info = card.MaxOwned > 0 ? string.Format(ownedFormat, owned, card.MaxOwned) : string.Format(ownedNoLimitFormat, owned);
                 var block = purchaser.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
-                row.Setup(card, card.DisplayName + (up ? "+" : ""),
-                    string.Format(costFormat, calculator != null ? calculator.Cost(card) : card.Cost),
+                row.Setup(card, calculator != null ? calculator.NameOf(card) : card.DisplayName,
+                    string.Format(costFormat, row.CostNumber(calculator != null ? calculator.Cost(card) : card.Cost, card.Cost)),
                     OneLine(calculator != null ? calculator.Describe(card) : CardText.Format(card)),
                     info, string.Format(priceFormat, card.ShopPrice), Reason(block), buttonText, block == CardPurchaser.Block.None, Buy);
                 rows.Add(row);

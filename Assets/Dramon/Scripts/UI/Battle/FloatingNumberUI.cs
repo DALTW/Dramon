@@ -28,14 +28,36 @@ namespace Dramon
         [Tooltip("같은 자리에 연달아 뜰 때 옆으로 벌리는 거리(px)")]
         [SerializeField] float spread = 10f;
 
+        [Header("산미로 늘어난 피해 (+3)")]
+        [Tooltip("최종 피해 옆에 붙는 작은 숫자 색 (레몬색)")]
+        [SerializeField] Color sourBonusColor = new Color32(0xFF, 0xE2, 0x3C, 0xFF);
+        [Tooltip("작은 숫자 크기 배율 (1 = 피해 숫자와 같은 크기)")]
+        [Range(0.3f, 1f)]
+        [SerializeField] float bonusScale = 0.7f;
+        [Tooltip("피해 숫자 오른쪽 끝에서 떨어진 거리 (x = 옆, y = 위, px)")]
+        [SerializeField] Vector2 bonusGap = new Vector2(2f, 4f);
+
         int counter;
 
         public void OnPlayer(string text, Kind kind) => Spawn(playerAnchor, text, kind);
         public void OnDragon(string text, Kind kind) => Spawn(dragonAnchor, text, kind);
 
-        void Spawn(RectTransform anchor, string text, Kind kind)
+        /// <summary>드래곤 쪽 피해 숫자 + 그 오른쪽에 작은 레몬색 숫자 (산미로 늘어난 만큼)</summary>
+        public void OnDragonWithBonus(string text, Kind kind, string bonus)
         {
-            if (prefab == null || container == null || anchor == null || !isActiveAndEnabled) return;
+            var main = Spawn(dragonAnchor, text, kind);
+            if (main == null || string.IsNullOrEmpty(bonus)) return;
+            var b = Instantiate(prefab, container);
+            b.transform.localScale = Vector3.one * bonusScale;
+            var p = main.StartPosition;
+            p.x += main.TextWidth * 0.5f + bonusGap.x + b.TextWidthOf(bonus) * bonusScale * 0.5f;
+            p.y += bonusGap.y;
+            b.Play(p, bonus, sourBonusColor);
+        }
+
+        FloatingNumber Spawn(RectTransform anchor, string text, Kind kind)
+        {
+            if (prefab == null || container == null || anchor == null || !isActiveAndEnabled) return null;
             var n = Instantiate(prefab, container);
             var canvas = container.GetComponentInParent<Canvas>();
             var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
@@ -44,6 +66,7 @@ namespace Dramon
             counter++;
             local.x += ((counter % 3) - 1) * spread;
             n.Play(local, text, ColorOf(kind));
+            return n;
         }
 
         Color ColorOf(Kind kind)

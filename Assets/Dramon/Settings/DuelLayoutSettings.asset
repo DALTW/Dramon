@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e455c0ed3acd32345bb46e72d694adca, type: 3}
   m_Name: DuelLayoutSettings
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.DuelLayoutSettings
+  standOnNestPlatform: 1
   heroFootPoint: {x: 0.25, y: 0.19}
   heroSize: 74
   playerHealthAnchor: {x: 1, y: 0}
   playerHealthPivot: {x: 1, y: 0}
-  playerHealthPosition: {x: -16, y: 76}
-  playerHealthSize: {x: 160, y: 40}
+  playerHealthPosition: {x: -16, y: 84}
+  playerHealthSize: {x: 120, y: 40}

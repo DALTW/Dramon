@@ -60,8 +60,10 @@ namespace Dramon
         {
             if (!useAwakenedCount) return total;
             int n = Application.isEditor && testAwakenedCount > 0 ? testAwakenedCount
-                : stageProgress != null ? stageProgress.Current.awakened : total;
-            return Mathf.Clamp(n, 1, Mathf.Max(1, total));
+                : stageProgress != null ? stageProgress.AwakenedThisStage : total;
+            // 기습 결투로 줄었으면 0까지 (검 사냥 없이 클리어), 아니면 예전처럼 최소 1
+            int min = stageProgress != null && stageProgress.AmbushAwakenedReduction > 0 ? 0 : 1;
+            return Mathf.Clamp(n, min, Mathf.Max(min, total));
         }
     }
 }

@@ -44,6 +44,12 @@ namespace Dramon.EditorTools
                 if (GUILayout.Button("출혈 3")) c.TestAddPlayerStatus(StatusType.Bleed, 3);
                 if (GUILayout.Button("드래곤 산미 5")) c.TestAddDragonSour(5);
             }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("드래곤 산미 1")) c.TestAddDragonSour(1);
+                if (GUILayout.Button("드래곤 방어 10")) c.TestAddDragonBlock(10);
+                if (GUILayout.Button("다음 드래곤 행동 = 숨결")) c.TestForceBreath();
+            }
         }
     }
 }

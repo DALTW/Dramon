@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Dramon
 {
-    /// <summary>능력 강화 목록의 한 줄: 아이콘·이름·설명·현재 단계·다음 단계 효과·가격·[강화]·못 하는 이유. (Prefabs/UI/Shop/ShopUpgradeRow)</summary>
+    /// <summary>능력 강화 목록의 한 줄: 아이콘·이름·설명·현재 단계·다음 단계 효과·가격(비늘·골드)·사용될 비늘·[강화]·못 하는 이유. (Prefabs/UI/Shop/ShopUpgradeRow)</summary>
     public class ShopUpgradeRow : MonoBehaviour
     {
         [Header("연결")]
@@ -16,6 +16,8 @@ namespace Dramon
         [SerializeField] Text priceLabel;
         [SerializeField] Text reasonLabel;
         [SerializeField] Button buyButton;
+        [Tooltip("버튼 위 작은 안내 (\"사용될 비늘: …\", 없으면 비워 둬요)")]
+        [SerializeField] Text previewLabel;
 
         [Header("버튼 색")]
         [Tooltip("누를 수 있을 때 버튼 색")]
@@ -44,6 +46,15 @@ namespace Dramon
                 buyButton.onClick.RemoveAllListeners();
                 buyButton.onClick.AddListener(() => buy?.Invoke(upgrade));
             }
+            SetPreview("");
+        }
+
+        /// <summary>버튼 위 작은 안내 글 (미리보기 칸이 없으면 무시)</summary>
+        public void SetPreview(string text)
+        {
+            if (previewLabel == null) return;
+            previewLabel.text = text ?? "";
+            previewLabel.gameObject.SetActive(!string.IsNullOrEmpty(text));
         }
     }
 }

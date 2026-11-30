@@ -1,48 +1,68 @@
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 namespace Dramon
 {
-    /// <summary>카드 강화 탭: 지금 덱에 있는 카드 종류마다 "지금 → 강화 후" 줄을 만들고 [강화]를 처리한다 (카드 종류 단위 1단계).</summary>
+    /// <summary>
+    /// 카드 강화 탭: 지금 덱에 있는 카드 종류마다 줄을 만들고 [강화]를 처리한다 (카드 종류 단위, 단계 제한 없음).
+    /// 줄에는 현재 단계(이름 "+N"), 다음 단계에서 바뀌는 숫자(초록색), 필요한 비늘·골드(모자라면 빨간색), 사용될 비늘 미리보기.
+    /// </summary>
     public class ShopCardUpgradeListUI : MonoBehaviour
     {
         [Header("연결")]
         [SerializeField] CardUpgrader upgrader;
         [SerializeField] CardStatCalculator calculator;
+        [Tooltip("보유 비늘 수와 사용될 비늘 미리보기 (비우면 강화 처리기의 것을 씀)")]
+        [SerializeField] UpgradeScalePicker scalePicker;
         [SerializeField] RectTransform listRoot;
+        [Tooltip("카드 강화 한 줄 Prefab (Prefabs/UI/Shop/ShopCardUpgradeRow)")]
         [SerializeField] ShopCardRow rowPrefab;
         [SerializeField] ShopToastUI toast;
         [Tooltip("강화할 카드가 없을 때 보일 문구 오브젝트")]
         [SerializeField] GameObject emptyLabel;
 
-        [Header("표시")]
-        [Tooltip("켜면 이미 강화한 카드도 목록에 보여요 (버튼은 꺼짐)")]
-        [SerializeField] bool showUpgraded = true;
-
         [Header("문구")]
-        [Tooltip("{0} = 지금 코스트, {1} = 강화 후 코스트")]
+        [Tooltip("{0} = 지금 코스트, {1} = 다음 단계 코스트")]
         [SerializeField] string costChangeFormat = "코스트 {0} → {1}";
         [Tooltip("{0} = 코스트")]
         [SerializeField] string costFormat = "코스트 {0}";
-        [Tooltip("{0} = 지금 설명, {1} = 강화 후 설명")]
-        [SerializeField] string changeFormat = "{0}  →  {1}";
+        [Tooltip("다음 단계에서 바뀌는 숫자. {0} = 지금, {1} = 다음 (다음 숫자는 초록색). 비우면 다음 숫자만")]
+        [SerializeField] string changedNumberFormat = "{0}→{1}";
         [Tooltip("{0} = 덱에 있는 장수")]
         [SerializeField] string countFormat = "덱에 {0}장";
-        [SerializeField] string priceFormat = "{0} G";
+        [Tooltip("필요한 비늘. {0} = 필요한 개수, {1} = 가진 비늘 합계")]
+        [SerializeField] string scaleCostFormat = "비늘 {0} (보유 {1})";
+        [Tooltip("필요한 골드. {0} = 골드")]
+        [SerializeField] string goldCostFormat = "골드 {0}";
+        [Tooltip("비늘과 골드 사이")]
+        [SerializeField] string costSeparator = "   ";
+        [Tooltip("모자란 비늘·골드 색")]
+        [SerializeField] Color shortColor = new Color(0.69f, 0.13f, 0.13f, 1f);
+        [Tooltip("사용될 비늘 미리보기. {0} = 비늘 목록")]
+        [SerializeField] string previewFormat = "사용될 비늘: {0}";
+        [Tooltip("미리보기 한 종류. {0} = 비늘 이름, {1} = 개수")]
+        [SerializeField] string previewItemFormat = "{0} ×{1}";
+        [SerializeField] string previewSeparator = ", ";
         [SerializeField] string buttonText = "강화";
-        [SerializeField] string upgradedText = "강화 완료";
         [SerializeField] string notEnoughMoneyText = "돈이 모자라요";
+        [SerializeField] string notEnoughScalesText = "비늘이 모자라요";
+        [SerializeField] string notEnoughBothText = "비늘·돈이 모자라요";
         [SerializeField] string notUpgradableText = "강화할 수 없어요";
-        [Tooltip("{0} = 카드 이름, {1} = 낸 돈")]
-        [SerializeField] string doneFormat = "{0}+ 강화 완료! 덱의 {0} 모두에 적용돼요 (-{1} G)";
+        [Tooltip("강화 완료 안내. {0} = 새 이름(\"검 베기 +2\"), {1} = 카드 이름, {2} = 낸 골드, {3} = 낸 비늘 수")]
+        [SerializeField] string levelUpFormat = "{0} 강화 완료! 덱의 {1} 모두에 적용돼요 (골드 -{2}, 비늘 -{3})";
 
         readonly List<ShopCardRow> rows = new List<ShopCardRow>();
+
+        UpgradeScalePicker Picker => scalePicker != null ? scalePicker : upgrader != null ? upgrader.ScalePicker : null;
+        PlayerInventory Inventory => Picker != null ? Picker.Inventory : null;
 
         void OnEnable()
         {
             if (upgrader != null && upgrader.Wallet != null) upgrader.Wallet.MoneyChanged += HandleMoney;
             if (upgrader != null && upgrader.Deck != null) upgrader.Deck.Changed += Rebuild;
             if (upgrader != null && upgrader.State != null) upgrader.State.Changed += Rebuild;
+            if (Inventory != null) Inventory.Changed += Rebuild;
             Rebuild();
         }
 
@@ -51,6 +71,7 @@ namespace Dramon
             if (upgrader != null && upgrader.Wallet != null) upgrader.Wallet.MoneyChanged -= HandleMoney;
             if (upgrader != null && upgrader.Deck != null) upgrader.Deck.Changed -= Rebuild;
             if (upgrader != null && upgrader.State != null) upgrader.State.Changed -= Rebuild;
+            if (Inventory != null) Inventory.Changed -= Rebuild;
         }
 
         void HandleMoney(int _) => Rebuild();
@@ -58,42 +79,84 @@ namespace Dramon
         void Upgrade(CardData card)
         {
             if (upgrader == null) return;
+            int gold = upgrader.NextGold(card);
+            int scales = upgrader.ScaleCost;
             if (upgrader.TryUpgrade(card))
             {
-                if (toast != null) toast.Show(string.Format(doneFormat, card.DisplayName, card.UpgradePrice), ShopFeedbackKind.Upgrade);
+                if (toast != null)
+                    toast.Show(string.Format(levelUpFormat, NameAt(card, upgrader.LevelOf(card)), card.DisplayName, gold, scales), ShopFeedbackKind.Upgrade);
             }
             else if (toast != null) toast.Show(Reason(upgrader.Check(card)), ShopFeedbackKind.Fail);
         }
 
         string Reason(CardUpgrader.Block b) =>
             b == CardUpgrader.Block.NotEnoughMoney ? notEnoughMoneyText
-            : b == CardUpgrader.Block.NotUpgradable ? notUpgradableText
-            : b == CardUpgrader.Block.AlreadyUpgraded ? upgradedText : "";
+            : b == CardUpgrader.Block.NotEnoughScales ? notEnoughScalesText
+            : b == CardUpgrader.Block.NotEnoughBoth ? notEnoughBothText
+            : b == CardUpgrader.Block.NotUpgradable ? notUpgradableText : "";
+
+        string NameAt(CardData card, int level) =>
+            calculator != null ? calculator.NameAt(card, level) : level > 0 ? $"{card.DisplayName} +{level}" : card.DisplayName;
 
         void Rebuild()
         {
             foreach (var r in rows) if (r != null) Destroy(r.gameObject);
             rows.Clear();
             if (upgrader == null || upgrader.Deck == null || rowPrefab == null || listRoot == null) return;
+            int ownedScales = Picker != null ? Picker.TotalScales() : 0;
+            int scaleCost = upgrader.ScaleCost;
+            string preview = Preview(scaleCost);
+            int money = upgrader.Wallet != null ? upgrader.Wallet.Money : 0;
             foreach (var card in upgrader.Deck.DistinctCards())
             {
                 if (card == null || !card.Upgradable) continue;
-                bool done = upgrader.IsUpgraded(card);
-                if (done && !showUpgraded) continue;
-                string now = ShopCardBuyListUI.OneLine(calculator != null ? calculator.DescribeAs(card, false) : CardText.Format(card));
-                string after = ShopCardBuyListUI.OneLine(calculator != null ? calculator.DescribeAs(card, true) : "");
-                int c0 = card.CostFor(false), c1 = card.CostFor(true);
-                string cost = c0 != c1 ? string.Format(costChangeFormat, c0, c1) : string.Format(costFormat, c0);
+                int level = upgrader.LevelOf(card);
+                string next = ShopCardBuyListUI.OneLine(calculator != null
+                    ? calculator.DescribeNextLevel(card, level, changedNumberFormat)
+                    : CardText.Format(card));
+                int c0 = card.CostFor(level), c1 = card.CostFor(level + 1);
+                int gold = upgrader.NextGold(card);
                 var block = upgrader.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
-                row.Setup(card, card.DisplayName + (done ? "+" : ""), cost,
-                    done ? after : string.Format(changeFormat, now, after),
+                string cost = c0 != c1 ? string.Format(costChangeFormat, row.CostNumber(c0, card.Cost), row.CostNumber(c1, card.Cost))
+                    : string.Format(costFormat, row.CostNumber(c0, card.Cost));
+                row.Setup(card, NameAt(card, level), cost, next,
                     string.Format(countFormat, upgrader.Deck.CountOf(card)),
-                    done ? "" : string.Format(priceFormat, card.UpgradePrice), Reason(block),
-                    done ? upgradedText : buttonText, block == CardUpgrader.Block.None, Upgrade);
+                    Costs(scaleCost, ownedScales, gold, money), Reason(block),
+                    buttonText, block == CardUpgrader.Block.None, Upgrade);
+                row.SetPreview(preview);
                 rows.Add(row);
             }
             if (emptyLabel != null) emptyLabel.SetActive(rows.Count == 0);
+        }
+
+        /// <summary>"비늘 3 (보유 12)   골드 90" — 모자란 쪽은 빨간색</summary>
+        string Costs(int scaleCost, int ownedScales, int gold, int money)
+        {
+            string hex = "#" + ColorUtility.ToHtmlStringRGB(shortColor);
+            var sb = new StringBuilder();
+            if (scaleCost > 0)
+            {
+                string s = string.Format(scaleCostFormat, scaleCost, ownedScales);
+                sb.Append(ownedScales < scaleCost ? $"<color={hex}>{s}</color>" : s).Append(costSeparator);
+            }
+            string g = string.Format(goldCostFormat, gold);
+            sb.Append(money < gold ? $"<color={hex}>{g}</color>" : g);
+            return sb.ToString();
+        }
+
+        /// <summary>"사용될 비늘: 불꽃 비늘 ×2, 이끼 비늘 ×1" (비늘이 모자라거나 안 들면 빈칸)</summary>
+        string Preview(int scaleCost) => PreviewText(Picker, scaleCost, previewFormat, previewItemFormat, previewSeparator);
+
+        /// <summary>사용될 비늘 미리보기 글 (능력 강화 탭도 같이 씀)</summary>
+        public static string PreviewText(UpgradeScalePicker picker, int scaleCost, string format, string itemFormat, string separator)
+        {
+            if (picker == null || scaleCost <= 0) return "";
+            var used = picker.Pick(scaleCost);
+            if (used == null || used.Count == 0) return "";
+            var parts = new List<string>();
+            foreach (var u in used) parts.Add(string.Format(itemFormat, u.material.DisplayName, u.count));
+            return string.Format(format, string.Join(separator, parts));
         }
     }
 }

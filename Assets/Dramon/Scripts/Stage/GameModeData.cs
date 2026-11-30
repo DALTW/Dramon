@@ -36,7 +36,7 @@ namespace Dramon
         [SerializeField] bool useBoss = true;
         [Tooltip("보스 규칙 (보스를 쓸 때)")]
         [SerializeField] BossRules bossRules;
-        [Tooltip("체력 증가 강화 최대 단계 (0 = 강화 데이터 값 그대로, 무한 모드는 크게)")]
+        [Tooltip("체력 증가 강화 최대 단계 (0 = 강화 데이터 값 그대로, 무한 모드는 크게). 강화 데이터의 '단계 제한 없음'이 켜져 있으면 쓰지 않아요")]
         [Min(0)] [SerializeField] int maxHealthUpgradeLevel;
 
         [Header("끝·열림")]

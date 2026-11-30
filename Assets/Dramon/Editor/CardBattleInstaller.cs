@@ -198,11 +198,9 @@ namespace Dramon.EditorTools
             SetRefIfEmpty(playerTurn, "exhaustPile", exhaustPile);
             SetRefIfEmpty(playerTurn, "hand", hand);
             SetRefIfEmpty(playerTurn, "resolver", resolver);
-            SetRefIfEmpty(playerTurn, "log", log);
 
             SetRefIfEmpty(executor, "player", playerStats);
             SetRefIfEmpty(executor, "dragon", dragonStats);
-            SetRefIfEmpty(executor, "log", log);
             SetRefIfEmpty(dragonTurn, "dragon", dragonStats);
             SetRefIfEmpty(dragonTurn, "intent", intent);
             SetRefIfEmpty(dragonTurn, "executor", executor);
@@ -223,7 +221,6 @@ namespace Dramon.EditorTools
             SetRefIfEmpty(controller, "dragonStats", dragonStats);
             SetRefIfEmpty(controller, "battleRoot", battleRootT.gameObject);
             SetRefIfEmpty(controller, "playerHealthUI", playerHealthUI);
-            SetRefIfEmpty(controller, "log", log);
             SetRefIfEmpty(controller, "duelScreen", screen);
             if (cards.TryGetValue("DragonSlayer", out var testCard)) SetRefIfEmpty(controller, "testCard", testCard);
 

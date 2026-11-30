@@ -17,6 +17,16 @@ namespace Dramon
             public int Cells => width * height;
         }
 
+        /// <summary>그 스테이지에서 이 드래곤의 체력을 직접 정함</summary>
+        [Serializable]
+        public class SpeciesHealth
+        {
+            [Tooltip("드래곤 종류")]
+            public DragonSpecies species;
+            [Tooltip("이 스테이지에서의 체력 (기본 체력 × 스테이지 배율 대신 이 값)")]
+            [Min(1)] public int health = 1;
+        }
+
         /// <summary>앞쪽 스테이지 덮어쓰기 (0이면 공식 값)</summary>
         [Serializable]
         public class StageOverride
@@ -33,6 +43,13 @@ namespace Dramon
             [Min(0)] public int awakened;
             [Tooltip("최대 에너지 (0 = 공식)")]
             [Min(0)] public int maxEnergy;
+
+            [Tooltip("드래곤 종류별 체력 직접 지정 (목록에 없는 드래곤은 기본 체력 × 스테이지 배율)")]
+            public List<SpeciesHealth> speciesHealth = new List<SpeciesHealth>();
+            [Tooltip("켜면 이 스테이지에서는 '같은 스테이지 결투마다 체력 +5%'를 쓰지 않아요 (두 번째 결투도 같은 체력)")]
+            public bool noHealthIncreasePerDuel;
+            [Tooltip("켜면 이 스테이지에서는 '같은 스테이지 결투마다 공격 +5%'를 쓰지 않아요")]
+            public bool noAttackIncreasePerDuel;
         }
 
         [Header("둥지")]
@@ -150,11 +167,36 @@ namespace Dramon
 
         /// <summary>그 스테이지의 드래곤 체력 배율 (같은 스테이지의 몇 번째 결투인지 포함, 0부터)</summary>
         public float HealthMultiplier(int stage, int duelIndexInStage) =>
-            Pick(healthMultipliers, healthMultiplierPerStageAfter, stage) * (1f + perDuelInStage * Mathf.Max(0, duelIndexInStage));
+            Pick(healthMultipliers, healthMultiplierPerStageAfter, stage) * HealthDuelFactor(stage, duelIndexInStage);
 
         /// <summary>그 스테이지의 드래곤 공격 배율 (같은 스테이지의 몇 번째 결투인지 포함, 0부터)</summary>
-        public float AttackMultiplier(int stage, int duelIndexInStage) =>
-            Pick(attackMultipliers, attackMultiplierPerStageAfter, stage) * (1f + perDuelInStage * Mathf.Max(0, duelIndexInStage));
+        public float AttackMultiplier(int stage, int duelIndexInStage)
+        {
+            var o = OverrideFor(stage);
+            float duel = o != null && o.noAttackIncreasePerDuel ? 1f : 1f + perDuelInStage * Mathf.Max(0, duelIndexInStage);
+            return Pick(attackMultipliers, attackMultiplierPerStageAfter, stage) * duel;
+        }
+
+        /// <summary>같은 스테이지 결투 번호에 따른 체력 증가 (그 스테이지에서 끄면 1)</summary>
+        public float HealthDuelFactor(int stage, int duelIndexInStage)
+        {
+            var o = OverrideFor(stage);
+            return o != null && o.noHealthIncreasePerDuel ? 1f : 1f + perDuelInStage * Mathf.Max(0, duelIndexInStage);
+        }
+
+        /// <summary>그 스테이지에서 이 드래곤의 체력을 직접 정해 뒀으면 true</summary>
+        public bool TryGetSpeciesHealth(int stage, DragonSpecies species, out int health)
+        {
+            health = 0;
+            var o = OverrideFor(stage);
+            if (o == null || o.speciesHealth == null || species == null) return false;
+            var entry = o.speciesHealth.Find(x => x != null && x.species == species);
+            if (entry == null) return false;
+            health = Mathf.Max(1, entry.health);
+            return true;
+        }
+
+        StageOverride OverrideFor(int stage) => overrides.Find(x => x != null && x.stage == Mathf.Max(1, stage));
 
         static float Pick(float[] list, float perStageAfter, int stage)
         {

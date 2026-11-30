@@ -51,6 +51,7 @@ MonoBehaviour:
   dragonStandPoint: {x: 0.76, y: 0.585}
   playerStandPoint: {x: 0.2, y: 0.206}
   battleSizeMultiplier: 0.74
+  breathMouthPoint: {x: 0.27, y: 0.53}
   playerHitReaction: 1
   battleActions:
   - {fileID: 11400000, guid: 59f5022fdfa87fb4ba943b1e10bbb542, type: 2}

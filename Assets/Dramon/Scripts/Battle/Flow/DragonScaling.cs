@@ -5,6 +5,7 @@ namespace Dramon
     /// <summary>
     /// 드래곤 강해지기: 스테이지 배율 × (1 + 같은 스테이지 결투 번호 × 5%), 보스면 보스 배율까지.
     /// 체력과 할퀴기·연타·숨결 피해에만 적용하고, 방어·회복·강화·상태 수치는 그대로 둔다.
+    /// StageRules에서 그 스테이지의 종별 체력을 직접 정해 뒀으면 기본 체력 × 스테이지 배율 대신 그 값을 쓴다.
     /// </summary>
     public class DragonScaling : MonoBehaviour
     {
@@ -55,8 +56,16 @@ namespace Dramon
         float LegacyMultiplier =>
             battleRules != null && battleRules.DuelScalingEnabled ? 1f + battleRules.ScalingPerDuel * TotalDuelIndex : 1f;
 
-        public int MaxHealth(DragonSpecies species) =>
-            species != null ? Mathf.Max(1, Mathf.RoundToInt(species.MaxHealth * HealthMultiplier)) : 1;
+        public int MaxHealth(DragonSpecies species)
+        {
+            if (species == null) return 1;
+            if (stageRules != null && stageRules.TryGetSpeciesHealth(EffectiveStage, species, out int direct))
+            {
+                float extra = stageRules.HealthDuelFactor(EffectiveStage, DuelIndexInStage) * (boss != null ? boss.HealthMultiplier : 1f) * LegacyMultiplier;
+                return Mathf.Max(1, Mathf.RoundToInt(direct * extra));
+            }
+            return Mathf.Max(1, Mathf.RoundToInt(species.MaxHealth * HealthMultiplier));
+        }
 
         /// <summary>행동 한 번의 피해 (공격 행동만 배율, 나머지는 수치 그대로)</summary>
         public int Value(DragonActionData action)

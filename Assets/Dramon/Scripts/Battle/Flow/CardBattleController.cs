@@ -48,7 +48,8 @@ namespace Dramon
         [Tooltip("카드 결투 화면 묶음 (손패·에너지·더미·턴 종료, 평소에는 꺼짐)")]
         [SerializeField] GameObject battleRoot;
         [SerializeField] PlayerHealthUI playerHealthUI;
-        [SerializeField] BattleLogMessage log;
+        [Tooltip("결투 기록 (결투가 시작되면 비우고 턴 구분·예고·승패를 남겨요)")]
+        [SerializeField] BattleLog battleLog;
         [Tooltip("임시 승패 버튼을 테스트로 보일 때 씀")]
         [SerializeField] DuelScreenUI duelScreen;
 
@@ -71,6 +72,20 @@ namespace Dramon
         [Header("문구")]
         [Tooltip("내 턴 시작. {0} = 드래곤 이름, {1} = 다음 행동, {2} = 수치")]
         [SerializeField] string intentFormat = "{0}이(가) {1} {2}을(를) 준비한다";
+
+        [Header("기록 문구 (로그 창)")]
+        [Tooltip("결투 시작. {0} = 드래곤 이름, {1} = 드래곤 체력, {2} = 덱 장수")]
+        [SerializeField] string duelStartFormat = "{0}와(과) 결투 시작! (드래곤 체력 {1}, 덱 {2}장을 섞음)";
+        [Tooltip("내 턴 구분 줄. {0} = 턴")]
+        [SerializeField] string playerTurnSeparator = "── {0}턴 · 내 차례 ──";
+        [Tooltip("드래곤 턴 구분 줄. {0} = 턴")]
+        [SerializeField] string dragonTurnSeparator = "── {0}턴 · 드래곤 차례 ──";
+        [Tooltip("기습 결투에서 드래곤이 먼저 행동할 때 구분 줄")]
+        [SerializeField] string dragonFirstSeparator = "── 기습! 드래곤 선공 ──";
+        [Tooltip("승리. {0} = 드래곤 이름")]
+        [SerializeField] string winFormat = "승리! {0}을(를) 쓰러뜨렸다";
+        [Tooltip("패배. {0} = 드래곤 이름")]
+        [SerializeField] string loseFormat = "패배… {0}에게 쓰러졌다";
 
         [Header("테스트 (에디터에서만, Play 중 Inspector 버튼)")]
         [Tooltip("[손패에 넣기] 버튼으로 넣을 카드")]
@@ -110,11 +125,15 @@ namespace Dramon
         }
 
         /// <summary>카드 결투 시작 (등장 연출이 끝난 뒤 DuelSession이 호출)</summary>
-        public void Begin(DragonSpecies species)
+        public void Begin(DragonSpecies species) => Begin(species, false);
+
+        /// <summary>카드 결투 시작. dragonStrikesFirst면 내 첫 턴 전에 드래곤이 행동 순서의 첫 행동을 한 번 먼저 해요 (기습 결투)</summary>
+        public void Begin(DragonSpecies species, bool dragonStrikesFirst)
         {
             Abort();
             running = true;
             Turn = 0;
+            if (battleLog != null) battleLog.Clear();
 
             int bonusHealth = playerUpgrades != null ? playerUpgrades.GetBonus(UpgradeStat.MaxHealth) : 0;
             playerStats.ResetForDuel((rules != null ? rules.StartHealth : 50) + bonusHealth);
@@ -131,10 +150,13 @@ namespace Dramon
             var cards = new List<CardInstance>();
             foreach (var data in playerDeck.BuildCardList()) cards.Add(new CardInstance(data));
             drawPile.AddAndShuffle(cards);
+            if (battleLog != null)
+                battleLog.Add(string.Format(duelStartFormat, species != null ? species.DisplayName : "드래곤", dragonStats.MaxHealth, cards.Count),
+                    BattleLogCategory.System);
 
             if (battleRoot != null) battleRoot.SetActive(true);
             if (playerHealthUI != null) playerHealthUI.Show();
-            loop = StartCoroutine(Loop());
+            loop = StartCoroutine(Loop(dragonStrikesFirst));
             StateChanged?.Invoke();
         }
 
@@ -144,12 +166,23 @@ namespace Dramon
             if (IsPlayerTurn) endTurnRequested = true;
         }
 
-        IEnumerator Loop()
+        IEnumerator Loop(bool dragonFirst)
         {
+            if (dragonFirst)
+            {
+                // 기습: 드래곤이 첫 행동을 먼저 하고, 다음 드래곤 턴에는 그다음 행동부터
+                if (turnStartDelay > 0f) yield return new WaitForSeconds(turnStartDelay);
+                if (battleLog != null) battleLog.AddSeparator(dragonFirstSeparator);
+                ShowIntent();
+                StateChanged?.Invoke();
+                yield return dragonTurn.Run();
+                if (!running) yield break;
+            }
             while (running)
             {
                 Turn++;
                 if (turnStartDelay > 0f) yield return new WaitForSeconds(turnStartDelay);
+                if (battleLog != null) battleLog.AddSeparator(string.Format(playerTurnSeparator, Turn));
                 ShowIntent();
                 endTurnRequested = false;
                 playerTurn.BeginTurn(MaxEnergy, DrawPerTurn);
@@ -161,14 +194,15 @@ namespace Dramon
                 StateChanged?.Invoke();
                 if (statusProcessor != null)
                 {
-                    var lines = statusProcessor.OnPlayerTurnEnd(); // 화상·중독
+                    var lines = statusProcessor.OnPlayerTurnEnd(); // 화상·중독 (상태가 줄고 풀리는 건 BattleStatusLogger가 남김)
                     if (lines.Count > 0)
                     {
-                        if (log != null) log.Show(string.Join(", ", lines));
+                        if (battleLog != null) foreach (var line in lines) battleLog.Add(line, BattleLogCategory.StatusHeal, true);
                         if (statusTickDelay > 0f) yield return new WaitForSeconds(statusTickDelay);
                     }
                     if (!running) yield break;
                 }
+                if (battleLog != null) battleLog.AddSeparator(string.Format(dragonTurnSeparator, Turn));
                 yield return dragonTurn.Run();
             }
         }
@@ -177,10 +211,10 @@ namespace Dramon
         {
             var action = intent.Current;
             var species = intent.Species;
-            if (log == null || action == null || species == null) return;
+            if (battleLog == null || action == null || species == null) return;
             int value = dragonActions.DamageOf(action);
-            string amount = action.Type == DragonActionType.MultiHit ? $"{value}×{action.Hits}" : value.ToString();
-            log.Show(string.Format(intentFormat, species.DisplayName, action.DisplayName, amount));
+            string amount = action.Type == DragonActionType.MultiHit ? dragonActions.MultiHitLabel(action) : value.ToString();
+            battleLog.Add(string.Format(intentFormat, species.DisplayName, action.DisplayName, amount), BattleLogCategory.Dragon, true);
         }
 
         void HandlePlayerChanged()
@@ -209,6 +243,12 @@ namespace Dramon
             playerTurn.Stop();
             StateChanged?.Invoke();
             if (endDelay > 0f) yield return new WaitForSeconds(endDelay);
+            else yield return null; // 마지막 카드·공격의 기록 줄이 승패 줄보다 먼저 남도록
+            if (battleLog != null)
+            {
+                string dragonName = intent != null && intent.Species != null ? intent.Species.DisplayName : "드래곤";
+                battleLog.Add(string.Format(won ? winFormat : loseFormat, dragonName), BattleLogCategory.System, true);
+            }
             HideUI();
             ClearPiles();
             if (session == null) yield break;
@@ -280,6 +320,24 @@ namespace Dramon
         public void TestAddDragonSour(int amount)
         {
             if (Application.isEditor && running && dragonStatus != null) dragonStatus.Add(StatusType.Sour, amount);
+        }
+
+        /// <summary>테스트: 드래곤에게 방어 주기 (막힌 피해 기록 확인용, 드래곤 턴이 시작되면 사라져요)</summary>
+        public void TestAddDragonBlock(int amount)
+        {
+            if (Application.isEditor && running && dragonStats != null) dragonStats.GainBlock(amount);
+        }
+
+        /// <summary>테스트: 드래곤의 다음 예고 행동을 그 드래곤의 숨결로 바꾸기 (숨결 이펙트·피해 타이밍 확인용)</summary>
+        public void TestForceBreath()
+        {
+            if (!Application.isEditor || !running || intent == null || intent.Species == null) return;
+            foreach (var a in intent.Species.BattleActions)
+            {
+                if (a == null || a.Type != DragonActionType.Breath) continue;
+                intent.JumpTo(a);
+                return;
+            }
         }
 
         public void TestToggleTempButtons()
