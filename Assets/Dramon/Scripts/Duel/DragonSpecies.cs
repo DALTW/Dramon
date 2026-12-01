@@ -6,7 +6,7 @@ namespace Dramon
 {
     /// <summary>드래곤 한 종류의 데이터: 이름, 체력, 그림, 둥지 그림, 결투 둥지, 울음소리, 재료 드랍표. 나올 드래곤은 DragonSpawnList에 넣어서 정한다.</summary>
     [CreateAssetMenu(fileName = "DragonSpecies", menuName = "Dramon/Dragon Species")]
-    public class DragonSpecies : ScriptableObject
+    public class DragonSpecies : ScriptableObject, ILocalizedSource
     {
         /// <summary>결투에서 이겼을 때 떨어뜨리는 재료 한 줄. 재료 정보(이름·아이콘·판매가)는 MaterialData에, 확률·개수는 여기에.</summary>
         [Serializable]
@@ -22,7 +22,11 @@ namespace Dramon
             [Min(1)] public int maxCount = 1;
         }
 
-        [Header("기본 정보")]
+        [Header("번역")]
+        [Tooltip("번역 표에서 찾을 키 앞부분. 비워 두면 에셋 이름을 사용 (Dragon01_Ember → dragon.Ember: .name · .bossHint)")]
+        [SerializeField] string locKey = "";
+
+        [Header("기본 정보 (이름은 원문 · 키가 없을 때 표시용, 실제 글자는 번역 표)")]
         [Tooltip("도감 번호 (01~10)")]
         [SerializeField] int number = 1;
         [Tooltip("결투 화면에 표시할 드래곤 이름")]
@@ -110,7 +114,7 @@ namespace Dramon
         [Tooltip("드래곤 턴마다 하나씩 실행해요 (Settings/Dragons/Actions). 피해는 1번째 결투 기준")]
         [SerializeField] List<DragonActionData> battleActions = new List<DragonActionData>();
 
-        [Header("보스")]
+        [Header("보스 (힌트는 원문 · 실제 글자는 번역 표)")]
         [Tooltip("이 종이 보스일 때 3 스테이지부터 보여 줄 힌트 메시지 (보스 속성을 살짝 알려 줘요)")]
         [SerializeField] string bossHint = "숲 깊은 곳에서 낯선 기척이 느껴진다…";
 
@@ -124,7 +128,14 @@ namespace Dramon
         [SerializeField] List<MaterialDrop> materialDrops = new List<MaterialDrop>();
 
         public int Number => number;
+        /// <summary>원문(한국어) 이름. 화면에는 LocalizedName을 써요</summary>
         public string DisplayName => displayName;
+        /// <summary>번역 키 앞부분 (dragon.Ember 등)</summary>
+        public string LocKey => Loc.AssetKey("dragon", this, locKey);
+        /// <summary>지금 언어의 드래곤 이름</summary>
+        public string LocalizedName => Loc.GetOr(LocKey + ".name", displayName);
+        /// <summary>지금 언어의 보스 힌트</summary>
+        public string LocalizedBossHint => string.IsNullOrEmpty(bossHint) ? "" : Loc.GetOr(LocKey + ".bossHint", bossHint);
         public Color BreathColor => breathColor;
         public int MaxHealth => maxHealth;
         public Sprite BattleIdle => battleIdle;
@@ -168,5 +179,11 @@ namespace Dramon
         public string BossHint => bossHint;
         public int AttackPower => attackPower;
         public IReadOnlyList<MaterialDrop> MaterialDrops => materialDrops;
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(LocKey + ".name", displayName));
+            if (!string.IsNullOrEmpty(bossHint)) into.Add(new LocEntry(LocKey + ".bossHint", bossHint));
+        }
     }
 }

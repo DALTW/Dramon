@@ -10,9 +10,13 @@ namespace Dramon
     /// {0b}·{?0b}는 효과 0의 추가 수치 (레몬 폭발의 + 추가 피해).
     /// </summary>
     [CreateAssetMenu(fileName = "CardData", menuName = "Dramon/Card Data")]
-    public class CardData : ScriptableObject
+    public class CardData : ScriptableObject, ILocalizedSource
     {
-        [Header("표시")]
+        [Header("번역")]
+        [Tooltip("번역 표에서 찾을 키 앞부분. 비워 두면 에셋 이름을 사용 (Card_SmokeRoll → card.SmokeRoll: .name · .desc)")]
+        [SerializeField] string locKey = "";
+
+        [Header("표시 (이름·설명은 원문 · 키가 없을 때 표시용, 실제 글자는 번역 표)")]
         [SerializeField] string displayName = "카드";
         [Tooltip("카드 종류 (틀 색이 정해져요)")]
         [SerializeField] CardType type = CardType.Attack;
@@ -83,11 +87,19 @@ namespace Dramon
         [Tooltip("그림을 임시로 다른 카드 그림으로 채웠으면 여기에 적어 둬요 (비어 있으면 정식 그림)")]
         [SerializeField] string tempAssetNote = "";
 
+        /// <summary>원문(한국어) 이름. 화면에는 LocalizedName을 써요</summary>
         public string DisplayName => displayName;
+        /// <summary>번역 키 앞부분 (card.SmokeRoll 등)</summary>
+        public string LocKey => Loc.AssetKey("card", this, locKey);
+        /// <summary>지금 언어의 카드 이름</summary>
+        public string LocalizedName => Loc.GetOr(LocKey + ".name", displayName);
+        /// <summary>지금 언어의 설명 원본 ({0}·{?1} 자리는 CardText가 채워요)</summary>
+        public string LocalizedDescription => Loc.GetOr(LocKey + ".desc", description);
         public CardType Type => type;
         public int Cost => cost;
         public Sprite ComposedImage => composedImage;
         public Sprite Art => art;
+        /// <summary>원문(한국어) 설명. 화면에는 LocalizedDescription을 써요</summary>
         public string Description => description;
         /// <summary>이 카드만 쓰는 설명 글자 크기 (0 = 카드 기본)</summary>
         public int DescriptionFontSize => descriptionFontSize;
@@ -166,6 +178,12 @@ namespace Dramon
 
         /// <summary>강화 여부에 따른 효과 i (+1 기준)</summary>
         public CardEffect EffectFor(int i, bool upgraded) => EffectFor(i, upgraded ? 1 : 0);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(LocKey + ".name", displayName));
+            into.Add(new LocEntry(LocKey + ".desc", description));
+        }
 
         /// <summary>targetLevel 단계로 올릴 때의 골드: +1 = 시작 금액, 그 뒤로 단계마다 stepPerLevel씩</summary>
         public int UpgradeGoldFor(int targetLevel, int stepPerLevel) =>

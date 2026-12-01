@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,8 +7,12 @@ namespace Dramon
     /// <summary>
     /// 스테이지 클리어 창: 클리어한 스테이지, 보상 골드·클리어 증표, 다음 스테이지 안내. [다음 스테이지] 버튼은 StageProgress.GoToNextStage에 연결.
     /// </summary>
-    public class StageClearUI : MonoBehaviour
+    public class StageClearUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 stageClear. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] StageProgress stageProgress;
         [Tooltip("창을 닫을 때를 알려주는 단계 관리자")]
@@ -50,6 +55,7 @@ namespace Dramon
             if (stageProgress != null) stageProgress.StageCleared += Show;
             if (phaseController != null) phaseController.PhaseChanged += HandlePhaseChanged;
             if (playerUpgrades != null) playerUpgrades.Changed += RefreshNext;
+            Loc.Changed += HandleLanguageChanged;
             if (panel != null) panel.SetActive(false);
         }
 
@@ -58,15 +64,26 @@ namespace Dramon
             if (stageProgress != null) stageProgress.StageCleared -= Show;
             if (phaseController != null) phaseController.PhaseChanged -= HandlePhaseChanged;
             if (playerUpgrades != null) playerUpgrades.Changed -= RefreshNext;
+            Loc.Changed -= HandleLanguageChanged;
+        }
+
+        int lastStage, lastGold;
+
+        // 창이 떠 있을 때 언어를 바꾸면 그 언어로 다시 써요
+        void HandleLanguageChanged()
+        {
+            if (hasResult && panel != null && panel.activeSelf) Show(lastStage, lastGold);
         }
 
         void Show(int stage, int gold)
         {
-            if (titleLabel != null) titleLabel.text = string.Format(titleFormat, stage);
+            lastStage = stage;
+            lastGold = gold;
+            if (titleLabel != null) titleLabel.text = F("title", titleFormat, stage);
             if (rewardLabel != null)
             {
-                string reward = string.Format(rewardFormat, gold);
-                if (tokenReward != null && tokenReward.TokensPerClear > 0) reward += string.Format(tokenRewardFormat, tokenReward.TokensPerClear);
+                string reward = F("reward", rewardFormat, gold);
+                if (tokenReward != null && tokenReward.TokensPerClear > 0) reward += F("tokenReward", tokenRewardFormat, tokenReward.TokensPerClear);
                 rewardLabel.text = reward;
             }
             hasResult = true;
@@ -82,7 +99,7 @@ namespace Dramon
             var n = stageProgress.Next;
             int duels = nestPicker != null ? nestPicker.DuelCount(n) : n.awakened;
             int energy = n.maxEnergy + (playerUpgrades != null ? playerUpgrades.GetBonus(UpgradeStat.MaxEnergy) : 0);
-            nextLabel.text = string.Format(nextFormat, n.stage, n.width, n.height, n.nests, duels, energy);
+            nextLabel.text = F("nextInfo", nextFormat, n.stage, n.width, n.height, n.nests, duels, energy);
         }
 
         void HandlePhaseChanged(GamePhase phase)
@@ -90,6 +107,20 @@ namespace Dramon
             if (phase == GamePhase.LemonMarking || phase == GamePhase.GameOver) hasResult = false;
             // 상점에 다녀오면 (상점 → 스테이지 클리어) 창을 다시 보여 줌
             if (panel != null) panel.SetActive(phase == GamePhase.StageClear && hasResult);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "stageClear";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("title"), titleFormat));
+            into.Add(new LocEntry(K("reward"), rewardFormat));
+            into.Add(new LocEntry(K("tokenReward"), tokenRewardFormat));
+            into.Add(new LocEntry(K("nextInfo"), nextFormat));
         }
     }
 }

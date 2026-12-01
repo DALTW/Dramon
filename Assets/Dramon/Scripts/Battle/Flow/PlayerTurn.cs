@@ -1,11 +1,16 @@
+using System.Collections.Generic;
 using System;
 using UnityEngine;
 
 namespace Dramon
 {
     /// <summary>내 턴: 시작(방어 초기화·에너지 채우기·지속 효과·뽑기), 카드 사용, 끝(남은 손패 버리기)</summary>
-    public class PlayerTurn : MonoBehaviour
+    public class PlayerTurn : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 log.turn. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] PlayerBattleStats stats;
         [SerializeField] DrawPile drawPile;
@@ -77,12 +82,12 @@ namespace Dramon
                 stats.RefillEnergy(maxEnergy);
                 if (energyPenalty > 0) stats.AddEnergy(-energyPenalty);
             }
-            if (energyPenalty > 0) Log(string.Format(shockFormat, energyPenalty), BattleLogCategory.StatusHeal);
-            if (drawPenalty > 0) Log(string.Format(frozenFormat, drawPenalty), BattleLogCategory.StatusHeal);
+            if (energyPenalty > 0) Log(F("shock", shockFormat, energyPenalty), BattleLogCategory.StatusHeal);
+            if (drawPenalty > 0) Log(F("frozen", frozenFormat, drawPenalty), BattleLogCategory.StatusHeal);
             if (sourAura > 0 && dragonStatus != null)
             {
                 dragonStatus.Add(StatusType.Sour, sourAura);
-                if (floating != null) floating.OnDragon($"산미 +{sourAura}", FloatingNumberUI.Kind.Status);
+                if (floating != null) floating.OnDragon(Loc.FormatOr("battle.float.sour", "산미 +{0}", sourAura), FloatingNumberUI.Kind.Status);
             }
             Draw(Mathf.Max(0, draw - drawPenalty));
             IsActive = true;
@@ -98,7 +103,7 @@ namespace Dramon
                 if (drawPile.Count == 0 && discardPile.Count > 0)
                 {
                     var cards = discardPile.TakeAll();
-                    Log(string.Format(reshuffleFormat, cards.Count), BattleLogCategory.System);
+                    Log(F("reshuffle", reshuffleFormat, cards.Count), BattleLogCategory.System);
                     drawPile.AddAndShuffle(cards);
                 }
                 var card = drawPile.DrawTop();
@@ -106,13 +111,13 @@ namespace Dramon
                 if (hand.IsFull)
                 {
                     discardPile.Add(card);
-                    Log(string.Format(handFullFormat, card.Data != null ? card.Data.DisplayName : "카드"), BattleLogCategory.System);
+                    Log(F("handFull", handFullFormat, card.Data != null ? card.Data.LocalizedName : Loc.GetOr("ui.common.card", "카드")), BattleLogCategory.System);
                 }
                 else { hand.Add(card); drawn++; }
             }
             if (drawn > 0)
             {
-                Log(string.Format(drawFormat, drawn), BattleLogCategory.System);
+                Log(Loc.FormatOr(Loc.PluralKey(K("draw"), drawn), drawFormat, drawn), BattleLogCategory.System); // 영어 단수·복수 (log.turn.draw.one / .other)
                 CardsDrawn?.Invoke(drawn);
             }
             return drawn;
@@ -141,11 +146,11 @@ namespace Dramon
             if (card.Data.Exhaust && exhaustPile != null)
             {
                 exhaustPile.Add(card);
-                Log(string.Format(exhaustFormat, card.Data.DisplayName), BattleLogCategory.System);
+                Log(F("exhaust", exhaustFormat, card.Data.LocalizedName), BattleLogCategory.System);
             }
             else discardPile.Add(card);
             int bleed = statusProcessor != null ? statusProcessor.OnCardPlayed() : 0; // 출혈
-            if (bleed > 0) Log(string.Format(bleedFormat, bleed), BattleLogCategory.StatusHeal);
+            if (bleed > 0) Log(F("bleed", bleedFormat, bleed), BattleLogCategory.StatusHeal);
             CardPlayed?.Invoke(card, result);
             return true;
         }
@@ -170,6 +175,23 @@ namespace Dramon
         {
             foreach (var c in hand.Cards) if (c == card) return true;
             return false;
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "log.turn";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("draw"), drawFormat));
+            into.Add(new LocEntry(K("handFull"), handFullFormat));
+            into.Add(new LocEntry(K("reshuffle"), reshuffleFormat));
+            into.Add(new LocEntry(K("exhaust"), exhaustFormat));
+            into.Add(new LocEntry(K("shock"), shockFormat));
+            into.Add(new LocEntry(K("frozen"), frozenFormat));
+            into.Add(new LocEntry(K("bleed"), bleedFormat));
         }
     }
 }

@@ -886,13 +886,14 @@ RectTransform:
   - {fileID: 102688239}
   - {fileID: 2074455112}
   - {fileID: 1700030326}
+  - {fileID: 1542569267}
   - {fileID: 364209988}
   m_Father: {fileID: 1152978741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 250}
+  m_SizeDelta: {x: 220, y: 282}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &34645959
 MonoBehaviour:
@@ -1255,7 +1256,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2078953683}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &41988883 stripped
 RectTransform:
@@ -1907,7 +1911,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1756127253}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &59679642 stripped
 RectTransform:
@@ -2067,6 +2074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0927bc946ab5ef4cb22a795dc71ac3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.LootResultUI
+  locKey: 
   phaseController: {fileID: 1592398485}
   window: {fileID: 563653745}
   listRoot: {fileID: 165407646}
@@ -2111,6 +2119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee68297b7109ce45800d3759375faae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.AmbushNoteUI
+  locKey: 
   ambush: {fileID: 1348295289}
   duelSession: {fileID: 1208281901}
   note: {fileID: 107990873}
@@ -2327,7 +2336,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1075937542}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &70334305 stripped
 RectTransform:
@@ -2543,6 +2555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 261e46ad51debe444802351aec8aca76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopConfirmDialog
+  locKey: 
   window: {fileID: 2011724862}
   messageLabel: {fileID: 1214864873}
   yesLabel: {fileID: 19053451}
@@ -2875,7 +2888,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 618071398}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &102190286 stripped
 RectTransform:
@@ -3724,6 +3740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3209b6f9386651f4586b4a021cbdf785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.EndingUI
+  locKey: 
   stageProgress: {fileID: 1638026441}
   phaseController: {fileID: 1592398485}
   save: {fileID: 76466001}
@@ -3994,6 +4011,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1 &157771936 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1079213958}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &157771940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157771936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: hud.shop
 --- !u!1001 &161598479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4635,6 +4670,7 @@ MonoBehaviour:
   phaseController: {fileID: 1592398485}
   group: {fileID: 200621833}
   label: {fileID: 68548645}
+  locKey: 
   format: "\uBCF4\uC0C1 \u2212{0}%"
 --- !u!225 &200621833
 CanvasGroup:
@@ -5348,6 +5384,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5364991380236474037, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 241477466}
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 774785936}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &241477463 stripped
 RectTransform:
@@ -5502,6 +5541,24 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5847714897437157619, guid: f4292891397d43b4d8abaebaff2d6076, type: 3}
   m_PrefabInstance: {fileID: 243625783}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &244456481 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 958150671}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &244456485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244456481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: gameover.restart
 --- !u!1 &250369502
 GameObject:
   m_ObjectHideFlags: 0
@@ -5824,6 +5881,7 @@ MonoBehaviour:
   titleLabel: {fileID: 1019017957}
   showOnStart: 1
   lockedButtonColor: {r: 0.55, g: 0.52, b: 0.48, a: 1}
+  locKey: 
   recordFormat: "\uC77C\uBC18 \uBAA8\uB4DC {0} \xB7 \uCD5C\uACE0 {1}    \uBB34\uD55C \uBAA8\uB4DC \uCD5C\uACE0 {2} \uC2A4\uD14C\uC774\uC9C0"
   clearedMark: "\uD074\uB9AC\uC5B4!"
   notClearedMark: "\uC544\uC9C1"
@@ -6634,6 +6692,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd2e6053dfe546644a32d0553080892a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.CardEffectResolver
+  locKey: 
   player: {fileID: 22406116}
   dragon: {fileID: 356064909}
   playerTurn: {fileID: 583965477}
@@ -6642,12 +6701,18 @@ MonoBehaviour:
   floating: {fileID: 1789791843}
   motions: {fileID: 1140895850}
   battleLog: {fileID: 1659376645}
+  addSourToScaledDamage: 0
   hitIndexFormat: '[{0}/{1}] '
   fearPart: " \u2192 \uACF5\uD3EC {0}"
   sourPart: " + \uC0B0\uBBF8 {0}"
   totalPart: " = {0} \uD53C\uD574"
   damageWord: " \uD53C\uD574"
   blockedPart: " (\uBC29\uC5B4 {0} \uB9C9\uD798, {1} \uB4E4\uC5B4\uAC10)"
+  sourScaledFormat: "\uC0B0\uBBF8 {0} \xD7 {1}"
+  scaledBonusPart: " + \uCD94\uAC00 \uD53C\uD574 {0}"
+  upgradePart: " + \uAC15\uD654 {0}"
+  slayerPart: " + \uBCF4\uB108\uC2A4 {0}"
+  subtotalPart: ' = {0}'
   blockFormat: "\uBC29\uC5B4 {0}"
   healFormat: "\uCCB4\uB825 {0} \uD68C\uBCF5"
   energyFormat: "\uC5D0\uB108\uC9C0 +{0}"
@@ -7014,7 +7079,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 711801200}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!114 &310700607 stripped
 MonoBehaviour:
@@ -7281,6 +7349,7 @@ GameObject:
   - component: {fileID: 317795379}
   - component: {fileID: 317795378}
   - component: {fileID: 317795377}
+  - component: {fileID: 317795380}
   m_Layer: 5
   m_Name: EmptyLabel
   m_TagString: Untagged
@@ -7349,6 +7418,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 14}
   m_SizeDelta: {x: 300, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &317795380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317795376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.sell.empty
 --- !u!1 &320277618
 GameObject:
   m_ObjectHideFlags: 0
@@ -7470,6 +7552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b1415efadda404b95bec602904d07a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.EncounterIntroSequence
+  locKey: 
   phaseController: {fileID: 1592398485}
   duelScreen: {fileID: 61354872}
   flash: {fileID: 531016082}
@@ -7551,6 +7634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f1995b4f3ead344f80eb67ccf6db95f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.StageClearUI
+  locKey: 
   stageProgress: {fileID: 1638026441}
   phaseController: {fileID: 1592398485}
   panel: {fileID: 118793441}
@@ -8043,7 +8127,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -144}
+  m_AnchoredPosition: {x: 0, y: -176}
   m_SizeDelta: {x: 200, y: 96}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &367257965
@@ -8333,6 +8417,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b945900364b08de44ae0a8aa484732c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopCardBuyListUI
+  locKey: 
   purchaser: {fileID: 1762904348}
   catalog: {fileID: 11400000, guid: 21ea6246d68ac13489d1654a992ed324, type: 2}
   calculator: {fileID: 752580612}
@@ -8658,6 +8743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9695112f7a6c19148af4d00d6463c639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.MarkingPenaltyToastUI
+  locKey: 
   penalty: {fileID: 1284237310}
   phaseController: {fileID: 1592398485}
   window: {fileID: 755386492}
@@ -8752,6 +8838,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1 &415367571 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 575967745}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &415367575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415367571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: mode.Endless.name
 --- !u!1 &421012658
 GameObject:
   m_ObjectHideFlags: 0
@@ -8937,6 +9041,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1 &423484030 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1986538976}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &423484034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423484030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.sell
 --- !u!1 &429590355
 GameObject:
   m_ObjectHideFlags: 0
@@ -9991,6 +10113,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468496965}
   m_CullTransparentMesh: 1
+--- !u!1 &471196254 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1125955602}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &471196258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471196254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: stageClear.next
 --- !u!1 &475273286
 GameObject:
   m_ObjectHideFlags: 0
@@ -10278,6 +10418,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ClearTokenCountUI
   tokens: {fileID: 1500846441}
   label: {fileID: 482839970}
+  locKey: shop.tokenTotal
   format: "\uBCF4\uC720 \uC99D\uD45C {0}"
 --- !u!114 &482839970
 MonoBehaviour:
@@ -12004,7 +12145,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4509624517568434506, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 19761706}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 415367575}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &575967746 stripped
 RectTransform:
@@ -12051,6 +12195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b535700ac5b6014780be87b81f94cd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.PlayerTurn
+  locKey: 
   stats: {fileID: 22406116}
   drawPile: {fileID: 1741247895}
   discardPile: {fileID: 115536404}
@@ -12774,6 +12919,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06118e93999a7b7419cc7493adc4f4ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopSellListUI
+  locKey: 
   seller: {fileID: 2027139381}
   catalog: {fileID: 11400000, guid: 21ea6246d68ac13489d1654a992ed324, type: 2}
   listRoot: {fileID: 320277619}
@@ -12935,7 +13081,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1524121108}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!114 &616615567 stripped
 MonoBehaviour:
@@ -12953,6 +13102,24 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4509624517568434506, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
   m_PrefabInstance: {fileID: 616615566}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &618071394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 102190285}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &618071398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618071394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.temp.win
 --- !u!1001 &618977657
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13251,6 +13418,24 @@ MonoBehaviour:
   - {fileID: 519420035}
   clearUISelection: 1
   showSystemCursor: 1
+--- !u!1 &630582054 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1770558938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &630582058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630582054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.cardUpgrade
 --- !u!1 &636873289
 GameObject:
   m_ObjectHideFlags: 0
@@ -13445,7 +13630,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 644352079}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &639247860 stripped
 RectTransform:
@@ -13552,6 +13740,24 @@ MonoBehaviour:
   separatorColor: {r: 0.9411765, g: 0.84705883, b: 0.5647059, a: 1}
   hideSeparatorsWhenCollapsed: 0
   bottomTolerance: 0.02
+--- !u!1 &644352075 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 639247859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &644352079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644352075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.common.ok
 --- !u!1 &647725185
 GameObject:
   m_ObjectHideFlags: 0
@@ -13563,6 +13769,7 @@ GameObject:
   - component: {fileID: 647725186}
   - component: {fileID: 647725188}
   - component: {fileID: 647725187}
+  - component: {fileID: 647725189}
   m_Layer: 5
   m_Name: EmptyLabel
   m_TagString: Untagged
@@ -13631,6 +13838,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 647725185}
   m_CullTransparentMesh: 1
+--- !u!114 &647725189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647725185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.cardUpgrade.empty
 --- !u!1 &652102581
 GameObject:
   m_ObjectHideFlags: 0
@@ -14791,13 +15011,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1267774275}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &707019761 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4509624517568434506, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
   m_PrefabInstance: {fileID: 707019760}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &711801196 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 310700606}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &711801200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711801196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.cardBuy
 --- !u!1 &714678155
 GameObject:
   m_ObjectHideFlags: 0
@@ -15107,7 +15348,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1822558297}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &735183332 stripped
 RectTransform:
@@ -15461,7 +15705,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1875616113}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &764430851 stripped
 RectTransform:
@@ -15521,6 +15768,7 @@ GameObject:
   - component: {fileID: 770840087}
   - component: {fileID: 770840089}
   - component: {fileID: 770840088}
+  - component: {fileID: 770840090}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -15589,6 +15837,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 770840086}
   m_CullTransparentMesh: 1
+--- !u!114 &770840090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770840086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.player.title
 --- !u!1 &773041354
 GameObject:
   m_ObjectHideFlags: 0
@@ -15766,6 +16027,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 774781580}
   m_CullTransparentMesh: 1
+--- !u!1 &774785932 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 241477462}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &774785936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774785932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: battle.endTurn
 --- !u!1001 &779730066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15896,6 +16175,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5364991380236474037, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 779730071}
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1755277183}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &779730067 stripped
 RectTransform:
@@ -17166,6 +17448,112 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1001 &873447960
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1763330577}
+    m_Modifications:
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Pivot.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868925983060431756, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 1469120027}
+    - target: {fileID: 8854398838665136000, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Name
+      value: LanguageSelector
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+--- !u!224 &873447961 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+  m_PrefabInstance: {fileID: 873447960}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &881739682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18356,6 +18744,7 @@ MonoBehaviour:
   toolSettings: {fileID: 11400000, guid: ea9788faa8c8d80439ec263789131f74, type: 2}
   iconImage: {fileID: 1682555023}
   hintLabel: {fileID: 1531445110}
+  locKey: 
   hintFormat: "{0}: \uB3C4\uAD6C \uBC14\uAFB8\uAE30"
 --- !u!114 &937283898
 MonoBehaviour:
@@ -18674,7 +19063,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 244456485}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &958150672 stripped
 RectTransform:
@@ -19160,6 +19552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05059405b6fc03c489cde6f03e6d68ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.MarkingResultUI
+  locKey: 
   rewardCalculator: {fileID: 1935787757}
   phaseController: {fileID: 1592398485}
   panel: {fileID: 1590327737}
@@ -19471,6 +19864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.MaterialCountUI
   inventory: {fileID: 106575450}
   label: {fileID: 349449520}
+  locKey: 
   format: "\uC7AC\uB8CC {0}\uAC1C"
 --- !u!114 &993543113
 MonoBehaviour:
@@ -19521,6 +19915,7 @@ GameObject:
   - component: {fileID: 996484094}
   - component: {fileID: 996484096}
   - component: {fileID: 996484095}
+  - component: {fileID: 996484097}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -19589,6 +19984,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 996484093}
   m_CullTransparentMesh: 1
+--- !u!114 &996484097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996484093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.pause.sound
 --- !u!1 &998647704
 GameObject:
   m_ObjectHideFlags: 0
@@ -20763,6 +21171,24 @@ RectTransform:
   m_AnchoredPosition: {x: -10, y: -5}
   m_SizeDelta: {x: 60, y: 14}
   m_Pivot: {x: 1, y: 1}
+--- !u!1 &1043581616 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1883624143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1043581620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043581616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.common.ok
 --- !u!1 &1044507747
 GameObject:
   m_ObjectHideFlags: 0
@@ -21320,6 +21746,24 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5847714897437157619, guid: f4292891397d43b4d8abaebaff2d6076, type: 3}
   m_PrefabInstance: {fileID: 1074636410}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1075937538 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 70334304}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1075937542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075937538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.items
 --- !u!1 &1078610798
 GameObject:
   m_ObjectHideFlags: 0
@@ -21484,7 +21928,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 157771940}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1079213959 stripped
 RectTransform:
@@ -21680,6 +22127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a937799ed7fb3d4468a621c5e97362f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopUpgradeListUI
+  locKey: 
   purchaser: {fileID: 1794394900}
   wallet: {fileID: 278881608}
   catalog: {fileID: 11400000, guid: 21ea6246d68ac13489d1654a992ed324, type: 2}
@@ -22308,7 +22756,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 471196258}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1125955603 stripped
 RectTransform:
@@ -22526,7 +22977,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1865886425}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1135400012 stripped
 RectTransform:
@@ -22989,7 +23443,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1985235154}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1177478816 stripped
 RectTransform:
@@ -23018,6 +23475,7 @@ GameObject:
   - component: {fileID: 1178863404}
   - component: {fileID: 1178863406}
   - component: {fileID: 1178863405}
+  - component: {fileID: 1178863407}
   m_Layer: 5
   m_Name: Subtitle
   m_TagString: Untagged
@@ -23086,6 +23544,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1178863403}
   m_CullTransparentMesh: 1
+--- !u!114 &1178863407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178863403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.mode.subtitle
 --- !u!1001 &1184167969
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23205,7 +23676,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1824283057}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1184167970 stripped
 RectTransform:
@@ -23455,6 +23929,7 @@ MonoBehaviour:
   phaseController: {fileID: 1592398485}
   group: {fileID: 1211229791}
   hideDuringDuel: 1
+  locKey: 
   format: "{0} \uC2A4\uD14C\uC774\uC9C0"
 --- !u!114 &1211229789
 MonoBehaviour:
@@ -24055,6 +24530,7 @@ Transform:
   - {fileID: 1280887821}
   - {fileID: 625035952}
   - {fileID: 846893978}
+  - {fileID: 1469120026}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1264142523
@@ -24106,12 +24582,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87f6134b2c2a2ea4a8381ed8e6119572, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.GameOverUI
+  locKey: 
   phaseController: {fileID: 1592398485}
   panel: {fileID: 1168743464}
   reasonLabel: {fileID: 588070473}
   openedNestText: "\uB4DC\uB798\uACE4 \uAD74\uC744 \uC5F4\uC5B4 \uBC84\uB838\uC5B4\uC694!"
   wrongLemonText: "\uAD74\uC774 \uC544\uB2CC \uACF3\uC5D0 \uB808\uBAAC\uC744 \uB193\uC558\uC5B4\uC694!"
   lostDuelText: "\uB4DC\uB798\uACE4\uC5D0\uAC8C \uC9C0\uACE0 \uB9D0\uC558\uC5B4\uC694!"
+--- !u!1 &1267774271 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 707019760}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1267774275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267774271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.temp.lose
 --- !u!1 &1277487713
 GameObject:
   m_ObjectHideFlags: 0
@@ -24156,6 +24651,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bb1dd7a0b9d99e48a2ed802d6716580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.BossFight
+  locKey: 
   phaseController: {fileID: 1592398485}
   duelSession: {fileID: 1208281901}
   bossCandidates: {fileID: 11400000, guid: 2a55b1593ec28cb4fb446d91ca2a4822, type: 2}
@@ -24416,6 +24912,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6699c0ec1ca6fd844aef65a165ff8817, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopCardUpgradeListUI
+  locKey: 
   upgrader: {fileID: 1480119966}
   calculator: {fileID: 752580612}
   scalePicker: {fileID: 18179512}
@@ -24646,7 +25143,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1915539382}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1299132850 stripped
 RectTransform:
@@ -25096,6 +25596,7 @@ GameObject:
   - component: {fileID: 1319869976}
   - component: {fileID: 1319869978}
   - component: {fileID: 1319869977}
+  - component: {fileID: 1319869979}
   m_Layer: 5
   m_Name: TempNote
   m_TagString: Untagged
@@ -25164,6 +25665,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1319869975}
   m_CullTransparentMesh: 1
+--- !u!114 &1319869979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319869975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.temp.note
 --- !u!1001 &1330913552
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25505,6 +26019,7 @@ GameObject:
   - component: {fileID: 1337377570}
   - component: {fileID: 1337377572}
   - component: {fileID: 1337377571}
+  - component: {fileID: 1337377573}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -25573,6 +26088,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1337377569}
   m_CullTransparentMesh: 1
+--- !u!114 &1337377573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337377569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.title
 --- !u!1 &1346624110
 GameObject:
   m_ObjectHideFlags: 0
@@ -27193,6 +27721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a20f563c2c70c054da3f2879d00c1403, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopScaleTotalUI
+  locKey: 
   scalePicker: {fileID: 18179512}
   label: {fileID: 1416870559}
   format: "\uBCF4\uC720 \uBE44\uB298 {0}"
@@ -27549,6 +28078,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1433096335}
   m_CullTransparentMesh: 1
+--- !u!1 &1440248266 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1918230036}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1440248270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440248266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.close
 --- !u!1 &1449846221
 GameObject:
   m_ObjectHideFlags: 0
@@ -27963,6 +28510,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1456426227}
   m_CullTransparentMesh: 1
+--- !u!1 &1469120025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1469120026}
+  - component: {fileID: 1469120027}
+  m_Layer: 0
+  m_Name: Language
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1469120026
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469120025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1258427362}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1469120027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469120025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4f53b4fdb0c1f4e9bd643b29974a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LanguageManager
+  settings: {fileID: 11400000, guid: 904b4e47115b2ec4d813306a153252d7, type: 2}
+  current: 1
 --- !u!1 &1471288212
 GameObject:
   m_ObjectHideFlags: 0
@@ -28127,6 +28720,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1 &1474791065 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5364991380236474037, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1700030324}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1478722529
 GameObject:
   m_ObjectHideFlags: 0
@@ -28705,6 +29303,24 @@ MonoBehaviour:
   shockEnergyPenalty: 1
   frozenDrawPenalty: 1
   bleedDamage: 1
+--- !u!1 &1524121104 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 616615566}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1524121108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524121104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.ability
 --- !u!1 &1530597543
 GameObject:
   m_ObjectHideFlags: 0
@@ -29004,6 +29620,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 972ba913b7b36ff4dadf0d667f94f0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.RunRecordUI
+  locKey: 
   stageProgress: {fileID: 1638026441}
   phaseController: {fileID: 1592398485}
   save: {fileID: 76466001}
@@ -29261,6 +29878,116 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0}
+--- !u!1001 &1542569266
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 34645958}
+    m_Modifications:
+    - target: {fileID: 1073851366563875144, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -144
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868925983060431756, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 1469120027}
+    - target: {fileID: 8854398838665136000, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+      propertyPath: m_Name
+      value: LanguageSelector
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+--- !u!224 &1542569267 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4034275587842578821, guid: 4fc9ae94c5b913346bb1301fc4b3683c, type: 3}
+  m_PrefabInstance: {fileID: 1542569266}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1547987173
 GameObject:
   m_ObjectHideFlags: 0
@@ -29711,6 +30438,7 @@ GameObject:
   - component: {fileID: 1592062985}
   - component: {fileID: 1592062987}
   - component: {fileID: 1592062986}
+  - component: {fileID: 1592062988}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -29779,6 +30507,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592062984}
   m_CullTransparentMesh: 1
+--- !u!114 &1592062988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592062984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: loot.title
 --- !u!1 &1592398484
 GameObject:
   m_ObjectHideFlags: 0
@@ -29837,6 +30578,7 @@ GameObject:
   - component: {fileID: 1599598201}
   - component: {fileID: 1599598203}
   - component: {fileID: 1599598202}
+  - component: {fileID: 1599598204}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -29905,6 +30647,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1599598200}
   m_CullTransparentMesh: 1
+--- !u!114 &1599598204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599598200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: marking.result.title
 --- !u!1 &1601158104
 GameObject:
   m_ObjectHideFlags: 0
@@ -30006,6 +30761,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.PhaseNameUI
   phaseController: {fileID: 1592398485}
   label: {fileID: 1601698130}
+  locKey: 
   lemonMarkingName: "\uB808\uBAAC \uD45C\uC2DC"
   markingCompleteName: "\uB808\uBAAC \uD45C\uC2DC"
   swordHuntName: "\uAC80 \uC0AC\uB0E5"
@@ -30180,6 +30936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a73ce4672c6366640afa99e6d1c53378, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.CardBattleController
+  locKey: 
   rules: {fileID: 11400000, guid: 917e8de5e54ed4b4d96c2211d3d91d04, type: 2}
   session: {fileID: 1208281901}
   phaseController: {fileID: 1592398485}
@@ -30445,6 +31202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1d3ec85ab925cf47b591c1c6d4f46c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.BattleStatusLogger
+  locKey: 
   log: {fileID: 1659376645}
   playerStatus: {fileID: 1154692724}
   dragonStatus: {fileID: 1078610799}
@@ -31276,7 +32034,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5364991380236474037, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1700030333}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!114 &1700030325 stripped
 MonoBehaviour:
@@ -31294,6 +32055,19 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4509624517568434506, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
   m_PrefabInstance: {fileID: 1700030324}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1700030333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474791065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92cdc97a2843524478a613b0799e3b4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.HideInWebBuild
+  hideInWeb: 1
 --- !u!1 &1700134271
 GameObject:
   m_ObjectHideFlags: 0
@@ -31391,6 +32165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9c49febc340eff48a7317f0b075b6f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopDeckListUI
+  locKey: 
   remover: {fileID: 1834488853}
   calculator: {fileID: 752580612}
   cardUpgrades: {fileID: 1695893939}
@@ -32264,6 +33039,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdac1b0462898dc4ba305df7a12be3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ForestTile
+--- !u!1 &1755277179 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 779730066}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1755277183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755277179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: hud.shop
+--- !u!1 &1756127249 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 59679641}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1756127253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756127249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.sell.all
 --- !u!1 &1758910100
 GameObject:
   m_ObjectHideFlags: 0
@@ -32566,6 +33377,7 @@ RectTransform:
   m_Children:
   - {fileID: 2015152663}
   - {fileID: 76276843}
+  - {fileID: 873447961}
   m_Father: {fileID: 260138312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -32738,7 +33550,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 630582058}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!114 &1770558939 stripped
 MonoBehaviour:
@@ -32919,6 +33734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba3d75f1184e3c048b3c7eb7faf4f8e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.TextTooltipSource
+  locKey: hud.token.tooltip
   title: "\uD074\uB9AC\uC5B4 \uC99D\uD45C"
   body: "\uC2A4\uD14C\uC774\uC9C0\uB97C \uD074\uB9AC\uC5B4\uD560 \uB54C\uB9C8\uB2E4 1\uAC1C \uBC1B\uC544\uC694.\n\uC0C1\uC810 \uB2A5\uB825 \uAC15\uD654 \uD0ED\uC758 \uC5D0\uB108\uC9C0 \uAC15\uD654\uC5D0\uB9CC \uC4F0\uACE0, \uD314 \uC218 \uC5C6\uC5B4\uC694."
 --- !u!114 &1780131325
@@ -32935,6 +33751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ClearTokenCountUI
   tokens: {fileID: 1500846441}
   label: {fileID: 1449846223}
+  locKey: 
   format: "\uC99D\uD45C {0}"
 --- !u!114 &1780131326
 MonoBehaviour:
@@ -33287,6 +34104,7 @@ MonoBehaviour:
   mainLabel: {fileID: 2074455113}
   quitLabel: {fileID: 1700030325}
   backgroundAlpha: 0.6
+  locKey: 
   titleText: "\uC77C\uC2DC\uC815\uC9C0"
   restartText: "\uB2E4\uC2DC\uD558\uAE30"
   mainText: "\uBA54\uC778\uC73C\uB85C"
@@ -33583,6 +34401,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1821525454}
   m_CullTransparentMesh: 1
+--- !u!1 &1822558293 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 735183331}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1822558297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822558293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.common.modeSelect
+--- !u!1 &1824283053 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1184167969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1824283057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824283053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: mode.Normal.name
 --- !u!1 &1827008584
 GameObject:
   m_ObjectHideFlags: 0
@@ -34034,6 +34888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 462d988766d6b1845879aec8cb1436ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.DragonActionExecutor
+  locKey: 
   player: {fileID: 22406116}
   dragon: {fileID: 356064909}
   playerStatus: {fileID: 1154692724}
@@ -34059,6 +34914,24 @@ MonoBehaviour:
   damageWord: " \uD53C\uD574"
   blockedPart: " (\uBC29\uC5B4 {0} \uB9C9\uD798, {1} \uB4E4\uC5B4\uAC10)"
   reflectPart: ", \uBC18\uC0AC {0}"
+--- !u!1 &1865886421 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1135400011}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1865886425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865886421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ending.retry
 --- !u!1001 &1868742308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34219,6 +35092,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1870058693}
   m_CullTransparentMesh: 1
+--- !u!1 &1875616109 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 764430850}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1875616113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875616109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: ui.common.modeSelect
 --- !u!1 &1882182489
 GameObject:
   m_ObjectHideFlags: 0
@@ -34474,7 +35365,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1043581620}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1883624144 stripped
 RectTransform:
@@ -35056,6 +35950,7 @@ GameObject:
   - component: {fileID: 1914287365}
   - component: {fileID: 1914287367}
   - component: {fileID: 1914287366}
+  - component: {fileID: 1914287368}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -35124,6 +36019,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1914287364}
   m_CullTransparentMesh: 1
+--- !u!114 &1914287368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914287364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.placeholder.title
+--- !u!1 &1915539378 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1299132849}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1915539382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915539378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.temp.lose
 --- !u!1001 &1918230036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35243,7 +36169,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1440248270}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &1918230037 stripped
 RectTransform:
@@ -36028,6 +36957,7 @@ GameObject:
   - component: {fileID: 1951685379}
   - component: {fileID: 1951685378}
   - component: {fileID: 1951685377}
+  - component: {fileID: 1951685380}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -36152,6 +37082,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1951685375}
   m_CullTransparentMesh: 1
+--- !u!114 &1951685380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951685375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: log.panel.header
 --- !u!1 &1960712300
 GameObject:
   m_ObjectHideFlags: 0
@@ -36589,6 +37532,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1982200526}
   m_CullTransparentMesh: 1
+--- !u!1 &1985235150 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 1177478815}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1985235154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985235150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.tab.deck
 --- !u!1001 &1986538976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36712,7 +37673,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 423484034}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!114 &1986538977 stripped
 MonoBehaviour:
@@ -38048,6 +39012,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!1 &2078953679 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 41988882}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2078953683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078953679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: duel.temp.win
 --- !u!1 &2088559258
 GameObject:
   m_ObjectHideFlags: 0
@@ -38311,6 +39293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a88aa817fcea71468ef9df1f83199f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dramon.ShopBuyListUI
+  locKey: 
   purchaser: {fileID: 1346624112}
   wallet: {fileID: 278881608}
   catalog: {fileID: 11400000, guid: 21ea6246d68ac13489d1654a992ed324, type: 2}
@@ -38611,6 +39594,7 @@ GameObject:
   - component: {fileID: 2110086424}
   - component: {fileID: 2110086426}
   - component: {fileID: 2110086425}
+  - component: {fileID: 2110086427}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -38679,6 +39663,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110086423}
   m_CullTransparentMesh: 1
+--- !u!114 &2110086427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110086423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: gameover.title
 --- !u!1001 &2111152046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38848,6 +39845,7 @@ GameObject:
   - component: {fileID: 2123983875}
   - component: {fileID: 2123983874}
   - component: {fileID: 2123983873}
+  - component: {fileID: 2123983876}
   m_Layer: 5
   m_Name: EmptyLabel
   m_TagString: Untagged
@@ -38916,6 +39914,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 6}
   m_SizeDelta: {x: 176, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2123983876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2123983872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: loot.empty
 --- !u!1 &2129632384
 GameObject:
   m_ObjectHideFlags: 0

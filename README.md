@@ -102,6 +102,7 @@ Dramon은 게임 개발 동아리 **Yggdrasil**의 **랜덤 키워드 게임** �
 | 메인으로 | 모드 선택 화면으로 (저장된 기록은 그대로) |
 | 게임 종료 | 게임 끄기 (에디터에서는 플레이 모드 종료) |
 | 소리 (전체 · 음악 · 효과음) | 슬라이더로 크기 조절 (다음 실행에도 유지) |
+| Language / 언어 | [한국어] [English] 중 고르기 (누르는 즉시 바뀌고 다음 실행에도 유지) |
 
 - 세 버튼은 누르면 확인 창이 뜹니다. 확인 창에서 ESC는 [아니오]와 같습니다.
 - 메뉴가 떠 있는 동안 배경음악은 작아지고 게임 효과음은 멈춥니다 (UI 소리는 그대로).
@@ -230,6 +231,7 @@ Assets/
 │  ├─ Audio/          # 소리 파일 (출처·제작 방법: Audio/CREDITS.md)
 │  │  ├─ BGM/         # 배경음악 6곡 · 징글 3개 · 밤 숲 환경음 (ogg 스테레오, Streaming)
 │  │  └─ SFX/         # 효과음 79개 (wav 모노) Forest · Encounter · Dragon · Battle · Boss · Shop · UI
+│  ├─ Localization/   # 번역 표 Dramon_Strings.csv (key·ko·en·note), 용어집·고유명사 대조표 Glossary.md
 │  ├─ Scenes/         # Forest.unity (메인 Scene)
 │  ├─ Prefabs/
 │  │  ├─ Board/       # ForestTile (Ground / Number / Lemon 레이어)
@@ -239,7 +241,8 @@ Assets/
 │  │  ├─ Dragons/     # DragonSpecies 10종, ForestDragonSpawnList, Nests/NestSprites 10종
 │  │  ├─ Materials/   # 재료 MaterialData 30개 (Mat01_Ember_Common …)
 │  │  ├─ Shop/        # ShopCatalog, Upgrades/ 강화 4종, Items/ 아이템 3종
-│  │  └─ Audio/       # DramonMixer (믹서), SoundLibrary (소리 목록), PhaseMusicMap (단계별 음악)
+│  │  ├─ Audio/       # DramonMixer (믹서), SoundLibrary (소리 목록), PhaseMusicMap (단계별 음악)
+│  │  └─ Localization/ # LanguageSettings (번역 표 연결·첫 실행 언어·저장 키)
 │  ├─ Scripts/
 │  │  ├─ Board/       # 숲 보드 규칙, 칸 표시, 둥지 배치, 프레임 애니메이션
 │  │  ├─ Game/        # 게임 단계 관리 (GamePhaseController)
@@ -252,6 +255,7 @@ Assets/
 │  │  ├─ Shop/        # 상점 데이터(강화·아이템·목록), 판매·강화·구매 처리
 │  │  ├─ Pause/       # ESC 일시정지: 입력, 일시정지 켜기·끄기, 게임 종료
 │  │  ├─ Audio/       # 소리 재생(효과음·음악·환경음), 볼륨 저장, 게임 이벤트 → 소리 연결(Hooks)
+│  │  ├─ Localization/ # 다국어: 번역 표 읽기, 언어 저장·변경, 고정 문구 번역, 언어 선택 버튼
 │  │  ├─ UI/          # HUD, 커서, 완료·게임 오버·결투 화면, 체력 표시 (UI/Shop = 상점 창)
 │  │  ├─ Exploration/ # (예전 도구 전환 방식, 꺼 둠)
 │  │  └─ Tools/       # (예전 도구 전환 방식, 꺼 둠)
@@ -279,6 +283,7 @@ Forest
 │  ├─ SwordHunt               SealedNestHoverDetector, DragonEncounterTrigger,
 │  │                          DuelSession (드래곤 선택·결투 시작/종료, DragonHealth), LootRoller (재료 드랍)
 │  ├─ Pause                   PauseInput (ESC 입력), PauseState (일시정지 켜기·끄기), GameExitAction (게임 종료)
+│  ├─ Language                LanguageManager (지금 언어·언어 바꾸기·PlayerPrefs 저장, 첫 실행은 English)
 │  ├─ Sound                   VolumeSettings (볼륨 저장), PhaseMusicHooks (단계별 음악·환경음), PauseSoundHooks
 │  │  ├─ SfxPlayer            효과음 재생 (GameVoice_0~7 · UiVoice_0~3)
 │  │  ├─ BgmPlayer            배경음악 (MusicA·MusicB 교차 페이드) · 징글
@@ -298,8 +303,9 @@ Forest
    │  ├─ ShopWindow           상점 창 (ShopWindowUI · ShopConfirmDialog)
    │  │  └─ Panel (평소 꺼짐) Dim · Window(Title · Money · CloseButton · Tabs · Pages/SellPage·UpgradePage·BuyPage · Toast) · ConfirmDialog
    │  ├─ EncounterOverlay     화면 번쩍임 · 화면 전환
+   │  ├─ ModeSelect/Panel/LanguageSelector   모드 선택 화면 오른쪽 위 언어 선택 (LanguageSelector Prefab)
    │  └─ PauseMenu            일시정지 메뉴 (HUD Canvas 맨 앞, 평소 꺼짐)
-   │     └─ Panel             어두운 배경 · Window(제목 · 다시하기 · 메인으로 · 게임 종료 · Volume 슬라이더 3개) · ConfirmDialog
+   │     └─ Panel             어두운 배경 · Window(제목 · 다시하기 · 메인으로 · 게임 종료 · LanguageSelector · Volume 슬라이더 3개) · ConfirmDialog
    ├─ Cursor Canvas
    │  └─ PhaseCursor          단계별 커서 (레몬 / 검)
    └─ EventSystem
@@ -368,6 +374,7 @@ Forest
 | Shop | `CardUpgrader` / `UpgradeCostRules` / `UpgradeScalePicker` | 카드 강화 (비늘 + 골드, 단계 제한 없음) / 강화 비용 규칙 (비늘 수·고르는 순서·골드 단계당 증가) / 낼 비늘 고르기·빼기, 보유 비늘 합계 |
 | Battle | `CardUpgradeState` / `CardLevelGrowth` | 카드 종류별 강화 단계 / +2부터 단계당 증가량 한 줄 |
 | Battle | `CardStatCalculator` / `CardText` | 카드 최종 수치 (강화 단계 → 능력 강화 → 공포·젖음)·이름 "+N" / 설명 숫자 채우기·색 |
+| Battle | `AttackDamageMath` | 공격 피해 계산 한 곳 ((카드 피해 + 강화 + 산미 보너스) → 공포 → + 산미, 레몬 폭발은 산미 × 배수 + 추가 피해만). 실제 피해·손패 설명·검증 계산표가 같이 씀 |
 | Battle | `BattleLog` / `BattleStatusLogger` | 결투 기록 쌓기 (턴 구분·카드·피해 계산·방어·회복·반사·뽑기·승패) / 상태 효과 걸림·줄어듦·풀림 기록 |
 | UI/Battle | `BattleLogPanel` | 로그 창 (평소 최근 3줄, 클릭·L키로 전체 펼치기·스크롤) |
 | Battle | `StatusDefinition` / `DragonIntentTexts` | 상태 아이콘 설명 문구 / 드래곤 예고 설명 문구 |
@@ -376,7 +383,14 @@ Forest
 | Duel | `BreathEffectView` | 숨결 이펙트: 드래곤 입 → 검사 쪽, 닿는 프레임에 검사 반응·피해 |
 | Marking | `MarkingMistakeRules` / `NestAmbushHandler` / `WrongLemonPenalty` | 레몬 표시 실수 규칙 / 둥지를 열면 기습 결투 / 빈칸 레몬 벌칙 (골드·보상 감소) |
 | UI | `MarkingPenaltyToastUI` / `RewardPenaltyLabelUI` / `AmbushNoteUI` | 빈칸 알림 / HUD "보상 −N%" / 전리품 창 "기습당해 골드 −N" |
+| UI | `HideInWebBuild` | 웹(WebGL) 빌드에서 붙은 오브젝트를 끔 (ESC 메뉴 [게임 종료] — 브라우저 게임은 스스로 꺼질 수 없음) |
 | UI | `BossGlowOutline` | 보스 드래곤 모양을 따라 빛나는 테두리 (`Shaders/UISilhouette`) |
+| Localization | `GameLanguage` / `LanguageSettings` | 언어 종류(Korean·English) / 번역 표 CSV 연결·첫 실행 언어·PlayerPrefs 키 (`Settings/Localization`) |
+| Localization | `LocalizationTable` / `Loc` | CSV를 읽어 키 → 한국어·English 사전 / 다른 스크립트가 글자를 가져오는 곳 (`Loc.GetOr`·`Loc.FormatOr`, 키가 없으면 한국어 원문) |
+| Localization | `LanguageManager` | 지금 언어·언어 바꾸기·저장 (`Managers/Language`), 바꾸면 "언어 바뀜" 알림 |
+| Localization | `LocalizedText` | 고정 문구 Text에 붙여 키의 글자로 바꾸기 (스크립트가 글자를 넣는 Text에는 안 붙임) |
+| Localization | `LanguageSelectorUI` | [한국어] [English] 버튼과 지금 언어 강조 (`Prefabs/UI/LanguageSelector`) |
+| Localization | `ILocalizedSource` / `LocKeyProviderAttribute` | 컴포넌트·데이터가 쓰는 키와 한국어 원문 알려 주기 (빠진 번역 검사용) |
 
 ## 에디터에서 수정하기
 
@@ -427,6 +441,9 @@ Forest
 - **새 소리 넣기**: `Assets/Dramon/Audio` 아래에 키 이름으로 파일을 넣고 `Dramon/사운드 - 폴더에서 소리 자동 연결` (이미 연결된 칸은 덮어쓰지 않음)
 - **소리 다시 만들기**: `Tools/AudioGen/sfx_recipes.py` (효과음) · `bgm_songs.py` (배경음악·환경음) — 원본은 `_AudioRaw/src`
 
+- **번역 (영어 글자)**: `Assets/Dramon/Localization/Dramon_Strings.csv`의 `en` 칸 (아래 "번역 고치는 법") / **첫 실행 언어·저장 키**: `Settings/Localization/LanguageSettings`
+- **번역 키 앞부분**: 데이터 에셋·UI 컴포넌트의 [번역] Loc Key (비워 두면 에셋 이름 · 기본 키). Inspector의 한국어 문구 칸은 원문이고, 화면에는 번역 표 글자가 나와요
+
 Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트가 덮어쓰지 않습니다.
 
 ### 에디터 메뉴 (`Dramon`)
@@ -464,13 +481,41 @@ Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트�
 | `기능 설치 - v5.1 1단계 (드래곤 슬레이어)` | 드래곤 슬레이어 코스트 3 고정·+1부터 피해 증가, 이 카드만 "에너지 N 필요" 설명 창 끔 |
 | `기능 설치 - v5.1 2단계 (동전 카드 그림)` | 손패 CardView·상점 카드 줄 Prefab에 그림 배경·틀 덮개 추가 (그림 뒤가 비치지 않게) |
 | `기능 설치 - v5.1 3단계 (에너지 강화 비용)` | 에너지 강화 희귀 재료 2·4·6 → 1·2·3 |
+| `기능 설치 - 다국어 1단계 (기반·언어 선택·고정 문구)` | LanguageSettings·번역 표 연결, Managers/Language, 언어 선택 Prefab을 모드 선택 화면·ESC 메뉴에 배치, 고정 문구 Text에 LocalizedText (이미 있으면 그대로) |
+| `Localization/빠진 번역 검사` | en 빈칸 · 쓰는데 CSV에 없는 키 · CSV에만 있는 키 (+ 한국어 원문과 다른 ko · 겹치는 키 · 자리 표시 차이)를 Console·`Logs/Dramon_LocalizationCheck.txt`에 |
+| `Localization/글자 넘침 검사` | Play가 아닐 때: 고정 문구(한국어·English)와 카드 16종 이름·설명이 칸에 들어가는지. Play 중: 지금 화면의 모든 글자. Console·`Logs/Dramon_OverflowCheck.txt` |
+| `Localization/저장된 언어 초기화` | 저장된 언어를 지워 다음 실행을 처음 실행처럼 (English) |
+| `검증/산미 피해 계산표` | 카드 데이터를 실제 결투와 같은 계산으로 돌려 기대값과 비교 (산미 0·3·5·공포, 강화 단계, 공격력 강화) → Console·`Logs/Dramon_SourDamageTable.txt` |
 | `사운드 - 폴더에서 소리 자동 연결` | `Assets/Dramon/Audio`의 파일을 이름으로 빈 소리 칸에 연결 (소리 목록 · 드래곤 울음·숨결 · 상점 안내 효과음) |
 | `사운드 - 빈 소리 목록` | 아직 비어 있는 소리 칸을 Console에 출력 |
 | `사운드 - 재생할 때마다 Console에 적기` | 켜면 소리가 날 때마다 한 줄씩 기록. 플레이를 멈추면 들린 소리 수·안 들린 목록 정리 (`Logs/Dramon_SoundPlayCheck.txt`) |
+| `빌드 - itch.io 웹 WebGL (Builds 폴더)` | `Builds/WebGL`에 웹 빌드 + `Builds/Dramon_<버전>_WebGL.zip` (index.html이 맨 위). itch.io용 Gzip + Decompression Fallback, 웹 화면 기본값이면 1280×720, [게임 종료] 버튼에 HideInWebBuild. 끝나면 원래 플랫폼으로 되돌림 |
 | `빌드 - 베타 Windows 64bit (Builds 폴더)` | Build Profiles에서 켜진 Scene으로 `Builds/Beta/Dramon.exe` 빌드 (버전은 Player Settings) |
 | `포켓몬 구도 적용 (현재 Scene)` | DuelLayoutSettings 값을 PlayerSide·플레이어 체력 창에 써 넣기 (누를 때만) |
 | `기능 설치 - 상점 (현재 Scene)` | 강화 4종·아이템 3종·상점 목록 데이터, 목록 줄 Prefab 3개, 강화·아이템 보관과 판매·구매 처리, 상점 창 추가, 상점 버튼 연결 |
 | `Minesweeper/Build Minesweeper Scene` | 초기 지뢰찾기 프로토타입 Scene 구성 |
+
+## 다국어 (한국어 / English)
+
+- 언어는 **모드 선택 화면 오른쪽 위**와 **ESC 메뉴**에서 고릅니다. 누르는 즉시 열려 있는 화면 글자가 바뀌고, 게임 진행(보드·결투·골드·덱)은 그대로입니다.
+- 처음 실행하면 항상 English. 고른 언어는 PlayerPrefs(`Dramon.Language`)에 저장돼 다음 실행에도 유지됩니다.
+- 모든 글자는 번역 표 하나(`Assets/Dramon/Localization/Dramon_Strings.csv`, 열: `key` · `ko` · `en` · `note`)에서 옵니다. Unity 공식 Localization 패키지는 쓰지 않습니다.
+  - `ko`는 원래 게임의 한국어 그대로, `note`는 쓰이는 곳
+  - `{0}` `{1}`은 숫자·이름이 들어갈 자리, `{?1}` `{0b}` 같은 카드 설명 토큰은 `ko`와 `en`에 똑같이 둬야 합니다
+  - `.one` / `.other`로 끝나는 키는 영어 단수·복수 (예: "Drew 1 card" / "Drew 5 cards")
+- 용어집과 카드·드래곤·행동·재료·상태 효과·상점·모드 이름 대조표: `Assets/Dramon/Localization/Glossary.md`
+- 이미 화면에 찍힌 전투 로그 줄과 위쪽 한 줄 알림은 처음 쓴 언어로 남고, 새로 나오는 줄부터 바뀐 언어로 나옵니다.
+
+### 번역 고치는 법
+
+1. `Assets/Dramon/Localization/Dramon_Strings.csv`를 엑셀로 엽니다.
+2. 고칠 줄을 `key`나 한국어(`ko`)로 찾아 **`en` 열**만 고칩니다. (`key` · `ko`는 바꾸지 않기, `{0}` 같은 자리는 그대로 두기)
+3. **CSV UTF-8 (쉼표로 분리)** 형식으로 저장합니다. (일반 "CSV"로 저장하면 한글이 깨집니다)
+4. Unity로 돌아와 플레이합니다. Play 중에 저장해도 바로 바뀝니다.
+5. 확인: `Dramon/Localization/빠진 번역 검사` (빈칸·자리 표시 차이) · `Dramon/Localization/글자 넘침 검사` (칸을 넘치는 글자, Play 중에는 지금 화면)
+
+- 글자가 칸을 넘치면 먼저 영어를 짧게 고치고, 그래도 넘치면 그 Text만 Best Fit(최소 글자 크기 10)을 켭니다.
+- 처음 실행 상태로 테스트하려면 `Dramon/Localization/저장된 언어 초기화`.
 
 ## 작업 기록
 
@@ -493,6 +538,25 @@ Scene에 배치한 오브젝트와 Inspector 설정은 실행 중 스크립트�
 - **v5.1 3단계: 에너지 강화 비용** — 희귀 재료 2 · 4 · 6 → 1 · 2 · 3 (+ 증표 1씩). 시작 개수·단계마다 늘어나는 수는 `Upgrade_MaxEnergy` Inspector
 - **플레이 확인**: 에너지 강화 3단계(희귀 1·2·3, 증표 1씩 빠짐, 6에서 "최대 단계"), 드래곤 슬레이어 +2까지 코스트 3·피해 20·21·22, 동전 카드가 손패·카드 구매·카드 강화·덱 탭에서 비치지 않음
 - **베타 빌드 0.9.4-beta (Windows 64bit)**: v5.1 1~3단계 포함, `Builds/Dramon_0.9.4-beta_Win64.zip` (git 제외)
+- **다국어 (한국어 / English)** — 화면에 나오는 모든 글자를 두 언어로. 번역 표 CSV 1개(`Localization/Dramon_Strings.csv`, 키 445개), 공식 Localization 패키지는 안 씀
+  - 1단계 기반: `Scripts/Localization`(번역 표 읽기·`Loc`·`LanguageManager`·`LocalizedText`·`LanguageSelectorUI`), `Managers/Language`, 언어 선택 Prefab을 모드 선택 화면 오른쪽 위·ESC 메뉴(게임 종료 아래)에 배치, 고정 문구 Text에 LocalizedText. 첫 실행 English, 고른 언어 PlayerPrefs 저장, 누르는 즉시 열린 화면 갱신
+  - 2단계 데이터: 카드·드래곤·드래곤 행동·재료·상태 효과·의도 설명·상점·모드·보스 데이터에 `locKey` 칸 (비우면 에셋 이름으로 키, 기존 에셋 파일·한국어 칸은 그대로). 손패·설명 창·의도·보스 이름 띠가 언어를 바꾸면 바로 바뀜
+  - 3단계 실행 중 문장: 전투 로그·전리품·기습 안내·등장 연출·상점 5개 탭·확인 창·스테이지 클리어·엔딩·게임 오버·판 기록·레몬 표시 결과·빈칸 알림을 문장 단위 키로 (`{0}` 자리, 한국어 조사는 한국어일 때만, 영어 단수·복수 `.one`/`.other`)
+  - 4단계 점검: 한국어·English 각각 모드 선택 → 레몬 표시 → 검 사냥 → 결투(손패·설명 창·의도·로그·산미 표시) → 전리품 → 상점 → 스테이지 클리어 → 보스전(이름 띠·분노) → 엔딩 · 게임 오버 · 무한 모드 확인, 결투·상점·결과 창이 떠 있는 중에 언어 바꾸기 확인. 빠진 번역 검사 0건, Console 에러 0건
+  - 영어가 칸을 넘친 곳은 영어를 줄여서 해결 (판매 탭 희귀도 Com./Unc., 부족 안내 "Need …", HUD 증표 숫자만, 빈칸 알림·무한 모드 기록 문장 줄임). Best Fit 추가·패널 크기 변경 없음 (ESC 메뉴 창만 언어 줄 자리만큼 높이 250 → 282)
+  - 새 메뉴: `Dramon/Localization/빠진 번역 검사` · `글자 넘침 검사` · `저장된 언어 초기화`. 용어집·고유명사 대조표 `Localization/Glossary.md`
+- **산미 · 추가 피해 고침**
+  - 레몬 폭발에 산미가 두 번 들어가던 것 고침: "산미 × 배수 (+ 추가 피해)"에 때릴 때마다 붙는 +산미까지 더해져 산미 5 → 10이 아니라 15였음. 이제 산미 × 배수 (+ 추가 피해)만 (공격력 강화·공포는 그대로 적용). `CardEffectResolver` [피해 규칙]에 "산미 비례 피해에도 +산미 더하기" 칸 (기본 끔)
+  - 드래곤 슬레이어 +10이 보이게: 기록 "20 + 보너스 10 + 산미 3 = 33 피해", 떠오르는 숫자 "-33" 옆 "+10 +3" (공포가 있으면 실제로 늘어난 만큼 "+7")
+  - 피해 계산을 `AttackDamageMath` 한 곳으로 모음 → 실제 피해·손패 설명·떠오르는 숫자·기록이 같은 값. 산미는 카드를 내기 시작할 때 값 (이번 카드가 준 산미는 이번 카드 피해에 안 들어감, 지금 카드들은 원래도 그랬음)
+  - 기록: 레몬 폭발 "산미 3 × 2 = 6 피해", 공포가 있으면 "20 + 보너스 10 = 30 → 공포 22 + 산미 3 = 25 피해". 방어에 다 막힌 공격에는 "+3" 보조 숫자를 붙이지 않음
+  - 검증 메뉴 `Dramon/검증/산미 피해 계산표`: 26개 경우 모두 일치. 플레이 확인: 드래곤 슬레이어 33(공포·방어 10 → 27, 17 들어감), 검 베기 9, 레몬 던지기 7, 레몬 폭발 10(공포 7), 연속 베기 공포 7 × 2, 산미 감소·상큼한 기운 그대로. 한국어·English 기록, Console 에러 0건
+  - 번역 키 5개 추가 (`log.card.sourScaled` · `scaledBonusPart` · `upgradePart` · `slayerPart` · `subtotalPart`), 카드 수치·에셋은 그대로
+- **웹 빌드 0.9.4-beta (WebGL, itch.io용)**: `Builds/Dramon_0.9.4-beta_WebGL.zip` (79.5 MB, git 제외). 다국어·산미 고침 포함
+  - itch.io가 압축 헤더를 안 보내서 Gzip + Decompression Fallback, 웹 화면 기본 크기 1280×720, 템플릿 Default(전체 화면 버튼·로딩 막대)
+  - 웹에서는 게임을 끌 수 없어 ESC 메뉴 [게임 종료]를 웹 빌드에서만 숨김 (`HideInWebBuild`, Windows 빌드·에디터는 그대로)
+  - 메뉴 `Dramon/빌드 - itch.io 웹 WebGL (Builds 폴더)` 추가 (빌드 뒤 원래 플랫폼으로 되돌림)
+- **베타 빌드 0.9.5-beta (Windows 64bit)**: 다국어(한국어 / English)·산미 피해 고침·웹 빌드 설정 포함, `Builds/Dramon_0.9.5-beta_Win64.zip` (98 MB, git 제외)
 
 ### 2026-11-30
 - **v4 1차: 전투 로그 · 산미 피해 표시 · 연막 구르기 카드 · 아이콘 설명 · 화면 겹침 정리**

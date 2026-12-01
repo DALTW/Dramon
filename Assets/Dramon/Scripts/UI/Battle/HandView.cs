@@ -74,6 +74,7 @@ namespace Dramon
             if (playerStatus != null) playerStatus.Changed += RefreshTexts;
             if (cardUpgrades != null) cardUpgrades.Changed += RefreshTexts;
             if (dragonStatus != null) dragonStatus.Changed += RefreshTexts;
+            Loc.Changed += RefreshTexts; // 언어를 바꾸면 손패 카드 이름·설명을 다시 써요
             Rebuild();
         }
 
@@ -84,6 +85,7 @@ namespace Dramon
             if (playerStatus != null) playerStatus.Changed -= RefreshTexts;
             if (cardUpgrades != null) cardUpgrades.Changed -= RefreshTexts;
             if (dragonStatus != null) dragonStatus.Changed -= RefreshTexts;
+            Loc.Changed -= RefreshTexts;
             hovered = null;
             dragging = null;
         }

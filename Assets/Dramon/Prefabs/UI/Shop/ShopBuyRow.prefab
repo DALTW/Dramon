@@ -518,6 +518,8 @@ MonoBehaviour:
   stockLabel: {fileID: 8448009039823087480}
   reasonLabel: {fileID: 9146755402662244322}
   buyButton: {fileID: 6623497735313735971}
+  enabledButtonColor: {r: 1, g: 1, b: 1, a: 1}
+  disabledButtonColor: {r: 0.55, g: 0.52, b: 0.48, a: 1}
 --- !u!1 &7391839670316761431
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,13 +777,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6079740226223862438}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &3820806869269371947 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4509624517568434506, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
   m_PrefabInstance: {fileID: 834111518414163297}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6431018185280826396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 834111518414163297}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6079740226223862438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6431018185280826396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.items.row.buy
 --- !u!114 &6623497735313735971 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5798446201436736578, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}

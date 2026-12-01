@@ -8,8 +8,12 @@ namespace Dramon
     /// 카드 강화 탭: 지금 덱에 있는 카드 종류마다 줄을 만들고 [강화]를 처리한다 (카드 종류 단위, 카드의 최대 강화 단계까지).
     /// 줄에는 현재 단계(이름 "+N"), 다음 단계에서 바뀌는 숫자(초록색), 필요한 비늘·골드(모자라면 빨간색), 사용될 비늘 미리보기.
     /// </summary>
-    public class ShopCardUpgradeListUI : MonoBehaviour
+    public class ShopCardUpgradeListUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 shop.cardUpgrade. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] CardUpgrader upgrader;
         [SerializeField] CardStatCalculator calculator;
@@ -63,6 +67,7 @@ namespace Dramon
 
         void OnEnable()
         {
+            Loc.Changed += Rebuild; // 언어를 바꾸면 목록 글자를 다시 써요
             if (upgrader != null && upgrader.Wallet != null) upgrader.Wallet.MoneyChanged += HandleMoney;
             if (upgrader != null && upgrader.Deck != null) upgrader.Deck.Changed += Rebuild;
             if (upgrader != null && upgrader.State != null) upgrader.State.Changed += Rebuild;
@@ -72,6 +77,7 @@ namespace Dramon
 
         void OnDisable()
         {
+            Loc.Changed -= Rebuild;
             if (upgrader != null && upgrader.Wallet != null) upgrader.Wallet.MoneyChanged -= HandleMoney;
             if (upgrader != null && upgrader.Deck != null) upgrader.Deck.Changed -= Rebuild;
             if (upgrader != null && upgrader.State != null) upgrader.State.Changed -= Rebuild;
@@ -88,20 +94,20 @@ namespace Dramon
             if (upgrader.TryUpgrade(card))
             {
                 if (toast != null)
-                    toast.Show(string.Format(levelUpFormat, NameAt(card, upgrader.LevelOf(card)), card.DisplayName, gold, scales), ShopFeedbackKind.Upgrade);
+                    toast.Show(F("levelUp", levelUpFormat, NameAt(card, upgrader.LevelOf(card)), card.LocalizedName, gold, scales), ShopFeedbackKind.Upgrade);
             }
             else if (toast != null) toast.Show(Reason(upgrader.Check(card)), ShopFeedbackKind.Fail);
         }
 
         string Reason(CardUpgrader.Block b) =>
-            b == CardUpgrader.Block.NotEnoughMoney ? notEnoughMoneyText
-            : b == CardUpgrader.Block.NotEnoughScales ? notEnoughScalesText
-            : b == CardUpgrader.Block.NotEnoughBoth ? notEnoughBothText
-            : b == CardUpgrader.Block.NotUpgradable ? notUpgradableText
-            : b == CardUpgrader.Block.MaxLevel ? maxLevelText : "";
+            b == CardUpgrader.Block.NotEnoughMoney ? L("notEnoughMoney", notEnoughMoneyText)
+            : b == CardUpgrader.Block.NotEnoughScales ? L("notEnoughScales", notEnoughScalesText)
+            : b == CardUpgrader.Block.NotEnoughBoth ? L("notEnoughBoth", notEnoughBothText)
+            : b == CardUpgrader.Block.NotUpgradable ? L("notUpgradable", notUpgradableText)
+            : b == CardUpgrader.Block.MaxLevel ? L("maxLevel", maxLevelText) : "";
 
         string NameAt(CardData card, int level) =>
-            calculator != null ? calculator.NameAt(card, level) : level > 0 ? $"{card.DisplayName} +{level}" : card.DisplayName;
+            calculator != null ? calculator.NameAt(card, level) : level > 0 ? $"{card.LocalizedName} +{level}" : card.LocalizedName;
 
         void Rebuild()
         {
@@ -127,12 +133,12 @@ namespace Dramon
                 if (!maxed && !previews.TryGetValue(scaleCost, out preview)) previews[scaleCost] = preview = Preview(scaleCost);
                 var block = upgrader.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
-                string cost = c0 != c1 ? string.Format(costChangeFormat, row.CostNumber(c0, card.Cost), row.CostNumber(c1, card.Cost))
-                    : string.Format(costFormat, row.CostNumber(c0, card.Cost));
+                string cost = c0 != c1 ? F("costChange", costChangeFormat, row.CostNumber(c0, card.Cost), row.CostNumber(c1, card.Cost))
+                    : F("cost", costFormat, row.CostNumber(c0, card.Cost));
                 row.Setup(card, NameAt(card, level), cost, next,
-                    string.Format(countFormat, upgrader.Deck.CountOf(card)),
+                    F("count", countFormat, upgrader.Deck.CountOf(card)),
                     maxed ? maxCostText : Costs(scaleCost, ownedScales, gold, money), Reason(block),
-                    buttonText, block == CardUpgrader.Block.None, Upgrade);
+                    L("button", buttonText), block == CardUpgrader.Block.None, Upgrade);
                 row.SetPreview(preview);
                 rows.Add(row);
             }
@@ -146,16 +152,16 @@ namespace Dramon
             var sb = new StringBuilder();
             if (scaleCost > 0)
             {
-                string s = string.Format(scaleCostFormat, scaleCost, ownedScales);
+                string s = F("scaleCost", scaleCostFormat, scaleCost, ownedScales);
                 sb.Append(ownedScales < scaleCost ? $"<color={hex}>{s}</color>" : s).Append(costSeparator);
             }
-            string g = string.Format(goldCostFormat, gold);
+            string g = F("goldCost", goldCostFormat, gold);
             sb.Append(money < gold ? $"<color={hex}>{g}</color>" : g);
             return sb.ToString();
         }
 
         /// <summary>"사용될 비늘: 불꽃 비늘 ×2, 이끼 비늘 ×1" (비늘이 모자라거나 안 들면 빈칸)</summary>
-        string Preview(int scaleCost) => PreviewText(Picker, scaleCost, previewFormat, previewItemFormat, previewSeparator);
+        string Preview(int scaleCost) => PreviewText(Picker, scaleCost, L("preview", previewFormat), previewItemFormat, previewSeparator);
 
         /// <summary>사용될 비늘 미리보기 글 (능력 강화 탭도 같이 씀)</summary>
         public static string PreviewText(UpgradeScalePicker picker, int scaleCost, string format, string itemFormat, string separator)
@@ -164,8 +170,31 @@ namespace Dramon
             var used = picker.Pick(scaleCost);
             if (used == null || used.Count == 0) return "";
             var parts = new List<string>();
-            foreach (var u in used) parts.Add(string.Format(itemFormat, u.material.DisplayName, u.count));
+            foreach (var u in used) parts.Add(string.Format(itemFormat, u.material.LocalizedName, u.count));
             return string.Format(format, string.Join(separator, parts));
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "shop.cardUpgrade";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("costChange"), costChangeFormat));
+            into.Add(new LocEntry(K("cost"), costFormat));
+            into.Add(new LocEntry(K("count"), countFormat));
+            into.Add(new LocEntry(K("scaleCost"), scaleCostFormat));
+            into.Add(new LocEntry(K("goldCost"), goldCostFormat));
+            into.Add(new LocEntry(K("preview"), previewFormat));
+            into.Add(new LocEntry(K("button"), buttonText));
+            into.Add(new LocEntry(K("notEnoughMoney"), notEnoughMoneyText));
+            into.Add(new LocEntry(K("notEnoughScales"), notEnoughScalesText));
+            into.Add(new LocEntry(K("notEnoughBoth"), notEnoughBothText));
+            into.Add(new LocEntry(K("notUpgradable"), notUpgradableText));
+            into.Add(new LocEntry(K("maxLevel"), maxLevelText));
+            into.Add(new LocEntry(K("levelUp"), levelUpFormat));
         }
     }
 }

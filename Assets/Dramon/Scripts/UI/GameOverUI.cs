@@ -1,11 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Dramon
 {
     /// <summary>게임 오버 창: 이유 문구 표시. 다시 시작 버튼은 GamePhaseController.Restart에 연결.</summary>
-    public class GameOverUI : MonoBehaviour
+    public class GameOverUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 gameover. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("게임 오버를 알려주는 단계 관리자")]
         [SerializeField] GamePhaseController phaseController;
@@ -39,11 +44,24 @@ namespace Dramon
             if (show && reasonLabel != null)
                 reasonLabel.text = phaseController.LastGameOverReason switch
                 {
-                    GameOverReason.WrongLemon => wrongLemonText,
-                    GameOverReason.LostDuel => lostDuelText,
-                    _ => openedNestText,
+                    GameOverReason.WrongLemon => L("wrongLemon", wrongLemonText),
+                    GameOverReason.LostDuel => L("lostDuel", lostDuelText),
+                    _ => L("openedNest", openedNestText),
                 };
             if (panel != null) panel.SetActive(show);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "gameover";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("openedNest"), openedNestText));
+            into.Add(new LocEntry(K("wrongLemon"), wrongLemonText));
+            into.Add(new LocEntry(K("lostDuel"), lostDuelText));
         }
     }
 }

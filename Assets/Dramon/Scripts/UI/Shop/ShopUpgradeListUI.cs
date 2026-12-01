@@ -9,8 +9,12 @@ namespace Dramon
     /// 필요한 클리어 증표·재료·골드(모자라면 빨간색, 0이면 안 보임), 사용될 재료 미리보기.
     /// 모자라거나 최대 단계면 버튼을 끄고 이유를 보여 준다.
     /// </summary>
-    public class ShopUpgradeListUI : MonoBehaviour
+    public class ShopUpgradeListUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 shop.ability. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("강화 구매 처리")]
         [SerializeField] UpgradePurchaser purchaser;
@@ -122,6 +126,7 @@ namespace Dramon
 
         void OnEnable()
         {
+            Loc.Changed += Rebuild; // 언어를 바꾸면 목록 글자를 다시 써요
             if (wallet != null) wallet.MoneyChanged += HandleMoney;
             if (Upgrades != null) Upgrades.Changed += Rebuild;
             if (Inventory != null) Inventory.Changed += Rebuild;
@@ -131,6 +136,7 @@ namespace Dramon
 
         void OnDisable()
         {
+            Loc.Changed -= Rebuild;
             if (wallet != null) wallet.MoneyChanged -= HandleMoney;
             if (Upgrades != null) Upgrades.Changed -= Rebuild;
             if (Inventory != null) Inventory.Changed -= Rebuild;
@@ -143,7 +149,8 @@ namespace Dramon
         string MaterialName(MaterialRarity rarity)
         {
             int i = (int)rarity;
-            return materialNames != null && i < materialNames.Length ? materialNames[i] : rarity.ToString();
+            string original = materialNames != null && i < materialNames.Length ? materialNames[i] : rarity.ToString();
+            return L("material." + rarity, original);
         }
 
         void Buy(ShopUpgradeData upgrade)
@@ -156,10 +163,10 @@ namespace Dramon
             {
                 if (toast == null) return;
                 var spent = new List<string>();
-                if (tokenCost > 0) spent.Add(string.Format(spentFormat, tokenName, tokenCost));
+                if (tokenCost > 0) spent.Add(string.Format(spentFormat, L("tokenName", tokenName), tokenCost));
                 if (materials > 0) spent.Add(string.Format(spentFormat, MaterialName(upgrade.MaterialRarity), materials));
-                if (price > 0) spent.Add(string.Format(spentFormat, spentGoldName, price));
-                toast.Show(string.Format(upgradeDoneFormat, upgrade.DisplayName, Upgrades.GetLevel(upgrade), string.Join(", ", spent)),
+                if (price > 0) spent.Add(string.Format(spentFormat, L("spentGold", spentGoldName), price));
+                toast.Show(F("done", upgradeDoneFormat, upgrade.LocalizedName, Upgrades.GetLevel(upgrade), string.Join(", ", spent)),
                     ShopFeedbackKind.Upgrade);
             }
             else if (toast != null) toast.Show(Reason(upgrade, purchaser.Check(upgrade)), ShopFeedbackKind.Fail);
@@ -167,16 +174,17 @@ namespace Dramon
 
         string Reason(ShopUpgradeData upgrade, UpgradePurchaser.Block b)
         {
-            if (b == UpgradePurchaser.Block.MaxLevel) return maxLevelText;
+            if (b == UpgradePurchaser.Block.MaxLevel) return L("maxLevel", maxLevelText);
             if (b != UpgradePurchaser.Block.NotEnough) return "";
             var s = purchaser.ShortageOf(upgrade);
             var names = new List<string>();
-            if ((s & UpgradePurchaser.Shortage.Tokens) != 0) names.Add(tokenName);
+            if ((s & UpgradePurchaser.Shortage.Tokens) != 0) names.Add(L("tokenName", tokenName));
             if ((s & UpgradePurchaser.Shortage.Materials) != 0) names.Add(MaterialName(upgrade.MaterialRarity));
-            if ((s & UpgradePurchaser.Shortage.Gold) != 0) names.Add(goldName);
+            if ((s & UpgradePurchaser.Shortage.Gold) != 0) names.Add(L("goldName", goldName));
             if (names.Count == 0) return "";
-            string joined = string.Join(shortageSeparator, names);
-            return string.Format(shortageFormat, joined + SubjectParticle(joined));
+            string joined = string.Join(L("shortageSeparator", shortageSeparator), names);
+            // 한국어 주격 조사(이/가)는 한국어일 때만 붙여요
+            return F("shortage", shortageFormat, joined + (Loc.IsKorean ? SubjectParticle(joined) : ""));
         }
 
         /// <summary>한국어 주격 조사: 받침이 있으면 "이", 없으면 "가"</summary>
@@ -202,8 +210,8 @@ namespace Dramon
                 bool maxed = Upgrades.IsMaxed(upgrade);
                 var block = purchaser.Check(upgrade);
                 int materials = purchaser.MaterialCost(upgrade);
-                string levelText = upgrade.Unlimited ? string.Format(unlimitedLevelFormat, level)
-                    : string.Format(levelFormat, level, Upgrades.MaxLevelOf(upgrade));
+                string levelText = upgrade.Unlimited ? F("levelUnlimited", unlimitedLevelFormat, level)
+                    : F("level", levelFormat, level, Upgrades.MaxLevelOf(upgrade));
                 string price = maxed ? maxPriceText : Costs(upgrade, money);
 
                 var row = Instantiate(rowPrefab, listRoot);
@@ -214,7 +222,7 @@ namespace Dramon
                 {
                     int luck = Upgrades.GetBonus(UpgradeStat.Luck);
                     int next = luck + upgrade.BonusAt(level + 1) - upgrade.BonusAt(level);
-                    row.SetPreview(string.Format(luckNextFormat, LuckRow(next, luck)));
+                    row.SetPreview(F("luckNext", luckNextFormat, LuckRow(next, luck)));
                 }
                 rows.Add(row);
             }
@@ -227,23 +235,23 @@ namespace Dramon
             if (upgrade.Stat == UpgradeStat.MaxHealth && battleRules != null)
             {
                 int now = battleRules.StartHealth + Upgrades.GetBonus(UpgradeStat.MaxHealth);
-                return maxed ? string.Format(maxHealthEffectFormat, now)
-                    : string.Format(healthEffectFormat, now, $"<color={hex}>{now + change}</color>");
+                return maxed ? F("healthMax", maxHealthEffectFormat, now)
+                    : F("health", healthEffectFormat, now, $"<color={hex}>{now + change}</color>");
             }
             if (upgrade.Stat == UpgradeStat.MaxEnergy && battle != null)
             {
                 int now = battle.MaxEnergy;
-                return maxed ? string.Format(maxEnergyEffectFormat, now)
-                    : string.Format(energyEffectFormat, now, $"<color={hex}>{now + change}</color>");
+                return maxed ? F("energyMax", maxEnergyEffectFormat, now)
+                    : F("energy", energyEffectFormat, now, $"<color={hex}>{now + change}</color>");
             }
             if (upgrade.Stat == UpgradeStat.Luck && luckRules != null)
             {
                 string now = LuckRow(Upgrades.GetBonus(UpgradeStat.Luck), -1);
-                return string.Format(maxed ? luckMaxEffectFormat : luckEffectFormat, now);
+                return string.Format(maxed ? L("luckMax", luckMaxEffectFormat) : L("luck", luckEffectFormat), now);
             }
-            string statName = UpgradeStatNames.Get(upgrade.Stat);
-            return maxed ? string.Format(maxEffectFormat, statName, upgrade.BonusAt(level))
-                : string.Format(effectFormat, statName, upgrade.BonusAt(level), $"<color={hex}>{upgrade.BonusAt(level + 1)}</color>");
+            string statName = UpgradeStatNames.Localized(upgrade.Stat);
+            return maxed ? F("effectMax", maxEffectFormat, statName, upgrade.BonusAt(level))
+                : F("effect", effectFormat, statName, upgrade.BonusAt(level), $"<color={hex}>{upgrade.BonusAt(level + 1)}</color>");
         }
 
         /// <summary>
@@ -263,8 +271,8 @@ namespace Dramon
                 int maxBefore = max;
                 if (compareLuck >= 0) luckRules.TryGetDisplayRates(rarity, compareLuck, out chanceBefore, out _, out maxBefore);
                 string pct = Mark(Mathf.RoundToInt(chance * 100f), Mathf.RoundToInt(chanceBefore * 100f));
-                if (rarity == MaterialRarity.Common) parts.Add(string.Format(luckCommonFormat, pct, min, Mark(max, maxBefore)));
-                else parts.Add(string.Format(rarity == MaterialRarity.Uncommon ? luckUncommonFormat : luckRareFormat, pct));
+                if (rarity == MaterialRarity.Common) parts.Add(F("luckCommon", luckCommonFormat, pct, min, Mark(max, maxBefore)));
+                else parts.Add(string.Format(rarity == MaterialRarity.Uncommon ? L("luckUncommon", luckUncommonFormat) : L("luckRare", luckRareFormat), pct));
             }
             return string.Join(luckSeparator, parts);
         }
@@ -278,20 +286,20 @@ namespace Dramon
             if (tokenCost > 0)
             {
                 int owned = purchaser.OwnedTokens;
-                string t = string.Format(tokenCostFormat, tokenCost, owned);
+                string t = F("tokenCost", tokenCostFormat, tokenCost, owned);
                 parts.Add(owned < tokenCost ? $"<color={hex}>{t}</color>" : t);
             }
             int materials = purchaser.MaterialCost(upgrade);
             if (materials > 0)
             {
                 int owned = purchaser.OwnedMaterials(upgrade);
-                string m = string.Format(materialCostFormat, MaterialName(upgrade.MaterialRarity), materials, owned);
+                string m = F("materialCost", materialCostFormat, MaterialName(upgrade.MaterialRarity), materials, owned);
                 parts.Add(owned < materials ? $"<color={hex}>{m}</color>" : m);
             }
             int gold = purchaser.NextPrice(upgrade);
             if (gold > 0 || parts.Count == 0)
             {
-                string g = string.Format(goldCostFormat, gold);
+                string g = F("goldCost", goldCostFormat, gold);
                 parts.Add(money < gold ? $"<color={hex}>{g}</color>" : g);
             }
             return string.Join(costSeparator, parts);
@@ -306,10 +314,48 @@ namespace Dramon
             if (used == null || used.Count == 0) return "";
             var parts = new List<string>();
             int shown = previewMaxKinds > 0 ? Mathf.Min(previewMaxKinds, used.Count) : used.Count;
-            for (int i = 0; i < shown; i++) parts.Add(string.Format(previewItemFormat, used[i].material.DisplayName, used[i].count));
+            for (int i = 0; i < shown; i++) parts.Add(string.Format(previewItemFormat, used[i].material.LocalizedName, used[i].count));
             string list = string.Join(previewSeparator, parts);
-            if (shown < used.Count) list += string.Format(previewMoreFormat, used.Count - shown);
-            return string.Format(materialPreviewFormat, MaterialName(rarity), list);
+            if (shown < used.Count) list += F("previewMore", previewMoreFormat, used.Count - shown);
+            return F("preview", materialPreviewFormat, MaterialName(rarity), list);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "shop.ability";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("level"), levelFormat));
+            into.Add(new LocEntry(K("levelUnlimited"), unlimitedLevelFormat));
+            into.Add(new LocEntry(K("health"), healthEffectFormat));
+            into.Add(new LocEntry(K("healthMax"), maxHealthEffectFormat));
+            into.Add(new LocEntry(K("energy"), energyEffectFormat));
+            into.Add(new LocEntry(K("energyMax"), maxEnergyEffectFormat));
+            into.Add(new LocEntry(K("luck"), luckEffectFormat));
+            into.Add(new LocEntry(K("luckMax"), luckMaxEffectFormat));
+            into.Add(new LocEntry(K("luckNext"), luckNextFormat));
+            into.Add(new LocEntry(K("luckCommon"), luckCommonFormat));
+            into.Add(new LocEntry(K("luckUncommon"), luckUncommonFormat));
+            into.Add(new LocEntry(K("luckRare"), luckRareFormat));
+            into.Add(new LocEntry(K("tokenCost"), tokenCostFormat));
+            into.Add(new LocEntry(K("materialCost"), materialCostFormat));
+            into.Add(new LocEntry(K("goldCost"), goldCostFormat));
+            into.Add(new LocEntry(K("preview"), materialPreviewFormat));
+            into.Add(new LocEntry(K("previewMore"), previewMoreFormat));
+            into.Add(new LocEntry(K("shortage"), shortageFormat));
+            into.Add(new LocEntry(K("goldName"), goldName));
+            into.Add(new LocEntry(K("tokenName"), tokenName));
+            into.Add(new LocEntry(K("maxLevel"), maxLevelText));
+            into.Add(new LocEntry(K("done"), upgradeDoneFormat));
+            into.Add(new LocEntry(K("spentGold"), spentGoldName));
+            into.Add(new LocEntry(K("effect"), effectFormat));
+            into.Add(new LocEntry(K("shortageSeparator"), shortageSeparator));
+            for (int i = 0; materialNames != null && i < materialNames.Length && i < 3; i++)
+                into.Add(new LocEntry(K("material." + (MaterialRarity)i), materialNames[i]));
+            into.Add(new LocEntry(K("effectMax"), maxEffectFormat));
         }
     }
 }

@@ -26,24 +26,24 @@ namespace Dramon
             int perHit = executor != null ? executor.BaseDamageOf(action) : action.Value;
             int bonus = action.IsAttack && executor != null ? executor.PendingAttackBonus : 0;
             int hits = Mathf.Max(1, action.Hits);
-            string status = StatusNames.Korean(action.Status);
+            string status = StatusNames.Localized(action.Status);
             int ignore = Mathf.RoundToInt(Mathf.Clamp01(action.BlockIgnoreRatio) * 100f);
 
-            DragonIntentTexts.Entry entry;
+            string kind;
             switch (action.Type)
             {
-                case DragonActionType.MultiHit: entry = texts.multiHit; break;
+                case DragonActionType.MultiHit: kind = "multiHit"; break;
                 case DragonActionType.Breath:
-                    entry = action.Status != StatusType.None && action.StatusAmount > 0 ? texts.breath : texts.claw;
+                    kind = action.Status != StatusType.None && action.StatusAmount > 0 ? "breath" : "claw";
                     break;
-                case DragonActionType.Defend: entry = texts.defend; break;
-                case DragonActionType.Heal: entry = texts.heal; break;
-                case DragonActionType.Buff: entry = texts.buff; break;
-                default: entry = texts.claw; break;
+                case DragonActionType.Defend: kind = "defend"; break;
+                case DragonActionType.Heal: kind = "heal"; break;
+                case DragonActionType.Buff: kind = "buff"; break;
+                default: kind = "claw"; break;
             }
 
             string Fill(string s) => string.IsNullOrEmpty(s) ? "" : s
-                .Replace("{name}", action.DisplayName)
+                .Replace("{name}", action.LocalizedName)
                 .Replace("{damage}", (perHit + bonus).ToString())
                 .Replace("{perHit}", perHit.ToString())
                 .Replace("{hits}", hits.ToString())
@@ -53,14 +53,14 @@ namespace Dramon
                 .Replace("{ignore}", ignore.ToString())
                 .Replace("{value}", action.Value.ToString());
 
-            title = Fill(entry.title);
-            var sb = new StringBuilder(Fill(entry.body));
+            title = Fill(texts.Title(kind));
+            var sb = new StringBuilder(Fill(texts.Body(kind)));
             if (action.IsAttack)
             {
-                if (bonus > 0) AppendLine(sb, Fill(texts.bonusLine));
-                if (ignore > 0) AppendLine(sb, Fill(texts.ignoreLine));
-                if (bossFight != null && bossFight.IsFinisher(action)) AppendLine(sb, Fill(texts.finisherLine));
-                if (player != null && player.NegateCharges > 0) AppendLine(sb, Fill(texts.negateLine));
+                if (bonus > 0) AppendLine(sb, Fill(texts.BonusLine));
+                if (ignore > 0) AppendLine(sb, Fill(texts.IgnoreLine));
+                if (bossFight != null && bossFight.IsFinisher(action)) AppendLine(sb, Fill(texts.FinisherLine));
+                if (player != null && player.NegateCharges > 0) AppendLine(sb, Fill(texts.NegateLine));
             }
             body = sb.ToString();
             return true;

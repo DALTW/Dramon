@@ -5,7 +5,8 @@ namespace Dramon
 {
     /// <summary>
     /// 카드의 최종 수치: 카드 강화 → 능력 강화(검 단련·공격력·방패 보강) → 공포(공격 −25%, 내림) / 젖음(방어 −50%).
-    /// 산미 추가 피해와 드래곤 방어는 때리는 순간에 CardEffectResolver가 더하고 뺀다.
+    /// 공격 피해 계산은 AttackDamageMath 한 곳에서 해요 (실제 피해·손패 설명·검증 계산표가 같은 함수).
+    /// 드래곤 방어는 때리는 순간에 CardEffectResolver가 뺀다.
     /// </summary>
     public class CardStatCalculator : MonoBehaviour
     {
@@ -42,30 +43,39 @@ namespace Dramon
 
         /// <summary>level 단계일 때의 카드 이름</summary>
         public string NameAt(CardData card, int level) =>
-            card == null ? "" : level > 0 ? string.Format(levelNameFormat, card.DisplayName, level) : card.DisplayName;
+            card == null ? "" : level > 0 ? string.Format(levelNameFormat, card.LocalizedName, level) : card.LocalizedName;
 
         /// <summary>지금 공포가 걸려 있어 공격 피해가 줄어드는지</summary>
         public bool FearActive => playerStatus != null && playerStatus.Has(StatusType.Fear);
 
-        /// <summary>공격 피해 한 번: 카드 피해 + 강화까지 (공포·산미·드래곤 방어 전) — 기록에 계산 과정을 보여 줄 때 씀</summary>
-        public int AttackBeforeStatus(CardData card, int raw)
+        /// <summary>공포일 때 공격 피해 배율 (검증 계산표가 씀)</summary>
+        public float FearDamageMultiplier => fearDamageMultiplier;
+
+        /// <summary>능력 강화로 더해지는 공격 피해 (검 카드는 검 단련도, 모든 공격은 공격력 증가)</summary>
+        public int UpgradeAttackBonus(CardData card)
         {
-            int v = raw;
-            if (playerUpgrades != null)
-            {
-                if (card != null && card.HasTag(CardTag.Sword)) v += playerUpgrades.GetBonus(UpgradeStat.SwordAttack);
-                v += playerUpgrades.GetBonus(UpgradeStat.AttackPower);
-            }
+            if (playerUpgrades == null) return 0;
+            int v = playerUpgrades.GetBonus(UpgradeStat.AttackPower);
+            if (card != null && card.HasTag(CardTag.Sword)) v += playerUpgrades.GetBonus(UpgradeStat.SwordAttack);
             return v;
         }
 
+        /// <summary>지금 상황(공포·능력 강화)으로 만든 공격 계산 조건. sour = 드래곤 산미</summary>
+        public AttackDamageMath.Context AttackContext(CardData card, int sour, bool addSourToScaled = false) =>
+            new AttackDamageMath.Context
+            {
+                sour = Mathf.Max(0, sour),
+                fear = FearActive,
+                fearMultiplier = fearDamageMultiplier,
+                upgradeBonus = UpgradeAttackBonus(card),
+                addSourToScaled = addSourToScaled,
+            };
+
+        /// <summary>공격 피해 한 번: 카드 피해 + 강화까지 (공포·산미·드래곤 방어 전)</summary>
+        public int AttackBeforeStatus(CardData card, int raw) => raw + UpgradeAttackBonus(card);
+
         /// <summary>공격 피해 한 번의 최종 값 (산미·드래곤 방어 전)</summary>
-        public int AttackDamage(CardData card, int raw)
-        {
-            int v = AttackBeforeStatus(card, raw);
-            if (FearActive) v = Mathf.FloorToInt(v * fearDamageMultiplier);
-            return Mathf.Max(0, v);
-        }
+        public int AttackDamage(CardData card, int raw) => AttackDamageMath.Normal(raw, 0, AttackContext(card, 0)).afterFear;
 
         /// <summary>얻는 방어의 최종 값</summary>
         public int Block(int raw)
@@ -113,7 +123,8 @@ namespace Dramon
         public string Describe(CardData card) => DescribeAt(card, Level(card));
 
         /// <summary>
-        /// 결투 중 손패 카드 설명: 드래곤에게 산미가 있으면 피해 숫자에 산미를 더하고 그 숫자는 sourColor로 (보여주기만, 계산은 그대로).
+        /// 결투 중 손패 카드 설명: 드래곤에게 산미가 있으면 피해 숫자를 실제로 들어갈 값(AttackDamageMath)으로 바꾸고 그 숫자는 sourColor로.
+        /// 보통 공격은 + 산미, 산미 보너스(드래곤 슬레이어)는 공포를 거친 뒤 늘어나는 양, 산미 비례 피해(레몬 폭발)는 배수 문구 그대로.
         /// 산미가 없으면 Describe와 같아요.
         /// </summary>
         public string DescribeInBattle(CardData card, int sour, string sourColor)
@@ -124,22 +135,29 @@ namespace Dramon
             var numbers = NumbersAt(card, level);
             var finals = numbers.values;
             var highlight = new List<bool>();
-            int bonus = 0, bonusIndex = -1, firstDamage = -1;
-            for (int i = 0; i < card.Effects.Count; i++)
+            var effects = new List<CardEffect>();
+            for (int i = 0; i < card.Effects.Count; i++) effects.Add(card.EffectFor(i, level));
+            var ctx = AttackContext(card, sour);
+            int slayer = AttackDamageMath.SlayerBonus(effects, sour);
+            int target = AttackDamageMath.SlayerTarget(effects);
+            for (int i = 0; i < effects.Count && i < finals.Count; i++)
             {
-                var e = card.EffectFor(i, level);
-                bool hit = e.type == CardEffectType.Damage || e.type == CardEffectType.MultiDamage;
-                if (hit && i < finals.Count) finals[i] += sour; // 때릴 때마다 + 산미 (CardEffectResolver와 같은 순서)
-                if (e.type == CardEffectType.Damage && firstDamage < 0) firstDamage = i;
-                if (e.type == CardEffectType.BonusDamageIfSour) { bonus += e.value; bonusIndex = i; }
-                highlight.Add(hit);
-            }
-            // 산미가 있으면 더해지는 피해(드래곤 슬레이어): 첫 피해에 더해진 뒤 공포가 함께 적용되므로 실제로 늘어나는 만큼을 보여 줌
-            if (bonusIndex >= 0 && firstDamage >= 0 && bonusIndex < finals.Count)
-            {
-                int raw = card.EffectFor(firstDamage, level).value;
-                finals[bonusIndex] = AttackDamage(card, raw + bonus) - AttackDamage(card, raw);
-                highlight[bonusIndex] = true;
+                var e = effects[i];
+                bool mark = false;
+                switch (e.type)
+                {
+                    case CardEffectType.Damage:
+                    case CardEffectType.MultiDamage:
+                        finals[i] = AttackDamageMath.Normal(e.value, 0, ctx).total; // 한 번 때릴 때: 공포 → + 산미
+                        mark = true;
+                        break;
+                    case CardEffectType.BonusDamageIfSour:
+                        // 보너스는 첫 피해에 더해진 뒤 공포가 함께 적용 → 실제로 늘어나는 만큼
+                        finals[i] = target >= 0 ? AttackDamageMath.Normal(effects[target].value, slayer, ctx).slayerAfterFear : 0;
+                        mark = true;
+                        break;
+                }
+                highlight.Add(mark);
             }
             return CardText.Format(card, finals, numbers.counts, highlight: highlight, highlightColor: sourColor, finalBonuses: numbers.bonuses);
         }

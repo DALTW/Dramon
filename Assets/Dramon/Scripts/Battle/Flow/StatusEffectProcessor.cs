@@ -54,14 +54,14 @@ namespace Dramon
             {
                 var (_, lost) = player.TakeAttack(burn);
                 if (floating != null) floating.OnPlayer($"-{lost}", FloatingNumberUI.Kind.Damage);
-                log.Add($"화상으로 {lost} 피해");
+                log.Add(Loc.FormatOr("log.status.burnDamage", "화상으로 {0} 피해", lost));
             }
             int poison = playerStatus.Get(StatusType.Poison);
             if (poison > 0 && !player.IsDead)
             {
                 int lost = player.TakeDirect(poison);
                 if (floating != null) floating.OnPlayer($"-{lost}", FloatingNumberUI.Kind.Damage);
-                log.Add($"중독으로 {lost} 피해");
+                log.Add(Loc.FormatOr("log.status.poisonDamage", "중독으로 {0} 피해", lost));
             }
             playerStatus.Reduce(StatusType.Burn);
             playerStatus.Reduce(StatusType.Poison);

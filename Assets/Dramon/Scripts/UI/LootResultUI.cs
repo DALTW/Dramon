@@ -11,8 +11,12 @@ namespace Dramon
     /// 결투 승리 후 "전리품" 창: 얻은 재료 아이콘·이름을 나열하고(승리 골드 "골드 +20"도), 메시지 창에 드랍 문구를 보여 준다.
     /// [확인]을 누르면 창을 닫고 다음 단계(숲으로 돌아가기)를 진행한다. 재료 줄은 LootRow Prefab으로 만든다.
     /// </summary>
-    public class LootResultUI : MonoBehaviour
+    public class LootResultUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 loot. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("게임 단계 관리자 (게임 오버·다시 시작이면 창을 닫아요)")]
         [SerializeField] GamePhaseController phaseController;
@@ -59,11 +63,21 @@ namespace Dramon
         void OnEnable()
         {
             if (phaseController != null) phaseController.PhaseChanged += HandlePhaseChanged;
+            Loc.Changed += HandleLanguageChanged;
         }
 
         void OnDisable()
         {
             if (phaseController != null) phaseController.PhaseChanged -= HandlePhaseChanged;
+            Loc.Changed -= HandleLanguageChanged;
+        }
+
+        // 창이 떠 있을 때 언어를 바꾸면 재료 이름·골드 줄을 그 언어로 다시 써요
+        void HandleLanguageChanged()
+        {
+            if (!IsOpen) return;
+            foreach (var r in rows) if (r != null) r.RefreshText();
+            ShowGold();
         }
 
         /// <summary>전리품 창을 띄운다. [확인]을 누르면 onConfirmed 호출.</summary>
@@ -89,10 +103,10 @@ namespace Dramon
             ShowGold();
             if (window != null) window.SetActive(true);
 
-            string dragonName = species != null ? species.DisplayName : "드래곤";
+            string dragonName = species != null ? species.LocalizedName : Loc.GetOr("ui.common.dragon", "드래곤");
             string text = shown > 0
-                ? string.Format(dropMessageFormat, dragonName, BuildList(loot))
-                : string.Format(emptyMessageFormat, dragonName);
+                ? F("drop", dropMessageFormat, dragonName, BuildList(loot))
+                : F("emptyMessage", emptyMessageFormat, dragonName);
             StartCoroutine(ShowMessage(text));
         }
 
@@ -123,8 +137,8 @@ namespace Dramon
                 if (entry.material == null || entry.count <= 0) continue;
                 if (sb.Length > 0) sb.Append(separator);
                 sb.Append(entry.count > 1
-                    ? string.Format(multiCountFormat, entry.material.DisplayName, entry.count)
-                    : entry.material.DisplayName);
+                    ? F("multiCount", multiCountFormat, entry.material.LocalizedName, entry.count)
+                    : entry.material.LocalizedName);
             }
             return sb.ToString();
         }
@@ -134,7 +148,7 @@ namespace Dramon
         {
             if (goldLabel == null) return;
             int gold = goldReward != null ? goldReward.LastGold : 0;
-            goldLabel.text = gold > 0 ? string.Format(goldFormat, gold) : "";
+            goldLabel.text = gold > 0 ? F("gold", goldFormat, gold) : "";
             goldLabel.gameObject.SetActive(gold > 0);
         }
 
@@ -162,6 +176,20 @@ namespace Dramon
             onConfirm = null;
             StopAllCoroutines();
             HideWindow();
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "loot";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("drop"), dropMessageFormat));
+            into.Add(new LocEntry(K("multiCount"), multiCountFormat));
+            into.Add(new LocEntry(K("emptyMessage"), emptyMessageFormat));
+            into.Add(new LocEntry(K("gold"), goldFormat));
         }
     }
 }

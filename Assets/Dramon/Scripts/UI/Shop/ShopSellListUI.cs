@@ -9,8 +9,12 @@ namespace Dramon
     /// 강화 재료(비늘)는 이름 옆에 "강화 재료"를 붙인다.
     /// 희귀 재료를 모두 팔 때, [재료 전부 팔기]를 누를 때는 확인 창을 띄운다 (클리어 증표는 재료가 아니라 팔리지 않음).
     /// </summary>
-    public class ShopSellListUI : MonoBehaviour
+    public class ShopSellListUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 shop.sell. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("재료 판매 처리")]
         [SerializeField] MaterialSeller seller;
@@ -87,12 +91,14 @@ namespace Dramon
 
         void OnEnable()
         {
+            Loc.Changed += Rebuild; // 언어를 바꾸면 목록 글자를 다시 써요
             if (Inventory != null) Inventory.Changed += Rebuild;
             Rebuild();
         }
 
         void OnDisable()
         {
+            Loc.Changed -= Rebuild;
             if (Inventory != null) Inventory.Changed -= Rebuild;
         }
 
@@ -115,12 +121,12 @@ namespace Dramon
             }
             var parts = new List<string>();
             for (int r = 0; r < counts.Length; r++)
-                if (counts[r] > 0) parts.Add(string.Format(sellAllCountFormat, RarityLabel(r), counts[r]));
+                if (counts[r] > 0) parts.Add(F("allCount", sellAllCountFormat, RarityLabel(r), counts[r]));
             if (parts.Count == 0) return;
 
-            string message = string.Format(confirmSellAllFormat, string.Join(sellAllSeparator, parts), money);
-            if (warn && !string.IsNullOrEmpty(upgradeMaterialWarning)) message += "\n" + upgradeMaterialWarning;
-            if (confirmDialog != null) confirmDialog.Show(message, DoSellAll, sellAllYesText, sellAllNoText);
+            string message = F("confirmAll", confirmSellAllFormat, string.Join(sellAllSeparator, parts), money);
+            if (warn && !string.IsNullOrEmpty(L("upgradeWarning", upgradeMaterialWarning))) message += "\n" + L("upgradeWarning", upgradeMaterialWarning);
+            if (confirmDialog != null) confirmDialog.Show(message, DoSellAll, L("allYes", sellAllYesText), L("allNo", sellAllNoText));
             else DoSellAll();
         }
 
@@ -128,17 +134,18 @@ namespace Dramon
         {
             if (seller == null) return;
             var (count, money) = seller.SellAllMaterials();
-            if (count > 0 && toast != null) toast.Show(string.Format(soldAllFormat, count, money), ShopFeedbackKind.Sell);
+            if (count > 0 && toast != null) toast.Show(F("soldAll", soldAllFormat, count, money), ShopFeedbackKind.Sell);
         }
 
-        string RarityLabel(int r) => sellAllRarityNames != null && r < sellAllRarityNames.Length ? sellAllRarityNames[r] : ((MaterialRarity)r).ToString();
+        string RarityLabel(int r) => L("allRarity." + (MaterialRarity)r,
+            sellAllRarityNames != null && r < sellAllRarityNames.Length ? sellAllRarityNames[r] : ((MaterialRarity)r).ToString());
 
         /// <summary>(예전) 흔함 재료만 모두 팔기. v5부터 버튼은 SellAllMaterials를 써요</summary>
         public void SellAllCommon()
         {
             if (seller == null) return;
             var (count, money) = seller.SellAllOfRarity(MaterialRarity.Common);
-            if (count > 0 && toast != null) toast.Show(string.Format(soldCommonFormat, count, money), ShopFeedbackKind.Sell);
+            if (count > 0 && toast != null) toast.Show(F("soldCommon", soldCommonFormat, count, money), ShopFeedbackKind.Sell);
         }
 
         void SellOne(MaterialData material) => Sell(material, 1);
@@ -148,7 +155,7 @@ namespace Dramon
             if (Inventory == null || material == null) return;
             int count = Inventory.GetCount(material);
             if (confirmRareSellAll && material.Rarity == MaterialRarity.Rare && confirmDialog != null)
-                confirmDialog.Show(string.Format(confirmRareFormat, material.DisplayName, count), () => Sell(material, Inventory.GetCount(material)));
+                confirmDialog.Show(F("confirmRare", confirmRareFormat, material.LocalizedName, count), () => Sell(material, Inventory.GetCount(material)));
             else
                 Sell(material, count);
         }
@@ -159,7 +166,7 @@ namespace Dramon
             int before = Inventory.GetCount(material);
             int money = seller.Sell(material, count);
             int sold = before - Inventory.GetCount(material);
-            if (sold > 0 && toast != null) toast.Show(string.Format(soldFormat, material.DisplayName, sold, money), ShopFeedbackKind.Sell);
+            if (sold > 0 && toast != null) toast.Show(F("sold", soldFormat, material.LocalizedName, sold, money), ShopFeedbackKind.Sell);
         }
 
         void Rebuild()
@@ -173,7 +180,7 @@ namespace Dramon
                 foreach (var m in materials)
                 {
                     var row = Instantiate(rowPrefab, listRoot);
-                    string tag = scalePicker != null && scalePicker.IsScale(m) ? upgradeMaterialTag : "";
+                    string tag = scalePicker != null && scalePicker.IsScale(m) ? L("upgradeTag", upgradeMaterialTag) : "";
                     row.Setup(m, Inventory.GetCount(m), RarityName(m.Rarity), RarityColor(m.Rarity), SellOne, SellAll, tag);
                     rows.Add(row);
                 }
@@ -201,7 +208,32 @@ namespace Dramon
             return result;
         }
 
-        string RarityName(MaterialRarity r) => r == MaterialRarity.Rare ? rareName : r == MaterialRarity.Uncommon ? uncommonName : commonName;
+        string RarityName(MaterialRarity r) => r == MaterialRarity.Rare ? L("rarity.rare", rareName) : r == MaterialRarity.Uncommon ? L("rarity.uncommon", uncommonName) : L("rarity.common", commonName);
         Color RarityColor(MaterialRarity r) => r == MaterialRarity.Rare ? rareColor : r == MaterialRarity.Uncommon ? uncommonColor : commonColor;
+
+        // ── 번역 ──
+        const string LocDefault = "shop.sell";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("rarity.common"), commonName));
+            into.Add(new LocEntry(K("rarity.uncommon"), uncommonName));
+            into.Add(new LocEntry(K("rarity.rare"), rareName));
+            into.Add(new LocEntry(K("upgradeTag"), upgradeMaterialTag));
+            into.Add(new LocEntry(K("confirmRare"), confirmRareFormat));
+            into.Add(new LocEntry(K("confirmAll"), confirmSellAllFormat));
+            into.Add(new LocEntry(K("allCount"), sellAllCountFormat));
+            into.Add(new LocEntry(K("upgradeWarning"), upgradeMaterialWarning));
+            into.Add(new LocEntry(K("allYes"), sellAllYesText));
+            into.Add(new LocEntry(K("allNo"), sellAllNoText));
+            into.Add(new LocEntry(K("sold"), soldFormat));
+            into.Add(new LocEntry(K("soldCommon"), soldCommonFormat));
+            into.Add(new LocEntry(K("soldAll"), soldAllFormat));
+            for (int i = 0; sellAllRarityNames != null && i < sellAllRarityNames.Length && i < 3; i++)
+                into.Add(new LocEntry(K("allRarity." + (MaterialRarity)i), sellAllRarityNames[i]));
+        }
     }
 }

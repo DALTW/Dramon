@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +7,10 @@ namespace Dramon
     /// <summary>
     /// 일시정지 메뉴 창: 열면 일시정지, 닫으면 하던 곳에서 이어서. 버튼 3개 [다시하기] [메인으로] [게임 종료].
     /// 다시하기·메인으로는 기존 흐름(GamePhaseController.Restart, ModeSelectUI.Open)을 그대로 부른다.
-    /// 버튼 글자·확인 문구·배경 투명도는 여기 Inspector에서 바꾸면 Scene에도 바로 반영돼요.
+    /// 버튼 글자·확인 문구는 번역 표(CSV, 키 ui.pause.*)에서 읽어요. 아래 "글자"·"확인 창" 칸은 원문(한국어)이에요.
+    /// 배경 투명도는 여기 Inspector에서 바꾸면 Scene에도 바로 반영돼요.
     /// </summary>
-    public class PauseMenuUI : MonoBehaviour
+    public class PauseMenuUI : MonoBehaviour, ILocalizedSource
     {
         [Header("연결")]
         [Tooltip("일시정지 켜기·끄기")]
@@ -37,13 +39,17 @@ namespace Dramon
         [Range(0f, 1f)]
         [SerializeField] float backgroundAlpha = 0.6f;
 
-        [Header("글자")]
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 ui.pause (예: ui.pause.title)")]
+        [SerializeField] string locKey = "";
+
+        [Header("글자 (원문 · 실제 글자는 번역 표)")]
         [SerializeField] string titleText = "일시정지";
         [SerializeField] string restartText = "다시하기";
         [SerializeField] string mainText = "메인으로";
         [SerializeField] string quitText = "게임 종료";
 
-        [Header("확인 창")]
+        [Header("확인 창 (문구는 원문 · 실제 글자는 번역 표)")]
         [Tooltip("끄면 확인 창 없이 바로 실행해요")]
         [SerializeField] bool useConfirm = true;
         [TextArea(1, 3)]
@@ -53,12 +59,31 @@ namespace Dramon
         [TextArea(1, 3)]
         [SerializeField] string quitConfirm = "진행 중인 판이 사라져요.\n게임을 끌까요?";
 
+        const string LocDefault = "ui.pause";
+
         public bool IsOpen => panel != null && panel.activeSelf;
 
         void Awake()
         {
             ApplyLook();
             if (panel != null) panel.SetActive(false);
+        }
+
+        void OnEnable() => Loc.Changed += ApplyLook;
+        void OnDisable() => Loc.Changed -= ApplyLook;
+
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("title"), titleText));
+            into.Add(new LocEntry(K("restart"), restartText));
+            into.Add(new LocEntry(K("main"), mainText));
+            into.Add(new LocEntry(K("quit"), quitText));
+            into.Add(new LocEntry(K("restartConfirm"), restartConfirm));
+            into.Add(new LocEntry(K("mainConfirm"), mainConfirm));
+            into.Add(new LocEntry(K("quitConfirm"), quitConfirm));
         }
 
         /// <summary>메뉴 열기 (일시정지)</summary>
@@ -86,11 +111,11 @@ namespace Dramon
         }
 
         /// <summary>[다시하기] 버튼</summary>
-        public void ClickRestart() => Ask(restartConfirm, DoRestart);
+        public void ClickRestart() => Ask(L("restartConfirm", restartConfirm), DoRestart);
         /// <summary>[메인으로] 버튼</summary>
-        public void ClickMain() => Ask(mainConfirm, DoMain);
+        public void ClickMain() => Ask(L("mainConfirm", mainConfirm), DoMain);
         /// <summary>[게임 종료] 버튼</summary>
-        public void ClickQuit() => Ask(quitConfirm, DoQuit);
+        public void ClickQuit() => Ask(L("quitConfirm", quitConfirm), DoQuit);
 
         void Ask(string message, System.Action action)
         {
@@ -119,10 +144,10 @@ namespace Dramon
 
         void ApplyLook()
         {
-            SetText(titleLabel, titleText);
-            SetText(restartLabel, restartText);
-            SetText(mainLabel, mainText);
-            SetText(quitLabel, quitText);
+            SetText(titleLabel, L("title", titleText));
+            SetText(restartLabel, L("restart", restartText));
+            SetText(mainLabel, L("main", mainText));
+            SetText(quitLabel, L("quit", quitText));
             if (dimBackground != null)
             {
                 var c = dimBackground.color;

@@ -1,0 +1,509 @@
+﻿key,ko,en,note
+ui.common.card,카드,Card,카드 이름을 모를 때
+ui.common.dragon,드래곤,Dragon,드래곤 이름을 모를 때
+ui.common.modeSelect,모드 선택,Mode Select,엔딩 · 무한 모드 기록 창 [모드 선택] 버튼
+ui.common.ok,확인,OK,확인 버튼 (레몬 표시 완료 창 · 전리품 창)
+ui.confirm.no,아니오,No,ESC 메뉴 확인 창 [아니오]
+ui.confirm.yes,예,Yes,ESC 메뉴 확인 창 [예]
+ui.mode.cleared,클리어!,Cleared!,모드 선택 기록 줄의 {0}
+ui.mode.notCleared,아직,Not yet,모드 선택 기록 줄의 {0}
+ui.mode.record,일반 모드 {0} · 최고 {1}    무한 모드 최고 {2} 스테이지,Normal {0} · Best {1}    Endless Best: Stage {2},"모드 선택 화면 기록 줄. {0} = 클리어 표시, {1} = 최고 클리어 시간, {2} = 무한 모드 최고 스테이지"
+ui.mode.subtitle,모드를 골라 주세요,Choose a mode,모드 선택 화면 부제목
+ui.pause.main,메인으로,Main Menu,ESC 메뉴 버튼
+ui.pause.mainConfirm,"진행 중인 판이 사라져요.
+메인 화면으로 갈까요?","Your current run will be lost.
+Return to the main menu?",ESC 메뉴 [메인으로] 확인 창
+ui.pause.quit,게임 종료,Quit Game,ESC 메뉴 버튼
+ui.pause.quitConfirm,"진행 중인 판이 사라져요.
+게임을 끌까요?","Your current run will be lost.
+Quit the game?",ESC 메뉴 [게임 종료] 확인 창
+ui.pause.restart,다시하기,Restart,ESC 메뉴 버튼
+ui.pause.restartConfirm,"진행 중인 판이 사라져요.
+정말 다시 할까요?","Your current run will be lost.
+Restart anyway?",ESC 메뉴 [다시하기] 확인 창
+ui.pause.sound,소리,Sound,ESC 메뉴 소리 칸 제목
+ui.pause.title,일시정지,Paused,ESC 메뉴 제목
+ui.volume.Master,전체,Master,ESC 메뉴 볼륨 슬라이더 이름
+ui.volume.Music,음악,Music,ESC 메뉴 볼륨 슬라이더 이름
+ui.volume.Sfx,효과음,SFX,ESC 메뉴 볼륨 슬라이더 이름
+hud.material.format,재료 {0}개,Mats {0},위 막대 재료 칸 (칸이 좁아서 짧게). {0} = 재료 개수 합
+hud.phase.duel,결투,Duel,위 막대 단계 이름
+hud.phase.ending,엔딩,Ending,위 막대 단계 이름
+hud.phase.gameOver,게임 오버,Game Over,위 막대 단계 이름
+hud.phase.lemonMarking,레몬 표시,Lemon Marking,위 막대 단계 이름
+hud.phase.markingComplete,레몬 표시,Lemon Marking,위 막대 단계 이름 (완료 창이 떠 있는 동안)
+hud.phase.shop,상점,Shop,위 막대 단계 이름
+hud.phase.stageClear,스테이지 클리어,Stage Clear,위 막대 단계 이름
+hud.phase.swordHunt,검 사냥,Sword Hunt,위 막대 단계 이름
+hud.rewardPenalty.format,보상 −{0}%,Reward −{0}%,레몬 표시 중 타이머 옆 보상 감소 표시. {0} = %
+hud.shop,상점,Shop,위 막대 · 스테이지 클리어 창 [상점] 버튼
+hud.stage.format,{0} 스테이지,Stage {0},"왼쪽 위 스테이지 번호. {0} = 스테이지, {1} = 모드 이름"
+hud.token.format,증표 {0},{0},위 막대 증표 칸 (칸이 좁아서 영어는 숫자만: 아이콘 + 마우스를 올리면 설명 창). {0} = 증표 수
+hud.token.tooltip.body,"스테이지를 클리어할 때마다 1개 받아요.
+상점 능력 강화 탭의 에너지 강화에만 쓰고, 팔 수 없어요.","Earn 1 each time you clear a stage.
+Used only for Energy upgrades in the shop's Abilities tab. Can't be sold.",위 막대 증표 칸 설명 창 본문
+hud.token.tooltip.title,클리어 증표,Clear Token,위 막대 증표 칸 설명 창 제목
+hud.tool.hint,{0}: 도구 바꾸기,{0}: Switch tool,"(예전 도구 전환 안내, 지금은 꺼져 있음) {0} = 키 이름"
+mode.Endless.desc,10종 드래곤이 무작위로 나와요. 어디까지 갈 수 있을까요?,10 dragon types appear at random. How far can you go?,모드 선택 화면 설명
+mode.Endless.locked,일반 모드를 클리어하면 열려요,Clear Normal Mode to unlock.,무한 모드가 잠겼을 때 문구
+mode.Endless.name,무한 모드,Endless Mode,모드 이름
+mode.Normal.desc,5 스테이지를 지나 숲의 주인을 쓰러뜨려요,Clear 5 stages and defeat the Forest Lord.,모드 선택 화면 설명
+mode.Normal.name,일반 모드,Normal Mode,모드 이름 (모드 선택 버튼 · 스테이지 표시)
+marking.penalty.format,"빈칸이었다! 골드 −{0}, 레몬 표시 보상 −{1}%","Empty cell! −{0} G, Marking reward −{1}%",빈칸에 레몬을 놓았을 때 알림
+marking.penalty.noGold,빈칸이었다! 레몬 표시 보상 −{1}%,Empty cell! Marking reward −{1}%,빈칸에 레몬을 놓았을 때 알림 (잃은 골드 없음)
+marking.result.penaltySuffix,  (보상 −{0}%),  (reward −{0}%),레몬 표시 완료 창: 보상 감소
+marking.result.reward,보상금  {0},Reward  {0},레몬 표시 완료 창 보상금
+marking.result.time,걸린 시간  {0:00}:{1:00},Time  {0:00}:{1:00},레몬 표시 완료 창 걸린 시간
+marking.result.title,숲의 굴을 모두 찾았어요!,You found every nest!,레몬 표시 완료 창 제목
+boss.enrage,{0}이(가) 분노했다!,{0} is enraged!,보스 분노 메시지. {0} = 보스 이름
+boss.finisher.name,필살 숨결,Deadly Breath,보스가 분노하면 더해지는 필살 숨결 이름
+boss.nameFormat,숲의 주인 – {0},Forest Lord – {0},보스 이름 (이름 띠 · 등장 메시지 · 엔딩). {0} = 드래곤 이름
+encounter.ambushMessage,기습! 둥지를 건드리자 {0}이(가) 덮쳐 왔다!,Ambush! You disturbed the nest and {0} attacked!,기습 결투 등장 메시지
+encounter.message,앗! 둥지에서 {0}이(가) 깨어났다!,Whoa! {0} awoke in the nest!,드래곤 등장 메시지
+duel.placeholder.title,드래곤과 결투! (임시),Duel the dragon! (Temp),"(예전 임시 결투 창 제목, 꺼져 있음)"
+duel.player.title,검사,Hero,결투 화면 플레이어 체력 창 이름 (칸이 좁아요)
+duel.temp.lose,결투 패배,Lose Duel,(예전 임시 결투 버튼)
+duel.temp.note,[임시] 카드 결투 전까지 쓰는 버튼,[Temp] Buttons used before card duels,"(예전 임시 결투 버튼 안내, 카드 결투 중에는 숨김)"
+duel.temp.win,결투 승리,Win Duel,(예전 임시 결투 버튼)
+battle.endTurn,턴 종료,End Turn,결투 [턴 종료] 버튼 (칸이 좁아요)
+battle.energyTooltip.body,지금 에너지 {1}. 에너지가 모자라 낼 수 없어요.,You have {1} Energy. Not enough to play this card.,손패: 에너지가 모자란 카드 설명 창 본문. {1} 지금 에너지
+battle.energyTooltip.title,에너지 {0} 필요,Needs {0} Energy,손패: 에너지가 모자란 카드 설명 창 제목. {0} 코스트
+battle.float.attackUp,공격 +{0},Attack +{0},떠오르는 글자: 드래곤 강화
+battle.float.blocked,막음,Blocked,떠오르는 글자: 방어로 다 막음
+battle.float.enrage,분노!,Enraged!,떠오르는 글자: 보스 분노
+battle.float.negated,무효,Negated,떠오르는 글자: 연막으로 피함
+battle.float.sour,산미 +{0},Sour +{0},떠오르는 글자: 드래곤 산미
+card.Coin.desc,"이번 턴
+에너지 +{0}
+{?1}카드 {1}장 뽑기
+소멸","This turn:
++{0} Energy.
+{?1}Draw {1}.
+Exhaust.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.Coin.name,동전,Coin,카드 이름 (손패 · 상점 · 전투 기록)
+card.CounterStance.desc,"방어 {0}
+이번 드래곤 턴에
+공격받으면 {1} 반사","Gain {0} Block.
+This dragon turn,
+reflect {1} when hit.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.CounterStance.name,반격 자세,Counter Stance,카드 이름 (손패 · 상점 · 전투 기록)
+card.DodgeRoll.desc,"방어 {0}
+카드 {1}장 뽑기","Gain {0} Block.
+Draw {1}.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.DodgeRoll.name,구르기,Dodge Roll,카드 이름 (손패 · 상점 · 전투 기록)
+card.DoubleSlash.desc,피해 {0} × {0x},Deal {0} damage × {0x}.,"카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.DoubleSlash.name,연속 베기,Double Slash,카드 이름 (손패 · 상점 · 전투 기록)
+card.DragonSlayer.desc,"피해 {0}
+산미가 있으면 +{1}","Deal {0} damage.
++{1} if Sour.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.DragonSlayer.name,드래곤 슬레이어,Dragon Slayer,카드 이름 (손패 · 상점 · 전투 기록)
+card.HealingHerb.desc,"체력 {0} 회복
+소멸","Heal {0} HP.
+Exhaust.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.HealingHerb.name,회복 약초,Healing Herb,카드 이름 (손패 · 상점 · 전투 기록)
+card.IronShield.desc,방어 {0},Gain {0} Block.,"카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.IronShield.name,강철 방패,Iron Shield,카드 이름 (손패 · 상점 · 전투 기록)
+card.LemonBomb.desc,"피해 {0}
+산미 {1}
+소멸","Deal {0} damage.
+Apply {1} Sour.
+Exhaust.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.LemonBomb.name,레몬 폭탄,Lemon Bomb,카드 이름 (손패 · 상점 · 전투 기록)
+card.LemonBurst.desc,"드래곤의 산미 × {0} 피해
+{?0b}+ 추가 피해 {0b}
+(산미 유지)","Sour × {0} damage.
+{?0b}+{0b} bonus damage.
+(Sour stays.)","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.LemonBurst.name,레몬 폭발,Lemon Burst,카드 이름 (손패 · 상점 · 전투 기록)
+card.LemonJuice.desc,"피해 {0}
+산미 {1}","Deal {0} damage.
+Apply {1} Sour.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.LemonJuice.name,레몬즙 뿌리기,Lemon Splash,카드 이름 (손패 · 상점 · 전투 기록)
+card.QuickRoll.desc,"방어 {0}
+카드 {1}장 뽑기","Gain {0} Block.
+Draw {1}.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.QuickRoll.name,질풍 구르기,Gale Roll,카드 이름 (손패 · 상점 · 전투 기록)
+card.ShieldBlock.desc,방어 {0},Gain {0} Block.,"카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.ShieldBlock.name,방패 막기,Shield Block,카드 이름 (손패 · 상점 · 전투 기록)
+card.SmokeRoll.desc,"다음 드래곤 공격
+피해 1번 무효
+(상태 효과는 못 막음)
+{?1}카드 {1}장 뽑기
+{?2}방어 {2}
+소멸","Negate damage of the
+next dragon attack
+(not status effects).
+{?1}Draw {1}.
+{?2}Gain {2} Block.
+Exhaust.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.SmokeRoll.name,연막 구르기,Smoke Roll,카드 이름 (손패 · 상점 · 전투 기록)
+card.SwordSlash.desc,피해 {0},Deal {0} damage.,"카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.SwordSlash.name,검 베기,Sword Slash,카드 이름 (손패 · 상점 · 전투 기록)
+card.ThrownLemon.desc,"피해 {0}
+산미 {1}","Deal {0} damage.
+Apply {1} Sour.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.ThrownLemon.name,레몬 던지기,Lemon Toss,카드 이름 (손패 · 상점 · 전투 기록)
+card.ZestAura.desc,"내 턴 시작마다
+산미 {0} 추가
+소멸","Start of your turn:
+apply {0} Sour.
+Exhaust.","카드 설명. {0}·{1} = 효과 수치, {0x} = 횟수, {0b} = 추가 수치, 줄 앞 {?1} = 그 값이 0보다 클 때만 그 줄. 토큰·줄 수는 ko와 같게"
+card.ZestAura.name,상큼한 기운,Zest Aura,카드 이름 (손패 · 상점 · 전투 기록)
+status.Bleed.effect,카드를 낼 때마다 방어를 무시하고 1 피해를 받아요.,Take 1 damage (ignores Block) each time you play a card.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Bleed.name,출혈,Bleed,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Bleed.timing,내 턴이 끝날 때마다 1 줄어들어요.,Decreases by 1 at the end of your turn.,상태 설명 창 시간 줄
+status.Burn.effect,내 턴이 끝날 때 {value} 피해를 받아요. 방어로 막을 수 있어요.,Take {value} damage at the end of your turn. Block can stop it.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Burn.name,화상,Burn,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Burn.timing,그다음 1 줄어들어요.,Then decreases by 1.,상태 설명 창 시간 줄
+status.DragonBlock.effect,내 공격 피해를 {value}만큼 먼저 막아요.,Blocks {value} of your attack damage first.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.DragonBlock.name,드래곤 방어,Dragon Block,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.DragonBlock.timing,다음 드래곤 턴이 시작되면 사라져요.,Disappears when the next dragon turn starts.,상태 설명 창 시간 줄
+status.Drenched.effect,카드로 얻는 방어가 절반이 돼요 (내림).,Block gained from cards is halved (rounded down).,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Drenched.name,젖음,Soaked,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Drenched.timing,내 턴이 끝나면 풀려요.,Wears off at the end of your turn.,상태 설명 창 시간 줄
+status.Fear.effect,내 공격 피해 −25% (내림).,Your attack damage −25% (rounded down).,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Fear.name,공포,Fear,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Fear.timing,내 턴이 끝날 때마다 1 줄어들어요.,Decreases by 1 at the end of your turn.,상태 설명 창 시간 줄
+status.Frozen.effect,내 턴이 시작될 때 카드를 1장 덜 뽑아요.,Draw 1 fewer card at the start of your turn.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Frozen.name,빙결,Freeze,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Frozen.timing,내 턴이 끝나면 풀려요.,Wears off at the end of your turn.,상태 설명 창 시간 줄
+status.Negate.effect,다음 드래곤 공격 1번의 피해를 막아요 (숨결의 상태 효과는 그대로 걸려요). 남은 횟수 {value}번.,Blocks the damage of the next dragon attack (Breath status effects still apply). {value} left.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Negate.name,무효,Negate,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Negate.timing,공격을 피할 때마다 1 줄어들어요.,Decreases by 1 each time an attack is dodged.,상태 설명 창 시간 줄
+status.PlayerBlock.effect,받는 공격 피해를 {value}만큼 먼저 막아요. 중독·출혈은 못 막아요.,Blocks {value} of incoming attack damage first. Does not stop Poison or Bleed.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.PlayerBlock.name,방어,Block,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.PlayerBlock.timing,다음 내 턴이 시작되면 사라져요.,Disappears when your next turn starts.,상태 설명 창 시간 줄
+status.Poison.effect,내 턴이 끝날 때 방어를 무시하고 {value} 피해를 받아요.,Take {value} damage (ignores Block) at the end of your turn.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Poison.name,중독,Poison,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Poison.timing,그다음 1 줄어들어요.,Then decreases by 1.,상태 설명 창 시간 줄
+status.Reflect.effect,이번 드래곤 턴에 공격받을 때마다 드래곤에게 {value} 피해를 되돌려요.,"Each time you are attacked this dragon turn, deal {value} damage back to the dragon.",상태 설명 창 효과 줄. {value} = 지금 수치
+status.Reflect.name,반사,Reflect,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Reflect.timing,드래곤 턴이 끝나면 사라져요.,Disappears when the dragon turn ends.,상태 설명 창 시간 줄
+status.Shock.effect,내 턴이 시작될 때 에너지 −1.,Energy −1 at the start of your turn.,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Shock.name,감전,Shock,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Shock.timing,내 턴이 끝나면 풀려요.,Wears off at the end of your turn.,상태 설명 창 시간 줄
+status.Sour.effect,드래곤이 받는 공격 피해 +{value} (한 번 때릴 때마다).,The dragon takes +{value} attack damage (per hit).,상태 설명 창 효과 줄. {value} = 지금 수치
+status.Sour.name,산미,Sour,상태 이름 (설명 창 제목 · 전투 기록 · 예고 설명)
+status.Sour.timing,드래곤 턴이 끝나면 1 줄어들어요.,Decreases by 1 at the end of the dragon turn.,상태 설명 창 시간 줄
+intent.bonusLine,강화 +{bonus}: 첫 번째 공격 피해가 {bonus} 늘어나 있어요.,Power Up +{bonus}: the first hit deals {bonus} more damage.,예고 설명 덧붙이는 줄: 강화가 쌓인 공격. {bonus} = 강화
+intent.breath.body,나에게 {damage} 피해를 주고 {status} {amount}을(를) 걸어요.,Deals {damage} damage to you and applies {status} {amount}.,"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.breath.title,{name} {damage} + {status} {amount},{name} {damage} + {status} {amount},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.buff.body,드래곤의 다음 공격 피해가 {value} 늘어나요. 연타라면 첫 번째에만 붙어요.,"The dragon's next attack deals {value} more damage. For Flurry, only the first hit.","드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.buff.title,강화: 다음 공격 +{value},Power Up: next attack +{value},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.claw.body,나에게 {damage} 피해를 줘요. 방어로 막을 수 있어요.,Deals {damage} damage to you. Block can stop it.,"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.claw.title,{name} {damage},{name} {damage},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.defend.body,"드래곤이 방어 {value}를 얻어요. 내 공격 피해를 먼저 막고, 다음 드래곤 턴이 시작되면 사라져요.",The dragon gains {value} Block. It stops your attack damage first and disappears when the next dragon turn starts.,"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.defend.title,방어 {value},Block {value},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.finisherLine,보스의 필살 숨결이에요!,The boss's Deadly Breath!,예고 설명 덧붙이는 줄: 보스 필살 숨결
+intent.heal.body,드래곤이 체력을 {value} 회복해요.,The dragon heals {value} HP.,"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.heal.title,회복 {value},Heal {value},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.ignoreLine,내 방어의 {ignore}%는 무시해요.,Ignores {ignore}% of your Block.,예고 설명 덧붙이는 줄: 방어 일부 무시. {ignore} = %
+intent.multiHit.body,나에게 {perHit} 피해를 {hits}번 줘요. 한 번마다 방어로 막아요.,Deals {perHit} damage to you {hits} times. Block applies to each hit.,"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (본문)"
+intent.multiHit.title,{name} {perHit}×{hits},{name} {perHit}×{hits},"드래곤 예고 아이콘 설명 창. {name} 행동 이름, {damage} 피해, {perHit} 한 번 피해, {hits} 횟수, {status} 상태 이름, {amount} 상태 양, {value} 수치 (제목)"
+intent.negateLine,연막 구르기로 이 공격의 피해를 피해요 (숨결의 상태 효과는 못 막아요).,Smoke Roll will dodge this attack's damage (Breath status effects still apply).,예고 설명 덧붙이는 줄: 연막 구르기 준비됨
+dragon.Crystal.bossHint,숲 깊은 곳에서 수정이 반짝인다…,Crystals glitter deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Crystal.name,수정 드래곤,Crystal Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Ember.bossHint,숲 깊은 곳에서 불꽃 냄새가 난다…,A smell of fire drifts from deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Ember.name,화염 드래곤,Ember Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Forest.bossHint,숲 깊은 곳에서 축축한 이끼 냄새가 난다…,"A damp, mossy smell drifts from deep in the forest…","보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Forest.name,숲 드래곤,Forest Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Frost.bossHint,숲 깊은 곳에서 차가운 입김이 불어온다…,A cold breath blows from deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Frost.name,서리 드래곤,Frost Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Gold.bossHint,숲 깊은 곳에서 금빛이 번뜩인다…,A golden glint flashes deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Gold.name,황금 드래곤,Gold Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Shadow.bossHint,숲 깊은 곳의 그림자가 길어진다…,The shadows deep in the forest grow longer…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Shadow.name,그림자 드래곤,Shadow Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Stone.bossHint,숲 깊은 곳에서 땅이 묵직하게 울린다…,The ground rumbles deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Stone.name,바위 드래곤,Stone Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Storm.bossHint,숲 깊은 곳의 공기가 찌릿찌릿하다…,The air deep in the forest crackles…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Storm.name,폭풍 드래곤,Storm Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Tide.bossHint,숲 깊은 곳에서 물결 소리가 들린다…,The sound of waves echoes from deep in the forest…,"보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Tide.name,해류 드래곤,Tide Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+dragon.Toxic.bossHint,숲 깊은 곳에서 매캐한 독 냄새가 난다…,"An acrid, toxic smell drifts from deep in the forest…","보스 힌트 (일반 모드 3 스테이지부터, 이 종이 보스일 때)"
+dragon.Toxic.name,독늪 드래곤,Toxic Dragon,드래곤 이름 (등장 메시지 · 전투 기록 · 보스 이름)
+action.Crystal_1.name,할퀴기,Claw,"드래곤 행동 이름 (Crystal 1번째 행동, 예고 설명 · 전투 기록)"
+action.Crystal_2.name,수정 숨결,Crystal Breath,"드래곤 행동 이름 (Crystal 2번째 행동, 예고 설명 · 전투 기록)"
+action.Crystal_3.name,강화,Power Up,"드래곤 행동 이름 (Crystal 3번째 행동, 예고 설명 · 전투 기록)"
+action.Ember_1.name,할퀴기,Claw,"드래곤 행동 이름 (Ember 1번째 행동, 예고 설명 · 전투 기록)"
+action.Ember_2.name,할퀴기,Claw,"드래곤 행동 이름 (Ember 2번째 행동, 예고 설명 · 전투 기록)"
+action.Ember_3.name,화염 숨결,Fire Breath,"드래곤 행동 이름 (Ember 3번째 행동, 예고 설명 · 전투 기록)"
+action.Forest_1.name,할퀴기,Claw,"드래곤 행동 이름 (Forest 1번째 행동, 예고 설명 · 전투 기록)"
+action.Forest_2.name,회복,Heal,"드래곤 행동 이름 (Forest 2번째 행동, 예고 설명 · 전투 기록)"
+action.Forest_3.name,포자 숨결,Spore Breath,"드래곤 행동 이름 (Forest 3번째 행동, 예고 설명 · 전투 기록)"
+action.Frost_1.name,할퀴기,Claw,"드래곤 행동 이름 (Frost 1번째 행동, 예고 설명 · 전투 기록)"
+action.Frost_2.name,서리 숨결,Frost Breath,"드래곤 행동 이름 (Frost 2번째 행동, 예고 설명 · 전투 기록)"
+action.Frost_3.name,할퀴기,Claw,"드래곤 행동 이름 (Frost 3번째 행동, 예고 설명 · 전투 기록)"
+action.Gold_1.name,방어,Block,"드래곤 행동 이름 (Gold 1번째 행동, 예고 설명 · 전투 기록)"
+action.Gold_2.name,할퀴기,Claw,"드래곤 행동 이름 (Gold 2번째 행동, 예고 설명 · 전투 기록)"
+action.Gold_3.name,황금 숨결,Golden Breath,"드래곤 행동 이름 (Gold 3번째 행동, 예고 설명 · 전투 기록)"
+action.Shadow_1.name,할퀴기,Claw,"드래곤 행동 이름 (Shadow 1번째 행동, 예고 설명 · 전투 기록)"
+action.Shadow_2.name,그림자 숨결,Shadow Breath,"드래곤 행동 이름 (Shadow 2번째 행동, 예고 설명 · 전투 기록)"
+action.Shadow_3.name,방어,Block,"드래곤 행동 이름 (Shadow 3번째 행동, 예고 설명 · 전투 기록)"
+action.Stone_1.name,방어,Block,"드래곤 행동 이름 (Stone 1번째 행동, 예고 설명 · 전투 기록)"
+action.Stone_2.name,할퀴기,Claw,"드래곤 행동 이름 (Stone 2번째 행동, 예고 설명 · 전투 기록)"
+action.Stone_3.name,바위 숨결,Rock Breath,"드래곤 행동 이름 (Stone 3번째 행동, 예고 설명 · 전투 기록)"
+action.Storm_1.name,연타,Flurry,"드래곤 행동 이름 (Storm 1번째 행동, 예고 설명 · 전투 기록)"
+action.Storm_2.name,번개 숨결,Lightning Breath,"드래곤 행동 이름 (Storm 2번째 행동, 예고 설명 · 전투 기록)"
+action.Storm_3.name,할퀴기,Claw,"드래곤 행동 이름 (Storm 3번째 행동, 예고 설명 · 전투 기록)"
+action.Tide_1.name,할퀴기,Claw,"드래곤 행동 이름 (Tide 1번째 행동, 예고 설명 · 전투 기록)"
+action.Tide_2.name,물결 숨결,Wave Breath,"드래곤 행동 이름 (Tide 2번째 행동, 예고 설명 · 전투 기록)"
+action.Tide_3.name,방어,Block,"드래곤 행동 이름 (Tide 3번째 행동, 예고 설명 · 전투 기록)"
+action.Toxic_1.name,꼬리치기,Tail Whip,"드래곤 행동 이름 (Toxic 1번째 행동, 예고 설명 · 전투 기록)"
+action.Toxic_2.name,독 숨결,Poison Breath,"드래곤 행동 이름 (Toxic 2번째 행동, 예고 설명 · 전투 기록)"
+action.Toxic_3.name,할퀴기,Claw,"드래곤 행동 이름 (Toxic 3번째 행동, 예고 설명 · 전투 기록)"
+action.type.Breath,숨결,Breath,행동 이름 칸이 비었을 때 쓰는 종류 이름
+action.type.Buff,강화,Power Up,행동 이름 칸이 비었을 때 쓰는 종류 이름
+action.type.Claw,할퀴기,Claw,행동 이름 칸이 비었을 때 쓰는 종류 이름
+action.type.Defend,방어,Block,행동 이름 칸이 비었을 때 쓰는 종류 이름
+action.type.Heal,회복,Heal,행동 이름 칸이 비었을 때 쓰는 종류 이름
+action.type.MultiHit,연타,Flurry,행동 이름 칸이 비었을 때 쓰는 종류 이름
+log.card.aura,내 턴 시작마다 드래곤에게 산미 {0},Each turn start: dragon gets {0} Sour,결투 기록: 카드 효과 (상큼한 기운)
+log.card.block,방어 {0},Gained {0} Block,결투 기록: 카드 효과
+log.card.blockedPart," (방어 {0} 막힘, {1} 들어감)"," ({0} blocked, {1} through)",결투 기록 피해 계산: 드래곤 방어에 막힘
+log.card.damageWord, 피해, damage,결투 기록 피해 계산: 끝말
+log.card.energy,에너지 +{0},Energy +{0},결투 기록: 카드 효과
+log.card.fearPart, → 공포 {0}, → Fear {0},결투 기록 피해 계산: 공포로 줄어든 뒤
+log.card.head,{0}!,{0}!,결투 기록: 카드 이름만
+log.card.heal,체력 {0} 회복,Healed {0} HP,결투 기록: 카드 효과
+log.card.line,{0}! {1},{0}! {1},"결투 기록·메시지: 카드 한 줄. {0} 카드 이름, {1} 내용"
+log.card.negate,다음 드래곤 공격 피해 1번 무효,Negate the damage of the next dragon attack,결투 기록: 카드 효과
+log.card.reflect,이번 드래곤 턴에 공격받으면 {0} 반사,Reflect {0} when attacked this dragon turn,결투 기록: 카드 효과
+log.card.scaledBonusPart, + 추가 피해 {0}, + Extra {0},결투 기록 피해 계산: 레몬 폭발 추가 피해
+log.card.slayerPart, + 보너스 {0}, + Bonus {0},결투 기록 피해 계산: 산미가 있을 때 보너스 (드래곤 슬레이어)
+log.card.sourPart, + 산미 {0}, + Sour {0},결투 기록 피해 계산: 산미
+log.card.sourScaled,산미 {0} × {1},Sour {0} × {1},"결투 기록 피해 계산: 산미 비례 피해(레몬 폭발) 앞부분 ({0} 산미, {1} 배수)"
+log.card.subtotalPart, = {0}, = {0},결투 기록 피해 계산: 공포 앞의 합계
+log.card.totalPart, = {0} 피해, = {0} damage,결투 기록 피해 계산: 합계
+log.card.upgradePart, + 강화 {0}, + Upgrade {0},결투 기록 피해 계산: 능력 강화로 더한 피해
+log.dragon.attack,{0}의 {1}! {2} 피해,{0}'s {1}! {2} damage,결투 기록·메시지: 드래곤 공격
+log.dragon.blockedPart," (방어 {0} 막힘, {1} 들어감)"," ({0} blocked, {1} through)",결투 기록 계산: 내 방어에 막힘
+log.dragon.blockedSuffix, ({0} 막음), ({0} blocked),드래곤 공격 줄 끝
+log.dragon.bonusPart, + 강화 {0} = {1}, + Power Up {0} = {1},결투 기록 계산: 드래곤 강화
+log.dragon.buff,{0}이(가) 힘을 모은다! 다음 공격 +{1},{0} gathers power! Next attack +{1},결투 기록: 드래곤 강화
+log.dragon.damageWord, 피해, damage,결투 기록 계산: 끝말
+log.dragon.defend,{0}이(가) 몸을 웅크렸다! 방어 {1},{0} curls up! Block {1},결투 기록: 드래곤 방어
+log.dragon.heal,{0}이(가) 상처를 핥았다! 체력 {1} 회복,{0} licks its wounds! Healed {1} HP,결투 기록: 드래곤 회복
+log.dragon.hitDetail,{0}의 {1}{2}! {3},{0}'s {1}{2}! {3},"결투 기록: 연타 한 번마다. {2} 몇 번째, {3} 계산"
+log.dragon.negated,연막으로 {1}의 피해를 피했다!,Smoke Roll dodged the damage of {1}!,연막 구르기로 피함. {1} 행동 이름
+log.dragon.negatedStatus, {0} {1}는 걸렸다, {0} {1} still applied,"연막으로 피했지만 숨결 상태는 걸림. {0} 상태, {1} 양"
+log.dragon.reflectPart,", 반사 {0}",", reflect {0}",결투 기록 계산: 반사
+log.dragon.reflectSuffix,", 반사 {0}",", reflect {0}",드래곤 공격 줄 끝: 반사
+log.duel.dragonFirst,── 기습! 드래곤 선공 ──,── Ambush! The dragon strikes first ──,결투 기록: 기습 결투 첫 줄
+log.duel.dragonTurn,── {0}턴 · 드래곤 차례 ──,── Turn {0} · Dragon turn ──,결투 기록: 턴 구분 줄
+log.duel.intent,{0}이(가) {1} {2}을(를) 준비한다,{0} readies {1} {2},"결투 기록·메시지: 드래곤 예고. {0} 드래곤, {1} 행동, {2} 수치"
+log.duel.lose,패배… {0}에게 쓰러졌다,Defeat… {0} brought you down.,결투 기록: 패배. {0} 드래곤
+log.duel.playerTurn,── {0}턴 · 내 차례 ──,── Turn {0} · Your turn ──,결투 기록: 턴 구분 줄
+log.duel.start,"{0}와(과) 결투 시작! (드래곤 체력 {1}, 덱 {2}장을 섞음)","Duel with {0} begins! (Dragon HP {1}, shuffled your {2}-card deck)","결투 기록: 결투 시작. {0} 드래곤, {1} 체력, {2} 덱 장수"
+log.duel.win,승리! {0}을(를) 쓰러뜨렸다,Victory! {0} has fallen.,결투 기록: 승리. {0} 드래곤
+log.panel.header,전투 기록  (클릭·L키: 접기),Battle Log  (Click/L: collapse),전투 기록 펼친 창 머리글
+log.status.added,{0} {1} +{2} (지금 {3}),{0} {1} +{2} (now {3}),"결투 기록: 상태 생김. {0} 내/드래곤, {1} 상태, {2} 더한 양, {3} 지금"
+log.status.burnDamage,화상으로 {0} 피해,Burn: {0} damage,결투 기록
+log.status.cleared,{0} {1} 풀림,{0} {1} wore off,결투 기록: 상태 풀림
+log.status.dragon,드래곤,Dragon,"결투 기록 상태 줄 앞 (""드래곤 산미 +2"")"
+log.status.player,내,Your,"결투 기록 상태 줄 앞 (""내 화상 +3"")"
+log.status.poisonDamage,중독으로 {0} 피해,Poison: {0} damage,결투 기록
+log.summary.aura,내 턴마다 산미,Sour every turn,메시지 창 카드 요약
+log.summary.block,방어 {0},Block {0},메시지 창 카드 요약
+log.summary.damage,드래곤에게 {0} 피해,{0} damage to the dragon,메시지 창 카드 요약
+log.summary.draw,카드 {0}장,Drew {0},메시지 창 카드 요약
+log.summary.energy,에너지 +{0},Energy +{0},메시지 창 카드 요약
+log.summary.heal,체력 {0} 회복,Healed {0},메시지 창 카드 요약
+log.summary.hits, ({0}번), ({0} hits),메시지 창 카드 요약: 연타 횟수
+log.summary.negate,다음 공격 피해 무효,Next attack negated,메시지 창 카드 요약
+log.summary.reflect,반사 {0},Reflect {0},메시지 창 카드 요약
+log.summary.separator,", ",", ",메시지 창 카드 요약 사이
+log.summary.sour,산미 {0},Sour {0},메시지 창 카드 요약
+log.turn.bleed,출혈로 {0} 피해,Bleed: {0} damage,결투 기록
+log.turn.draw.one,카드 {0}장 뽑음,Drew {0} card,결투 기록: 카드 뽑음 (영어 1장)
+log.turn.draw.other,카드 {0}장 뽑음,Drew {0} cards,결투 기록: 카드 뽑음 (영어 여러 장)
+log.turn.exhaust,{0} 소멸 (이번 결투에서 다시 안 나와요),{0} exhausted (gone for this duel),결투 기록
+log.turn.frozen,빙결! 이번 턴 뽑기 −{0},Freeze! Draw −{0} this turn,결투 기록
+log.turn.handFull,손패가 가득 차서 {0}을(를) 버린 더미로,Hand full: {0} goes to the discard pile,결투 기록
+log.turn.reshuffle,버린 카드 {0}장을 섞어 뽑을 더미로,Discard pile ({0}) shuffled into the draw pile,결투 기록
+log.turn.shock,감전! 이번 턴 에너지 −{0},Shock! Energy −{0} this turn,결투 기록
+loot.ambush.format,기습당해 골드 −{0},Ambushed! Gold −{0},전리품 창: 기습 결투 골드 손실
+loot.ambush.noGold,기습당했지만 잃은 골드는 없다,"Ambushed, but no gold was lost.",전리품 창: 기습 결투 (잃은 골드 없음)
+loot.drop,{0}이(가) {1}을(를) 떨어뜨렸다!,{0} dropped {1}!,"전리품 메시지. {0} 드래곤, {1} 재료 목록"
+loot.empty,얻은 재료가 없어요,No materials gained,전리품 창에 재료가 없을 때
+loot.emptyMessage,{0}은(는) 아무것도 떨어뜨리지 않았다...,{0} dropped nothing...,전리품 메시지 (재료 없음)
+loot.gold,골드 +{0},Gold +{0},전리품 창 승리 골드
+loot.multiCount,{0} {1}개,{0} ×{1},전리품 메시지 재료 개수
+loot.title,전리품,Loot,전리품 창 제목
+material.Crystal_Common.name,수정 비늘,Crystal Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Crystal_Rare.name,마력 수정 핵,Mana Crystal Core,재료 이름 (희귀) · 전리품 · 상점
+material.Crystal_Uncommon.name,수정 뿔 조각,Crystal Horn Shard,재료 이름 (보통) · 전리품 · 상점
+material.Ember_Common.name,불꽃 비늘,Flame Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Ember_Rare.name,불씨 심장,Ember Heart,재료 이름 (희귀) · 전리품 · 상점
+material.Ember_Uncommon.name,용암 발톱,Lava Claw,재료 이름 (보통) · 전리품 · 상점
+material.Forest_Common.name,이끼 비늘,Moss Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Forest_Rare.name,생명의 씨앗,Seed of Life,재료 이름 (희귀) · 전리품 · 상점
+material.Forest_Uncommon.name,가지 뿔 조각,Branch Horn Shard,재료 이름 (보통) · 전리품 · 상점
+material.Frost_Common.name,서리 비늘,Frost Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Frost_Rare.name,영원의 얼음 결정,Eternal Ice Crystal,재료 이름 (희귀) · 전리품 · 상점
+material.Frost_Uncommon.name,얼음 송곳니,Ice Fang,재료 이름 (보통) · 전리품 · 상점
+material.Gold_Common.name,황금 비늘,Gold Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Gold_Rare.name,황금 진주,Golden Pearl,재료 이름 (희귀) · 전리품 · 상점
+material.Gold_Uncommon.name,보석 박힌 발톱,Jeweled Claw,재료 이름 (보통) · 전리품 · 상점
+material.Shadow_Common.name,흑요 비늘,Obsidian Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Shadow_Rare.name,그림자 눈,Shadow Eye,재료 이름 (희귀) · 전리품 · 상점
+material.Shadow_Uncommon.name,핏빛 날개막,Crimson Wingskin,재료 이름 (보통) · 전리품 · 상점
+material.Stone_Common.name,바위 비늘,Rock Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Stone_Rare.name,대지의 핵,Earth Core,재료 이름 (희귀) · 전리품 · 상점
+material.Stone_Uncommon.name,화강 발톱,Granite Claw,재료 이름 (보통) · 전리품 · 상점
+material.Storm_Common.name,뇌운 비늘,Thundercloud Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Storm_Rare.name,번개 결정,Lightning Crystal,재료 이름 (희귀) · 전리품 · 상점
+material.Storm_Uncommon.name,폭풍 날개막,Storm Wingskin,재료 이름 (보통) · 전리품 · 상점
+material.Tide_Common.name,물결 비늘,Wave Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Tide_Rare.name,바다 진주,Sea Pearl,재료 이름 (희귀) · 전리품 · 상점
+material.Tide_Uncommon.name,산호 뿔 조각,Coral Horn Shard,재료 이름 (보통) · 전리품 · 상점
+material.Toxic_Common.name,독 비늘,Venom Scale,재료 이름 (흔함 (비늘)) · 전리품 · 상점
+material.Toxic_Rare.name,보랏빛 독침,Violet Stinger,재료 이름 (희귀) · 전리품 · 상점
+material.Toxic_Uncommon.name,독샘 주머니,Venom Sac,재료 이름 (보통) · 전리품 · 상점
+shop.ability.done,{0} {1}단계 강화 완료! ({2}),{0} Lv {1} upgraded! ({2}),능력 강화 알림
+shop.ability.effect,{0} +{1} → +{2},{0} +{1} → +{2},(지금 상점에 없는 강화) 능력 줄
+shop.ability.effectMax,{0} +{1},{0} +{1},(지금 상점에 없는 강화) 능력 줄 (최대)
+shop.ability.energy,최대 에너지 {0} → {1},Max Energy {0} → {1},능력 강화 탭 에너지 강화
+shop.ability.energyMax,최대 에너지 {0} (최대),Max Energy {0} (max),능력 강화 탭 에너지 강화 (최대)
+shop.ability.goldCost,골드 {0},Gold {0},능력 강화 탭 비용
+shop.ability.goldName,돈,gold,능력 강화 탭 모자란 것 이름
+shop.ability.health,최대 체력 {0} → {1},Max HP {0} → {1},능력 강화 탭 체력 증가
+shop.ability.healthMax,최대 체력 {0},Max HP {0},능력 강화 탭 체력 증가 (최대)
+shop.ability.level,단계 {0} / {1},Lv {0} / {1},능력 강화 탭 단계
+shop.ability.levelUnlimited,단계 {0},Lv {0},능력 강화 탭 단계 (제한 없음)
+shop.ability.luck,드랍 {0},Drops {0},능력 강화 탭 행운
+shop.ability.luckCommon,비늘 {0}% {1}~{2}개,Scales {0}% {1}~{2},행운 드랍 확률: 비늘 확률·개수
+shop.ability.luckMax,드랍 {0} (최대),Drops {0} (max),능력 강화 탭 행운 (최대)
+shop.ability.luckNext,다음 단계: {0},Next: {0},능력 강화 탭 행운 다음 단계
+shop.ability.luckRare,희귀 {0}%,Rare {0}%,행운 드랍 확률
+shop.ability.luckUncommon,고급 {0}%,Uncommon {0}%,행운 드랍 확률
+shop.ability.material.Common,비늘,Scales,능력 강화 재료 이름
+shop.ability.material.Rare,희귀 재료,Rare mats,"능력 강화 재료 이름 (""희귀 재료 1 (보유 0)"")"
+shop.ability.material.Uncommon,고급 재료,Uncommon mats,능력 강화 재료 이름
+shop.ability.materialCost,{0} {1} (보유 {2}),{0} {1} (have {2}),능력 강화 탭 비용. {0} 재료 이름
+shop.ability.maxLevel,최대 단계,Max level,능력 강화 탭
+shop.ability.preview,사용될 {0}: {1},{0} used: {1},능력 강화 탭 사용될 재료
+shop.ability.previewMore, 외 {0}종, +{0} more,능력 강화 탭 사용될 재료가 많을 때
+shop.ability.row.upgrade,강화,Upgrade,능력 강화 탭 줄 [강화] 버튼
+shop.ability.shortage,{0} 모자라요,Need {0},능력 강화 탭 모자란 것 (한국어는 이/가를 코드가 붙여요)
+shop.ability.shortageSeparator,·,", ",모자란 것이 여러 개일 때 사이
+shop.ability.spentGold,골드,Gold,능력 강화 알림의 쓴 골드
+shop.ability.tokenCost,증표 {0} (보유 {1}),Tokens {0} (have {1}),능력 강화 탭 비용
+shop.ability.tokenName,증표,Tokens,능력 강화 탭 모자란 것·쓴 것 이름
+shop.cardBuy.bought,{0}을(를) 덱에 넣었어요! (-{1} G),Added {0} to your deck! (-{1} G),카드 구매 알림
+shop.cardBuy.button,구매,Buy,카드 구매 탭 버튼
+shop.cardBuy.cost,코스트 {0},Cost {0},카드 구매 탭
+shop.cardBuy.maxOwned,더 가질 수 없어요,Can't hold more,카드 구매 탭
+shop.cardBuy.notEnoughMoney,돈이 모자라요,Not enough gold,카드 구매 탭
+shop.cardBuy.owned,덱에 {0}장 / 최대 {1},In deck {0} / max {1},카드 구매 탭
+shop.cardBuy.ownedNoLimit,덱에 {0}장,In deck {0},카드 구매 탭
+shop.cardUpgrade.button,강화,Upgrade,카드 강화 탭 버튼
+shop.cardUpgrade.cost,코스트 {0},Cost {0},카드 강화 탭
+shop.cardUpgrade.costChange,코스트 {0} → {1},Cost {0} → {1},카드 강화 탭
+shop.cardUpgrade.count,덱에 {0}장,In deck {0},카드 강화 탭
+shop.cardUpgrade.empty,강화할 카드가 없어요,No cards to upgrade,카드 강화 탭이 비었을 때
+shop.cardUpgrade.goldCost,골드 {0},Gold {0},카드 강화 탭 비용
+shop.cardUpgrade.levelUp,"{0} 강화 완료! 덱의 {1} 모두에 적용돼요 (골드 -{2}, 비늘 -{3})","{0} upgraded! Applies to every {1} in your deck (Gold -{2}, Scales -{3})",카드 강화 알림
+shop.cardUpgrade.maxLevel,최대 강화,Max upgrade,카드 강화 탭
+shop.cardUpgrade.notEnoughBoth,비늘·돈이 모자라요,Need scales/gold,카드 강화 탭
+shop.cardUpgrade.notEnoughMoney,돈이 모자라요,Not enough gold,카드 강화 탭
+shop.cardUpgrade.notEnoughScales,비늘이 모자라요,Not enough scales,카드 강화 탭
+shop.cardUpgrade.notUpgradable,강화할 수 없어요,Can't be upgraded,카드 강화 탭
+shop.cardUpgrade.preview,사용될 비늘: {0},Scales used: {0},카드 강화 탭 [강화] 위
+shop.cardUpgrade.scaleCost,비늘 {0} (보유 {1}),Scales {0} (have {1}),카드 강화 탭 비용
+shop.close,닫기,Close,상점 [닫기] 버튼
+shop.confirm.no,아니요,No,상점 확인 창 기본 버튼
+shop.confirm.yes,예,Yes,상점 확인 창 기본 버튼
+shop.deck.button,제거,Remove,덱 탭 버튼
+shop.deck.confirm,"{0} 1장을 덱에서 뺄까요?
+({1} G)","Remove 1 {0} from your deck?
+({1} G)",카드 제거 확인 창
+shop.deck.cost,코스트 {0},Cost {0},덱 탭
+shop.deck.deckTooSmall,덱이 너무 작아요,Deck is too small,덱 탭
+shop.deck.notEnoughMoney,돈이 모자라요,Not enough gold,덱 탭
+shop.deck.removed,{0} 1장을 덱에서 뺐어요 (-{1} G),Removed 1 {0} from your deck (-{1} G),카드 제거 알림
+shop.deck.summary,"덱 {0}장 · 카드 제거 {1} G (뺄 때마다 +{3}, 최소 {2}장)","Deck {0} · Remove a card {1} G (+{3} each time, min {2} cards)",덱 탭 위쪽 (예전 가격 규칙)
+shop.deck.summaryFixed,덱 {0}장 · 카드 제거 {1} G (최소 {2}장),Deck {0} · Remove a card {1} G (min {2} cards),덱 탭 위쪽
+shop.items.bagFull,더 가질 수 없어요,Can't hold more,"(아이템 구매 탭, 숨김)"
+shop.items.bought,{0}을(를) 샀어요 (-{1} G),Bought {0} (-{1} G),"(아이템 구매 탭, 숨김) 알림"
+shop.items.notEnoughMoney,돈이 모자라요,Not enough gold,"(아이템 구매 탭, 숨김)"
+shop.items.owned,보유 {0},Owned {0},"(아이템 구매 탭, 숨김)"
+shop.items.ownedMax,보유 {0} / {1},Owned {0} / {1},"(아이템 구매 탭, 숨김)"
+shop.items.row.buy,구매,Buy,"(아이템 구매 탭, 지금은 숨김) 줄 [구매] 버튼"
+shop.items.soldOut,품절,Sold out,"(아이템 구매 탭, 숨김)"
+shop.items.stock,재고 {0},Stock {0},"(아이템 구매 탭, 숨김)"
+shop.items.unlimitedStock,재고 무제한,Unlimited stock,"(아이템 구매 탭, 숨김)"
+shop.scaleTotal.format,보유 비늘 {0},Scales: {0},상점 창 위쪽 보유 비늘
+shop.sell.all,재료 전부 팔기,Sell All Materials,판매 탭 [재료 전부 팔기] 버튼
+shop.sell.allCount,{0} {1}개,{0} ×{1},[재료 전부 팔기] 확인 창 등급별 개수
+shop.sell.allNo,취소,Cancel,[재료 전부 팔기] 확인 창 버튼
+shop.sell.allRarity.Common,비늘,Scales,[재료 전부 팔기] 확인 창 등급 이름
+shop.sell.allRarity.Rare,희귀,Rare,[재료 전부 팔기] 확인 창 등급 이름
+shop.sell.allRarity.Uncommon,고급,Uncommon,[재료 전부 팔기] 확인 창 등급 이름
+shop.sell.allYes,판다,Sell,[재료 전부 팔기] 확인 창 버튼
+shop.sell.confirmAll,"{0}
+총 {1}골드에 모두 팔까요?","{0}
+Sell all for {1} gold?",[재료 전부 팔기] 확인 창
+shop.sell.confirmRare,희귀 재료 {0} {1}개를 정말 팔까요?,Really sell {0} ×{1}? (Rare),희귀 재료 [모두 팔기] 확인 창
+shop.sell.empty,팔 재료가 없어요,No materials to sell,판매 탭이 비었을 때
+shop.sell.rarity.common,흔함,Com.,판매 탭 희귀도 (칸이 좁아 영어는 줄임말)
+shop.sell.rarity.rare,희귀,Rare,판매 탭 희귀도
+shop.sell.rarity.uncommon,보통,Unc.,판매 탭 희귀도 (칸이 좁아 영어는 줄임말)
+shop.sell.row.all,모두 팔기,Sell All,판매 탭 재료 줄 [모두 팔기] 버튼
+shop.sell.row.one,1개 팔기,Sell 1,판매 탭 재료 줄 [1개 팔기] 버튼
+shop.sell.sold,{0} {1}개를 {2} G에 팔았어요,Sold {0} ×{1} for {2} G,판매 알림
+shop.sell.soldAll,재료 {0}개를 {1} G에 팔았어요,Sold materials ×{0} for {1} G,[재료 전부 팔기] 알림
+shop.sell.soldCommon,흔함 재료 {0}개를 {1} G에 팔았어요,Sold common materials ×{0} for {1} G,(예전 [흔함 재료 전부 팔기]) 알림
+shop.sell.upgradeTag, <size=9><color=#1E7A1E>강화 재료</color></size>, <size=9><color=#1E7A1E>Upgrade mat.</color></size>,판매 탭 비늘 이름 뒤 (태그는 그대로)
+shop.sell.upgradeWarning,<color=#B02020>강화에 쓰는 재료도 함께 팔려요</color>,<color=#B02020>Upgrade materials will be sold too</color>,[재료 전부 팔기] 확인 창 경고 (태그는 그대로)
+shop.tab.ability,능력 강화,Abilities,상점 탭 (체력 · 에너지 · 행운 강화)
+shop.tab.cardBuy,카드 구매,Buy Cards,상점 탭
+shop.tab.cardUpgrade,카드 강화,Upgrade Cards,상점 탭
+shop.tab.deck,덱,Deck,상점 탭 (카드 제거)
+shop.tab.items,아이템 구매,Items,"상점 탭 (아이템 구매, 지금은 숨김)"
+shop.tab.sell,재료 판매,Sell,상점 탭
+shop.title,상점,Shop,상점 창 제목
+shop.tokenTotal.format,보유 증표 {0},Tokens: {0},상점 창 위쪽 보유 증표. {0} = 증표 수
+upgrade.AttackPower.desc,모든 공격의 피해가 올라가요.,Increases the damage of all attacks.,(지금 상점에 없음) 능력 강화 설명 (상점 능력 강화 탭)
+upgrade.AttackPower.name,공격력 증가,Attack Up,(지금 상점에 없음) 능력 강화 이름 (상점 능력 강화 탭)
+upgrade.Luck.desc,드래곤을 이기면 좋은 재료가 더 잘 나와요.,Better materials drop when you defeat dragons.,능력 강화 설명 (상점 능력 강화 탭)
+upgrade.Luck.name,행운,Luck,능력 강화 이름 (상점 능력 강화 탭)
+upgrade.MaxEnergy.desc,결투의 최대 에너지가 1 늘어나요. (최대 6),Max Energy in duels +1. (Max 6),능력 강화 설명 (상점 능력 강화 탭)
+upgrade.MaxEnergy.name,에너지 강화,Energy Up,능력 강화 이름 (상점 능력 강화 탭)
+upgrade.MaxHealth.desc,결투를 시작할 때 최대 체력이 늘어나요.,Increases your max HP at the start of each duel.,능력 강화 설명 (상점 능력 강화 탭)
+upgrade.MaxHealth.name,체력 증가,Health Up,능력 강화 이름 (상점 능력 강화 탭)
+upgrade.ShieldReinforce.desc,방패 카드로 막는 피해가 늘어나요.,Shield cards block more damage.,(지금 상점에 없음) 능력 강화 설명 (상점 능력 강화 탭)
+upgrade.ShieldReinforce.name,방패 보강,Shield Reinforcement,(지금 상점에 없음) 능력 강화 이름 (상점 능력 강화 탭)
+upgrade.stat.AttackPower,공격력,Attack,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.LemonAttack,레몬 공격력,Lemon Attack,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.Luck,행운,Luck,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.MaxEnergy,최대 에너지,Max Energy,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.MaxHealth,최대 체력,Max HP,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.ShieldDefense,방패 방어력,Shield Block,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.stat.SwordAttack,검 공격력,Sword Attack,"능력 강화 줄의 능력 이름 (""최대 체력 50 → 60"")"
+upgrade.SwordTraining.desc,검 카드의 공격력이 올라가요.,Increases the attack of Sword cards.,(지금 상점에 없음) 능력 강화 설명 (상점 능력 강화 탭)
+upgrade.SwordTraining.name,검 단련,Sword Training,(지금 상점에 없음) 능력 강화 이름 (상점 능력 강화 탭)
+item.HealingHerb.desc,결투 중에 체력을 회복해요.,Restores HP during a duel.,"(아이템 구매 탭, 지금은 숨김) 아이템 설명"
+item.HealingHerb.name,회복 약초,Healing Herb,"(아이템 구매 탭, 지금은 숨김) 아이템 이름"
+item.LemonBomb.desc,드래곤에게 레몬즙을 터뜨려 피해를 줘요.,Bursts lemon juice on the dragon to deal damage.,"(아이템 구매 탭, 지금은 숨김) 아이템 설명"
+item.LemonBomb.name,레몬 폭탄,Lemon Bomb,"(아이템 구매 탭, 지금은 숨김) 아이템 이름"
+item.SmokeRoll.desc,드래곤의 공격을 한 번 피해요.,Dodges one dragon attack.,"(아이템 구매 탭, 지금은 숨김) 아이템 설명"
+item.SmokeRoll.name,연막 구르기,Smoke Roll,"(아이템 구매 탭, 지금은 숨김) 아이템 이름"
+stageClear.next,다음 스테이지,Next Stage,스테이지 클리어 창 [다음 스테이지] 버튼
+stageClear.nextInfo,"다음: {0} 스테이지
+숲 {1}×{2} · 둥지 {3} · 결투 {4} · 에너지 {5}","Next: Stage {0}
+Forest {1}×{2} · Nests {3} · Duels {4} · Energy {5}",스테이지 클리어 창 다음 스테이지 안내
+stageClear.reward,클리어 보상  {0}G,Clear reward  {0}G,스테이지 클리어 창 보상
+stageClear.title,{0} 스테이지 클리어!,Stage {0} Clear!,스테이지 클리어 창 제목
+stageClear.tokenReward,  ·  클리어 증표 +{0},  ·  Clear Token +{0},스테이지 클리어 창 증표 보상
+ending.newBest,  최고 기록!,  New record!,엔딩 창: 최고 기록일 때
+ending.retry,다시 하기,Play Again,엔딩 창 [다시 하기] 버튼
+ending.time,클리어 시간 {0}   (최고 {1}),Clear time {0}   (Best {1}),엔딩 창 클리어 시간
+ending.title,숲의 주인을 쓰러뜨렸다!,You defeated the Forest Lord!,엔딩 창 제목
+ending.unlock,무한 모드가 열렸어요!,Endless Mode unlocked!,엔딩 창: 무한 모드 열림
+gameover.lostDuel,드래곤에게 지고 말았어요!,You were defeated by the dragon!,게임 오버 이유
+gameover.openedNest,드래곤 굴을 열어 버렸어요!,You opened a dragon nest!,게임 오버 이유
+gameover.restart,다시 시작,Restart,게임 오버 창 [다시 시작] 버튼
+gameover.title,게임 오버,Game Over,게임 오버 창 제목
+gameover.wrongLemon,굴이 아닌 곳에 레몬을 놓았어요!,You placed a lemon where there was no nest!,게임 오버 이유 (예전 방식)
+run.endless,무한 모드 {0} 스테이지 도달   (최고 {1} 스테이지),Endless Mode: Stage {0}   (Best: Stage {1}),게임 오버 기록 창 (무한 모드)
+run.normal,일반 모드 {0} 스테이지에서 쓰러졌어요,Fell at Stage {0} in Normal Mode,게임 오버 기록 창 (일반 모드)

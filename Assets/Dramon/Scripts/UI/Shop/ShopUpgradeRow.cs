@@ -33,8 +33,8 @@ namespace Dramon
                 icon.sprite = upgrade.Icon;
                 icon.enabled = upgrade.Icon != null;
             }
-            if (nameLabel != null) nameLabel.text = upgrade.DisplayName;
-            if (descriptionLabel != null) descriptionLabel.text = upgrade.Description;
+            if (nameLabel != null) nameLabel.text = upgrade.LocalizedName;
+            if (descriptionLabel != null) descriptionLabel.text = upgrade.LocalizedDescription;
             if (levelLabel != null) levelLabel.text = level;
             if (effectLabel != null) effectLabel.text = effect;
             if (priceLabel != null) priceLabel.text = price;
