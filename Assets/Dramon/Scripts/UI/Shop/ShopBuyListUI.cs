@@ -7,8 +7,12 @@ namespace Dramon
     /// 아이템 구매 탭: 상점 목록의 아이템마다 줄(ShopBuyRow Prefab)을 만들고, [구매]를 처리한다.
     /// 품절·최대 보유·돈 부족이면 버튼을 끄고 이유를 보여 준다. (아이템 효과는 카드 결투 단계에서 사용)
     /// </summary>
-    public class ShopBuyListUI : MonoBehaviour
+    public class ShopBuyListUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 shop.items. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("아이템 구매 처리")]
         [SerializeField] ItemPurchaser purchaser;
@@ -47,6 +51,7 @@ namespace Dramon
 
         void OnEnable()
         {
+            Loc.Changed += Rebuild; // 언어를 바꾸면 목록 글자를 다시 써요
             if (wallet != null) wallet.MoneyChanged += HandleMoney;
             if (Bag != null) Bag.Changed += Rebuild;
             Rebuild();
@@ -54,6 +59,7 @@ namespace Dramon
 
         void OnDisable()
         {
+            Loc.Changed -= Rebuild;
             if (wallet != null) wallet.MoneyChanged -= HandleMoney;
             if (Bag != null) Bag.Changed -= Rebuild;
         }
@@ -65,7 +71,7 @@ namespace Dramon
             if (purchaser == null) return;
             if (purchaser.TryBuy(item))
             {
-                if (toast != null) toast.Show(string.Format(boughtFormat, item.DisplayName, item.Price), ShopFeedbackKind.Buy);
+                if (toast != null) toast.Show(F("bought", boughtFormat, item.LocalizedName, item.Price), ShopFeedbackKind.Buy);
             }
             else if (toast != null)
             {
@@ -88,8 +94,8 @@ namespace Dramon
                 var row = Instantiate(rowPrefab, listRoot);
                 row.Setup(item,
                     string.Format(priceFormat, item.Price),
-                    item.MaxOwned > 0 ? string.Format(ownedMaxFormat, owned, item.MaxOwned) : string.Format(ownedFormat, owned),
-                    stock < 0 ? unlimitedStockText : string.Format(stockFormat, stock),
+                    item.MaxOwned > 0 ? F("ownedMax", ownedMaxFormat, owned, item.MaxOwned) : F("owned", ownedFormat, owned),
+                    stock < 0 ? L("unlimitedStock", unlimitedStockText) : F("stock", stockFormat, stock),
                     Reason(block),
                     block == ItemPurchaser.Block.None, Buy);
                 rows.Add(row);
@@ -100,11 +106,29 @@ namespace Dramon
         {
             switch (block)
             {
-                case ItemPurchaser.Block.SoldOut: return soldOutText;
-                case ItemPurchaser.Block.BagFull: return bagFullText;
-                case ItemPurchaser.Block.NotEnoughMoney: return notEnoughMoneyText;
+                case ItemPurchaser.Block.SoldOut: return L("soldOut", soldOutText);
+                case ItemPurchaser.Block.BagFull: return L("bagFull", bagFullText);
+                case ItemPurchaser.Block.NotEnoughMoney: return L("notEnoughMoney", notEnoughMoneyText);
                 default: return "";
             }
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "shop.items";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("owned"), ownedFormat));
+            into.Add(new LocEntry(K("ownedMax"), ownedMaxFormat));
+            into.Add(new LocEntry(K("stock"), stockFormat));
+            into.Add(new LocEntry(K("unlimitedStock"), unlimitedStockText));
+            into.Add(new LocEntry(K("soldOut"), soldOutText));
+            into.Add(new LocEntry(K("bagFull"), bagFullText));
+            into.Add(new LocEntry(K("notEnoughMoney"), notEnoughMoneyText));
+            into.Add(new LocEntry(K("bought"), boughtFormat));
         }
     }
 }

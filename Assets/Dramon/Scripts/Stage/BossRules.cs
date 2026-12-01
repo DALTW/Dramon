@@ -1,11 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Dramon
 {
     /// <summary>일반 모드 보스 규칙 (그 종의 마지막 스테이지 값 기준 배율, 분노, 이름, 힌트)</summary>
     [CreateAssetMenu(fileName = "BossRules", menuName = "Dramon/Boss Rules")]
-    public class BossRules : ScriptableObject
+    public class BossRules : ScriptableObject, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표에서 찾을 키 앞부분. 비워 두면 boss (boss.finisher.name · boss.enrage · boss.nameFormat). 아래 이름·문구 칸은 원문이에요")]
+        [SerializeField] string locKey = "";
+
         [Header("능력 (마지막 스테이지 값 기준)")]
         [Tooltip("체력 배율 (5 스테이지 값 × 1.8)")]
         [Min(0.1f)] [SerializeField] float healthMultiplier = 1.8f;
@@ -37,12 +42,33 @@ namespace Dramon
         public float HealthMultiplier => healthMultiplier;
         public float AttackMultiplier => attackMultiplier;
         public float EnrageHealthRatio => enrageHealthRatio;
+        /// <summary>원문(한국어) 필살 숨결 이름</summary>
         public string FinisherName => finisherName;
         public float FinisherDamageMultiplier => finisherDamageMultiplier;
         public float FinisherStatusMultiplier => finisherStatusMultiplier;
+        /// <summary>원문(한국어) 분노 메시지</summary>
         public string EnrageMessage => enrageMessage;
         public float SizeMultiplier => sizeMultiplier;
+        /// <summary>원문(한국어) 보스 이름 형식</summary>
         public string NameFormat => nameFormat;
         public int HintFromStage => hintFromStage;
+
+        /// <summary>번역 키 앞부분 (boss)</summary>
+        public string LocKey => string.IsNullOrEmpty(locKey) ? "boss" : locKey;
+        /// <summary>필살 숨결 이름의 번역 키 앞부분 (행동 이름 키 = 이것 + ".name")</summary>
+        public string FinisherLocKey => LocKey + ".finisher";
+        /// <summary>지금 언어의 필살 숨결 이름</summary>
+        public string LocalizedFinisherName => Loc.GetOr(FinisherLocKey + ".name", finisherName);
+        /// <summary>지금 언어의 분노 메시지. {0} = 보스 이름</summary>
+        public string LocalizedEnrageMessage => Loc.GetOr(LocKey + ".enrage", enrageMessage);
+        /// <summary>지금 언어의 보스 이름 형식. {0} = 드래곤 이름</summary>
+        public string LocalizedNameFormat => Loc.GetOr(LocKey + ".nameFormat", nameFormat);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(FinisherLocKey + ".name", finisherName));
+            into.Add(new LocEntry(LocKey + ".enrage", enrageMessage));
+            into.Add(new LocEntry(LocKey + ".nameFormat", nameFormat));
+        }
     }
 }

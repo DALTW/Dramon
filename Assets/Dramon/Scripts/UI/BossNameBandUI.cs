@@ -15,6 +15,8 @@ namespace Dramon
         [SerializeField] string tempAssetNote = "임시: 기본 창(UI_Window_9Slice)에 붉은 색만 입힘. 보스 이름 띠 그림으로 교체";
 
         public string TempAssetNote => tempAssetNote;
+        /// <summary>띠가 떠 있는지</summary>
+        public bool IsShown => band != null && band.activeSelf;
 
         public void Show(string name)
         {

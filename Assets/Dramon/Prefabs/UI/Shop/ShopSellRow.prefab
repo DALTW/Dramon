@@ -617,7 +617,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3891583937188264774}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
 --- !u!224 &4284940947842420546 stripped
 RectTransform:
@@ -635,6 +638,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &6291106995994738549 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 423985487555026440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3891583937188264774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6291106995994738549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.sell.row.all
 --- !u!1001 &5663953110557669636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -734,8 +755,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8612060949202321323}
   m_SourcePrefab: {fileID: 100100000, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+--- !u!1 &2033001047778973817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957361767722967421, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}
+  m_PrefabInstance: {fileID: 5663953110557669636}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8612060949202321323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033001047778973817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1d30c4f396f234d8d974afd76f76c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dramon.LocalizedText
+  key: shop.sell.row.one
 --- !u!114 &2225445899165480262 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5798446201436736578, guid: 07732a0d208e1cb4c8c6429b12de2d68, type: 3}

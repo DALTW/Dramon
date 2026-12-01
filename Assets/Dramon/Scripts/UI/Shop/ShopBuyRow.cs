@@ -31,8 +31,8 @@ namespace Dramon
                 icon.sprite = item.Icon;
                 icon.enabled = item.Icon != null;
             }
-            if (nameLabel != null) nameLabel.text = item.DisplayName;
-            if (descriptionLabel != null) descriptionLabel.text = item.Description;
+            if (nameLabel != null) nameLabel.text = item.LocalizedName;
+            if (descriptionLabel != null) descriptionLabel.text = item.LocalizedDescription;
             if (priceLabel != null) priceLabel.text = price;
             if (ownedLabel != null) ownedLabel.text = owned;
             if (stockLabel != null) stockLabel.text = stock;

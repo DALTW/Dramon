@@ -32,7 +32,7 @@ namespace Dramon
             }
             if (nameLabel != null)
             {
-                nameLabel.text = material.DisplayName + nameSuffix;
+                nameLabel.text = material.LocalizedName + nameSuffix;
                 nameLabel.color = rarityColor;
             }
             if (rarityLabel != null)

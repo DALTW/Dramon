@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
@@ -7,8 +8,12 @@ namespace Dramon
     /// 드래곤 행동 실행: 할퀴기·연타·숨결(피해 + 상태)·방어·회복·강화.
     /// 공격 피해 = 행동 수치 × 스테이지 배율 (+ 강화 보너스). 연막 구르기(무효)·반격 자세(반사)도 여기서 처리.
     /// </summary>
-    public class DragonActionExecutor : MonoBehaviour
+    public class DragonActionExecutor : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 log.dragon. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] PlayerBattleStats player;
         [SerializeField] DragonBattleStats dragon;
@@ -98,7 +103,7 @@ namespace Dramon
         {
             if (action == null) yield break;
             ActionStarted?.Invoke(species, action);
-            string dragonName = species != null ? species.DisplayName : "드래곤";
+            string dragonName = species != null ? species.LocalizedName : Loc.GetOr("ui.common.dragon", "드래곤");
             switch (action.Type)
             {
                 case DragonActionType.Claw:
@@ -109,19 +114,19 @@ namespace Dramon
                 case DragonActionType.Defend:
                     dragon.GainBlock(action.Value);
                     if (floating != null) floating.OnDragon($"+{action.Value}", FloatingNumberUI.Kind.Block);
-                    Log(string.Format(defendFormat, dragonName, action.Value), BattleLogCategory.Dragon);
+                    Log(F("defend", defendFormat, dragonName, action.Value), BattleLogCategory.Dragon);
                     break;
                 case DragonActionType.Heal:
                 {
                     int h = dragon.Heal(action.Value);
                     if (floating != null) floating.OnDragon($"+{h}", FloatingNumberUI.Kind.Heal);
-                    Log(string.Format(healFormat, dragonName, h), BattleLogCategory.StatusHeal);
+                    Log(F("heal", healFormat, dragonName, h), BattleLogCategory.StatusHeal);
                     break;
                 }
                 case DragonActionType.Buff:
                     dragon.AddAttackBonus(action.Value);
-                    if (floating != null) floating.OnDragon($"공격 +{action.Value}", FloatingNumberUI.Kind.Status);
-                    Log(string.Format(buffFormat, dragonName, action.Value), BattleLogCategory.Dragon);
+                    if (floating != null) floating.OnDragon(Loc.FormatOr("battle.float.attackUp", "공격 +{0}", action.Value), FloatingNumberUI.Kind.Status);
+                    Log(F("buff", buffFormat, dragonName, action.Value), BattleLogCategory.Dragon);
                     break;
             }
         }
@@ -146,14 +151,14 @@ namespace Dramon
             if (player.TryConsumeNegate())
             {
                 if (motions != null) motions.HeroDodge();
-                if (floating != null) floating.OnPlayer("무효", FloatingNumberUI.Kind.Block);
-                string negated = string.Format(negatedFormat, dragonName, action.DisplayName);
+                if (floating != null) floating.OnPlayer(Loc.GetOr("battle.float.negated", "무효"), FloatingNumberUI.Kind.Block);
+                string negated = F("negated", negatedFormat, dragonName, action.LocalizedName);
                 if (breath && action.Status != StatusType.None && action.StatusAmount > 0 && playerStatus != null && !player.IsDead)
                 {
                     playerStatus.Add(action.Status, action.StatusAmount);
-                    string statusName = StatusNames.Korean(action.Status);
+                    string statusName = StatusNames.Localized(action.Status);
                     if (floating != null) floating.OnPlayer($"{statusName} +{action.StatusAmount}", FloatingNumberUI.Kind.Status);
-                    negated += string.Format(negatedStatusSuffix, statusName, action.StatusAmount);
+                    negated += F("negatedStatus", negatedStatusSuffix, statusName, action.StatusAmount);
                 }
                 Log(negated, BattleLogCategory.Dragon);
                 yield break;
@@ -172,7 +177,7 @@ namespace Dramon
                 if (floating != null)
                 {
                     if (l > 0) floating.OnPlayer($"-{l}", FloatingNumberUI.Kind.Damage);
-                    else if (b > 0) floating.OnPlayer("막음", FloatingNumberUI.Kind.Block);
+                    else if (b > 0) floating.OnPlayer(Loc.GetOr("battle.float.blocked", "막음"), FloatingNumberUI.Kind.Block);
                 }
                 if (motions != null)
                 {
@@ -192,18 +197,18 @@ namespace Dramon
                 if (i < hits - 1 && hitInterval > 0f) yield return new WaitForSeconds(hitInterval);
             }
 
-            string text = string.Format(attackFormat, dragonName, action.DisplayName, lost);
-            if (blocked > 0) text += string.Format(blockedSuffix, blocked);
+            string text = F("attack", attackFormat, dragonName, action.LocalizedName, lost);
+            if (blocked > 0) text += F("blockedSuffix", blockedSuffix, blocked);
 
             // 숨결 상태
             if (breath && action.Status != StatusType.None && action.StatusAmount > 0 && playerStatus != null && !player.IsDead)
             {
                 playerStatus.Add(action.Status, action.StatusAmount);
-                string name = StatusNames.Korean(action.Status);
+                string name = StatusNames.Localized(action.Status);
                 if (floating != null) floating.OnPlayer($"{name} +{action.StatusAmount}", FloatingNumberUI.Kind.Status);
                 text += string.Format(statusSuffix, name, action.StatusAmount);
             }
-            if (reflected > 0) text += string.Format(reflectSuffix, reflected);
+            if (reflected > 0) text += F("reflectSuffix", reflectSuffix, reflected);
             Log(text, BattleLogCategory.Dragon);
         }
 
@@ -213,18 +218,41 @@ namespace Dramon
             if (battleLog == null) return;
             var sb = new System.Text.StringBuilder();
             sb.Append(perHit);
-            if (hitBonus > 0) sb.AppendFormat(bonusPart, hitBonus, dmg);
-            sb.Append(damageWord);
-            if (blocked > 0) sb.AppendFormat(blockedPart, blocked, lost);
-            if (reflected > 0) sb.AppendFormat(reflectPart, reflected);
+            if (hitBonus > 0) sb.Append(F("bonusPart", bonusPart, hitBonus, dmg));
+            sb.Append(L("damageWord", damageWord));
+            if (blocked > 0) sb.Append(F("blockedPart", blockedPart, blocked, lost));
+            if (reflected > 0) sb.Append(F("reflectPart", reflectPart, reflected));
             string index_ = count > 1 ? string.Format(hitIndexFormat, index, count) : "";
-            battleLog.Add(string.Format(hitDetailFormat, dragonName, action.DisplayName, index_, sb), BattleLogCategory.Dragon);
+            battleLog.Add(F("hitDetail", hitDetailFormat, dragonName, action.LocalizedName, index_, sb), BattleLogCategory.Dragon);
         }
 
         /// <summary>대표 줄 (메시지 창에도 보임)</summary>
         void Log(string text, BattleLogCategory category)
         {
             if (battleLog != null) battleLog.Add(text, category, true);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "log.dragon";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("attack"), attackFormat));
+            into.Add(new LocEntry(K("blockedSuffix"), blockedSuffix));
+            into.Add(new LocEntry(K("negated"), negatedFormat));
+            into.Add(new LocEntry(K("negatedStatus"), negatedStatusSuffix));
+            into.Add(new LocEntry(K("reflectSuffix"), reflectSuffix));
+            into.Add(new LocEntry(K("defend"), defendFormat));
+            into.Add(new LocEntry(K("heal"), healFormat));
+            into.Add(new LocEntry(K("buff"), buffFormat));
+            into.Add(new LocEntry(K("hitDetail"), hitDetailFormat));
+            into.Add(new LocEntry(K("bonusPart"), bonusPart));
+            into.Add(new LocEntry(K("damageWord"), damageWord));
+            into.Add(new LocEntry(K("blockedPart"), blockedPart));
+            into.Add(new LocEntry(K("reflectPart"), reflectPart));
         }
     }
 }

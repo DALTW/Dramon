@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -12,8 +13,12 @@ namespace Dramon
     /// ②와 ③ 사이(검은 화면)에 배경을 그 드래곤의 결투 둥지로 바꾸고, 드래곤·플레이어를 둥지 발판 위치에 세운다.
     /// 결투에서 이기면 결투 화면을 페이드 아웃하고 숲으로 돌아간다 (기본 배경·Scene 배치 위치로 복귀). 단계마다 켜고 끄기·시간 조절 가능.
     /// </summary>
-    public class EncounterIntroSequence : MonoBehaviour
+    public class EncounterIntroSequence : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 encounter. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("게임 단계 관리자 (게임 오버·다시 시작이면 연출을 멈춰요)")]
         [SerializeField] GamePhaseController phaseController;
@@ -209,8 +214,8 @@ namespace Dramon
             // ⑥ 메시지
             if (showMessage && message != null && species != null)
             {
-                string format = introAmbush && !string.IsNullOrEmpty(ambushMessageFormat) ? ambushMessageFormat : messageFormat;
-                yield return message.Show(string.Format(format, string.IsNullOrEmpty(introName) ? species.DisplayName : introName));
+                string format = introAmbush && !string.IsNullOrEmpty(ambushMessageFormat) ? L("ambushMessage", ambushMessageFormat) : L("message", messageFormat);
+                yield return message.Show(string.Format(format, string.IsNullOrEmpty(introName) ? species.LocalizedName : introName));
                 if (afterMessageDelay > 0f) yield return new WaitForSeconds(afterMessageDelay);
             }
 
@@ -284,6 +289,18 @@ namespace Dramon
             RestoreNestStage();
             if (battler != null) battler.StopMotion(); // 비행 모션·흔들림 멈춤
             if (hero != null) hero.ResetToIdle();
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "encounter";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("message"), messageFormat));
+            into.Add(new LocEntry(K("ambushMessage"), ambushMessageFormat));
         }
     }
 }

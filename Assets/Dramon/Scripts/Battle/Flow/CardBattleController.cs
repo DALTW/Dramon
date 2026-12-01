@@ -9,8 +9,12 @@ namespace Dramon
     /// 카드 결투 진행: 결투 시작(체력·덱 준비) → 내 턴 ↔ 드래곤 턴 반복 → 드래곤 체력 0이면 승리, 내 체력 0이면 패배.
     /// 등장 연출이 끝나면 DuelSession이 Begin을 부르고, 끝나면 DuelSession.Win / Lose를 부른다.
     /// </summary>
-    public class CardBattleController : MonoBehaviour
+    public class CardBattleController : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 log.duel. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결 — 진행")]
         [SerializeField] BattleRules rules;
         [SerializeField] DuelSession session;
@@ -153,7 +157,7 @@ namespace Dramon
             foreach (var data in playerDeck.BuildCardList()) cards.Add(new CardInstance(data));
             drawPile.AddAndShuffle(cards);
             if (battleLog != null)
-                battleLog.Add(string.Format(duelStartFormat, species != null ? species.DisplayName : "드래곤", dragonStats.MaxHealth, cards.Count),
+                battleLog.Add(F("start", duelStartFormat, species != null ? species.LocalizedName : Loc.GetOr("ui.common.dragon", "드래곤"), dragonStats.MaxHealth, cards.Count),
                     BattleLogCategory.System);
 
             if (battleRoot != null) battleRoot.SetActive(true);
@@ -174,7 +178,7 @@ namespace Dramon
             {
                 // 기습: 드래곤이 첫 행동을 먼저 하고, 다음 드래곤 턴에는 그다음 행동부터
                 if (turnStartDelay > 0f) yield return new WaitForSeconds(turnStartDelay);
-                if (battleLog != null) battleLog.AddSeparator(dragonFirstSeparator);
+                if (battleLog != null) battleLog.AddSeparator(L("dragonFirst", dragonFirstSeparator));
                 ShowIntent();
                 StateChanged?.Invoke();
                 yield return dragonTurn.Run();
@@ -184,7 +188,7 @@ namespace Dramon
             {
                 Turn++;
                 if (turnStartDelay > 0f) yield return new WaitForSeconds(turnStartDelay);
-                if (battleLog != null) battleLog.AddSeparator(string.Format(playerTurnSeparator, Turn));
+                if (battleLog != null) battleLog.AddSeparator(F("playerTurn", playerTurnSeparator, Turn));
                 ShowIntent();
                 endTurnRequested = false;
                 playerTurn.BeginTurn(MaxEnergy, DrawPerTurn);
@@ -204,7 +208,7 @@ namespace Dramon
                     }
                     if (!running) yield break;
                 }
-                if (battleLog != null) battleLog.AddSeparator(string.Format(dragonTurnSeparator, Turn));
+                if (battleLog != null) battleLog.AddSeparator(F("dragonTurn", dragonTurnSeparator, Turn));
                 yield return dragonTurn.Run();
             }
         }
@@ -216,7 +220,7 @@ namespace Dramon
             if (battleLog == null || action == null || species == null) return;
             int value = dragonActions.DamageOf(action);
             string amount = action.Type == DragonActionType.MultiHit ? dragonActions.MultiHitLabel(action) : value.ToString();
-            battleLog.Add(string.Format(intentFormat, species.DisplayName, action.DisplayName, amount), BattleLogCategory.Dragon, true);
+            battleLog.Add(F("intent", intentFormat, species.LocalizedName, action.LocalizedName, amount), BattleLogCategory.Dragon, true);
         }
 
         void HandlePlayerChanged()
@@ -248,8 +252,8 @@ namespace Dramon
             else yield return null; // 마지막 카드·공격의 기록 줄이 승패 줄보다 먼저 남도록
             if (battleLog != null)
             {
-                string dragonName = intent != null && intent.Species != null ? intent.Species.DisplayName : "드래곤";
-                battleLog.Add(string.Format(won ? winFormat : loseFormat, dragonName), BattleLogCategory.System, true);
+                string dragonName = intent != null && intent.Species != null ? intent.Species.LocalizedName : Loc.GetOr("ui.common.dragon", "드래곤");
+                battleLog.Add(won ? F("win", winFormat, dragonName) : F("lose", loseFormat, dragonName), BattleLogCategory.System, true);
             }
             HideUI();
             ClearPiles();
@@ -347,6 +351,23 @@ namespace Dramon
             if (!Application.isEditor || duelScreen == null) return;
             duelScreen.TestShowTempButtons = !duelScreen.TestShowTempButtons;
             duelScreen.SetButtonsVisible(running || (session != null && session.InDuel));
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "log.duel";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("intent"), intentFormat));
+            into.Add(new LocEntry(K("start"), duelStartFormat));
+            into.Add(new LocEntry(K("playerTurn"), playerTurnSeparator));
+            into.Add(new LocEntry(K("dragonTurn"), dragonTurnSeparator));
+            into.Add(new LocEntry(K("dragonFirst"), dragonFirstSeparator));
+            into.Add(new LocEntry(K("win"), winFormat));
+            into.Add(new LocEntry(K("lose"), loseFormat));
         }
     }
 }

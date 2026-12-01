@@ -5,8 +5,12 @@ using UnityEngine.UI;
 namespace Dramon
 {
     /// <summary>덱 탭: 지금 덱의 카드 종류와 장수를 보여 주고, [제거]로 카드 1장을 뺀다 (확인 창을 거쳐요).</summary>
-    public class ShopDeckListUI : MonoBehaviour
+    public class ShopDeckListUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 shop.deck. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] CardRemover remover;
         [SerializeField] CardStatCalculator calculator;
@@ -45,6 +49,7 @@ namespace Dramon
 
         void OnEnable()
         {
+            Loc.Changed += Rebuild; // 언어를 바꾸면 목록 글자를 다시 써요
             if (remover != null && remover.Wallet != null) remover.Wallet.MoneyChanged += HandleMoney;
             if (remover != null && remover.Deck != null) remover.Deck.Changed += Rebuild;
             if (cardUpgrades != null) cardUpgrades.Changed += Rebuild;
@@ -53,6 +58,7 @@ namespace Dramon
 
         void OnDisable()
         {
+            Loc.Changed -= Rebuild;
             if (remover != null && remover.Wallet != null) remover.Wallet.MoneyChanged -= HandleMoney;
             if (remover != null && remover.Deck != null) remover.Deck.Changed -= Rebuild;
             if (cardUpgrades != null) cardUpgrades.Changed -= Rebuild;
@@ -70,7 +76,7 @@ namespace Dramon
                 return;
             }
             int price = remover.Price;
-            if (confirmDialog != null) confirmDialog.Show(string.Format(confirmFormat, card.DisplayName, price), () => Remove(card));
+            if (confirmDialog != null) confirmDialog.Show(F("confirm", confirmFormat, card.LocalizedName, price), () => Remove(card));
             else Remove(card);
         }
 
@@ -79,13 +85,13 @@ namespace Dramon
             int price = remover.Price;
             if (remover.TryRemove(card))
             {
-                if (toast != null) toast.Show(string.Format(removedFormat, card.DisplayName, price), ShopFeedbackKind.Upgrade);
+                if (toast != null) toast.Show(F("removed", removedFormat, card.LocalizedName, price), ShopFeedbackKind.Upgrade);
             }
             else if (toast != null) toast.Show(Reason(remover.Check(card)), ShopFeedbackKind.Fail);
         }
 
         string Reason(CardRemover.Block b) =>
-            b == CardRemover.Block.NotEnoughMoney ? notEnoughMoneyText : b == CardRemover.Block.DeckTooSmall ? deckTooSmallText : "";
+            b == CardRemover.Block.NotEnoughMoney ? L("notEnoughMoney", notEnoughMoneyText) : b == CardRemover.Block.DeckTooSmall ? L("deckTooSmall", deckTooSmallText) : "";
 
         void Rebuild()
         {
@@ -94,7 +100,7 @@ namespace Dramon
             if (remover == null || remover.Deck == null) return;
             var deck = remover.Deck;
             if (summaryLabel != null)
-                summaryLabel.text = string.Format(remover.PriceStep > 0 ? summaryFormat : fixedPriceSummaryFormat,
+                summaryLabel.text = string.Format(remover.PriceStep > 0 ? L("summary", summaryFormat) : L("summaryFixed", fixedPriceSummaryFormat),
                     deck.Count, remover.Price, remover.MinDeckSize, remover.PriceStep);
             if (rowPrefab == null || listRoot == null) return;
             foreach (var card in deck.DistinctCards())
@@ -102,14 +108,32 @@ namespace Dramon
                 if (card == null) continue;
                 var block = remover.Check(card);
                 var row = Instantiate(rowPrefab, listRoot);
-                row.Setup(card, calculator != null ? calculator.NameOf(card) : card.DisplayName,
-                    string.Format(costFormat, row.CostNumber(calculator != null ? calculator.Cost(card) : card.Cost, card.Cost)),
+                row.Setup(card, calculator != null ? calculator.NameOf(card) : card.LocalizedName,
+                    F("cost", costFormat, row.CostNumber(calculator != null ? calculator.Cost(card) : card.Cost, card.Cost)),
                     ShopCardBuyListUI.OneLine(calculator != null ? calculator.Describe(card) : CardText.Format(card)),
                     string.Format(countFormat, deck.CountOf(card)),
                     allowRemove ? string.Format(priceFormat, remover.Price) : "", allowRemove ? Reason(block) : "",
-                    buttonText, block == CardRemover.Block.None, allowRemove ? AskRemove : (System.Action<CardData>)null);
+                    L("button", buttonText), block == CardRemover.Block.None, allowRemove ? AskRemove : (System.Action<CardData>)null);
                 rows.Add(row);
             }
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "shop.deck";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("summary"), summaryFormat));
+            into.Add(new LocEntry(K("summaryFixed"), fixedPriceSummaryFormat));
+            into.Add(new LocEntry(K("cost"), costFormat));
+            into.Add(new LocEntry(K("button"), buttonText));
+            into.Add(new LocEntry(K("notEnoughMoney"), notEnoughMoneyText));
+            into.Add(new LocEntry(K("deckTooSmall"), deckTooSmallText));
+            into.Add(new LocEntry(K("confirm"), confirmFormat));
+            into.Add(new LocEntry(K("removed"), removedFormat));
         }
     }
 }

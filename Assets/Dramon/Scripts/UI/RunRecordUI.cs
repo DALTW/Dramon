@@ -1,11 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Dramon
 {
     /// <summary>게임 오버 때 기록 창: 무한 모드면 도달 스테이지·최고 기록, 일반 모드면 쓰러진 스테이지. [모드 선택] 버튼.</summary>
-    public class RunRecordUI : MonoBehaviour
+    public class RunRecordUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 run. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] StageProgress stageProgress;
         [SerializeField] GamePhaseController phaseController;
@@ -38,10 +43,22 @@ namespace Dramon
             {
                 var mode = stageProgress.Mode;
                 label.text = mode != null && mode.IsEndless
-                    ? string.Format(endlessFormat, stageProgress.Stage, save != null ? save.EndlessBestStage : stageProgress.Stage)
-                    : string.Format(normalFormat, stageProgress.Stage);
+                    ? F("endless", endlessFormat, stageProgress.Stage, save != null ? save.EndlessBestStage : stageProgress.Stage)
+                    : F("normal", normalFormat, stageProgress.Stage);
             }
             if (panel != null) panel.SetActive(show);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "run";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("endless"), endlessFormat));
+            into.Add(new LocEntry(K("normal"), normalFormat));
         }
     }
 }

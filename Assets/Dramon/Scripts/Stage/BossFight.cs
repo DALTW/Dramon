@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Dramon
@@ -6,8 +7,12 @@ namespace Dramon
     /// 일반 모드 보스: 판을 시작할 때 10종 중 1마리를 보스로 정하고 이번 판 일반 결투에서 뺀다 (DragonSpawnList 에셋은 그대로).
     /// 마지막 스테이지를 끝내면 숲 가운데에서 보스전 — 1.25배 크기·붉은 기운·이름 띠, 체력이 절반 아래로 떨어지면 분노해서 필살 숨결 추가.
     /// </summary>
-    public class BossFight : MonoBehaviour
+    public class BossFight : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 battle.float. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [SerializeField] GamePhaseController phaseController;
         [SerializeField] DuelSession duelSession;
@@ -48,13 +53,21 @@ namespace Dramon
         /// <summary>이 행동이 분노 때 더한 필살 숨결인지 (예고 아이콘용)</summary>
         public bool IsFinisher(DragonActionData action) => action != null && action == finisher;
 
-        public string BossName => Boss == null ? "" : rules != null ? string.Format(rules.NameFormat, Boss.DisplayName) : Boss.DisplayName;
+        /// <summary>지금 언어의 보스 이름 ("숲의 주인 – 화염 드래곤")</summary>
+        public string BossName => Boss == null ? "" : rules != null ? SafeFormat(rules.LocalizedNameFormat, Boss.LocalizedName) : Boss.LocalizedName;
+
+        static string SafeFormat(string format, string name)
+        {
+            try { return string.Format(format, name); }
+            catch (System.FormatException) { return name; }
+        }
 
         void OnEnable()
         {
             if (dragonHealth != null) dragonHealth.Changed += HandleHealth;
             if (phaseController != null) phaseController.PhaseChanged += HandlePhase;
             if (duelSession != null) duelSession.EncounterStarted += HandleEncounterStarted;
+            Loc.Changed += HandleLanguageChanged;
         }
 
         void OnDisable()
@@ -62,6 +75,13 @@ namespace Dramon
             if (dragonHealth != null) dragonHealth.Changed -= HandleHealth;
             if (phaseController != null) phaseController.PhaseChanged -= HandlePhase;
             if (duelSession != null) duelSession.EncounterStarted -= HandleEncounterStarted;
+            Loc.Changed -= HandleLanguageChanged;
+        }
+
+        // 언어를 바꾸면 떠 있는 보스 이름 띠를 다시 쓴다
+        void HandleLanguageChanged()
+        {
+            if (IsActive && nameBand != null && nameBand.IsShown) nameBand.Show(BossName);
         }
 
         /// <summary>판 시작: 보스를 정하고 일반 결투에서 뺀다 (보스가 없는 모드면 아무것도 빼지 않음)</summary>
@@ -152,8 +172,8 @@ namespace Dramon
                 intent.AddExtraAction(finisher);
                 intent.JumpTo(finisher);
             }
-            if (log != null && rules != null) log.Show(string.Format(rules.EnrageMessage, BossName));
-            if (floating != null) floating.OnDragon(enrageFloatText, FloatingNumberUI.Kind.Damage);
+            if (log != null && rules != null) log.Show(SafeFormat(rules.LocalizedEnrageMessage, BossName));
+            if (floating != null) floating.OnDragon(L("enrage", enrageFloatText), FloatingNumberUI.Kind.Damage);
             if (battler != null) battler.ShowAttack();
             if (aura != null) aura.Show(true);
             if (enrageEffect != null) enrageEffect.Play();
@@ -172,7 +192,19 @@ namespace Dramon
             if (baseAction == null) return null;
             int value = Mathf.RoundToInt(baseAction.Value * rules.FinisherDamageMultiplier);
             int status = Mathf.RoundToInt(baseAction.StatusAmount * rules.FinisherStatusMultiplier);
-            return DragonActionData.CreateRuntime(rules.FinisherName, DragonActionType.Breath, value, 1, baseAction.Status, status, baseAction.BlockIgnoreRatio);
+            return DragonActionData.CreateRuntime(rules.FinisherName, DragonActionType.Breath, value, 1, baseAction.Status, status, baseAction.BlockIgnoreRatio,
+                nameLocKey: rules.FinisherLocKey);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "battle.float";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("enrage"), enrageFloatText));
         }
     }
 }

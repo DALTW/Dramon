@@ -37,7 +37,7 @@ namespace Dramon
         {
             if (card == null) return "";
             var effects = card.Effects;
-            string text = ApplyConditions(card.Description ?? "", card, finalValues, finalBonuses, compare, upColor);
+            string text = ApplyConditions(card.LocalizedDescription ?? "", card, finalValues, finalBonuses, compare, upColor);
             return Token.Replace(text, m =>
             {
                 int i = int.Parse(m.Groups[1].Value);

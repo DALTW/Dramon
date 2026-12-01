@@ -30,11 +30,20 @@ namespace Dramon
         void OnEnable()
         {
             if (stageProgress != null) stageProgress.StageStarted += HandleStageStarted;
+            Loc.Changed += HandleLanguageChanged;
         }
 
         void OnDisable()
         {
             if (stageProgress != null) stageProgress.StageStarted -= HandleStageStarted;
+            Loc.Changed -= HandleLanguageChanged;
+        }
+
+        // 힌트가 떠 있는 동안 언어를 바꾸면 그 언어로 다시 쓴다
+        void HandleLanguageChanged()
+        {
+            if (window != null && window.activeSelf && label != null && bossFight != null && bossFight.Boss != null)
+                label.text = bossFight.Boss.LocalizedBossHint;
         }
 
         void HandleStageStarted()
@@ -46,7 +55,7 @@ namespace Dramon
             if (mode == null || !mode.UseBoss) return;
             int s = stageProgress.Stage;
             if (s < bossFight.Rules.HintFromStage || s > mode.LastStage) return;
-            if (label != null) label.text = bossFight.Boss.BossHint;
+            if (label != null) label.text = bossFight.Boss.LocalizedBossHint;
             if (isActiveAndEnabled) StartCoroutine(Run());
         }
 

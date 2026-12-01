@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,8 +6,12 @@ using UnityEngine.UI;
 namespace Dramon
 {
     /// <summary>빈칸에 레몬을 놓았을 때 잠깐 보여 주는 알림 ("빈칸이었다! 골드 −N, 레몬 표시 보상 −5%"). 레몬 표시가 끝나면 숨겨요.</summary>
-    public class MarkingPenaltyToastUI : MonoBehaviour
+    public class MarkingPenaltyToastUI : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 marking.penalty. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("빈칸 레몬 벌칙 (벌칙을 받으면 알림)")]
         [SerializeField] WrongLemonPenalty penalty;
@@ -52,7 +57,7 @@ namespace Dramon
 
         void Show(int goldLost, int percentNow, int percentTotal)
         {
-            if (label != null) label.text = string.Format(goldLost > 0 ? format : noGoldFormat, goldLost, percentNow, percentTotal);
+            if (label != null) label.text = goldLost > 0 ? F("format", format, goldLost, percentNow, percentTotal) : F("noGold", noGoldFormat, goldLost, percentNow, percentTotal);
             if (routine != null) StopCoroutine(routine);
             if (window != null) window.SetActive(true);
             if (group != null) group.alpha = 1f;
@@ -85,6 +90,18 @@ namespace Dramon
         void HandlePhaseChanged(GamePhase phase)
         {
             if (phase != GamePhase.LemonMarking) Hide();
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "marking.penalty";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("format"), format));
+            into.Add(new LocEntry(K("noGold"), noGoldFormat));
         }
     }
 }

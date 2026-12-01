@@ -18,14 +18,22 @@ namespace Dramon
         [Tooltip("개수 표시 형식. {0} 자리에 개수가 들어가요")]
         [SerializeField] string countFormat = "x{0}";
 
+        MaterialData shownMaterial;
+        int shownCount;
+
+        /// <summary>지금 언어로 이름을 다시 쓴다 (언어를 바꿨을 때)</summary>
+        public void RefreshText() => Set(shownMaterial, shownCount);
+
         public void Set(MaterialData material, int count)
         {
+            shownMaterial = material;
+            shownCount = count;
             if (icon != null)
             {
                 icon.sprite = material != null ? material.Icon : null;
                 icon.enabled = icon.sprite != null;
             }
-            if (nameLabel != null) nameLabel.text = material != null ? material.DisplayName : "";
+            if (nameLabel != null) nameLabel.text = material != null ? material.LocalizedName : "";
             if (countLabel != null) countLabel.text = string.Format(countFormat, count);
         }
     }

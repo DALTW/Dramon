@@ -1,10 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Dramon
 {
     /// <summary>상태 효과가 걸리고·줄고·풀릴 때 결투 기록에 남긴다 ("드래곤 산미 +3 (지금 5)", "내 공포 2 → 1", "내 감전 풀림")</summary>
-    public class BattleStatusLogger : MonoBehaviour
+    public class BattleStatusLogger : MonoBehaviour, ILocalizedSource
     {
+        [Header("번역")]
+        [Tooltip("번역 표(CSV)에서 찾을 키 앞부분. 비워 두면 log.status. 아래 문구 칸은 원문(한국어)이고, 화면에는 번역 표의 글자가 나와요")]
+        [SerializeField] string locKey = "";
+
         [Header("연결")]
         [Tooltip("남길 결투 기록")]
         [SerializeField] BattleLog log;
@@ -37,18 +42,32 @@ namespace Dramon
             if (dragonStatus != null) dragonStatus.ValueChanged -= HandleDragon;
         }
 
-        void HandlePlayer(StatusType type, int before, int after) => Write(playerLabel, type, before, after);
-        void HandleDragon(StatusType type, int before, int after) => Write(dragonLabel, type, before, after);
+        void HandlePlayer(StatusType type, int before, int after) => Write(L("player", playerLabel), type, before, after);
+        void HandleDragon(StatusType type, int before, int after) => Write(L("dragon", dragonLabel), type, before, after);
 
         void Write(string who, StatusType type, int before, int after)
         {
             if (log == null || before == after) return;
-            string name = StatusNames.Korean(type);
+            string name = StatusNames.Localized(type);
             string text;
-            if (after > before) text = string.Format(addedFormat, who, name, after - before, after);
-            else if (after <= 0) text = string.Format(clearedFormat, who, name);
+            if (after > before) text = F("added", addedFormat, who, name, after - before, after);
+            else if (after <= 0) text = F("cleared", clearedFormat, who, name);
             else text = string.Format(reducedFormat, who, name, before, after);
             log.Add(text, BattleLogCategory.StatusHeal);
+        }
+
+        // ── 번역 ──
+        const string LocDefault = "log.status";
+        string K(string suffix) => Loc.Key(locKey, LocDefault, suffix);
+        string L(string suffix, string original) => Loc.GetOr(K(suffix), original);
+        string F(string suffix, string original, params object[] args) => Loc.FormatOr(K(suffix), original, args);
+
+        public void CollectLocEntries(List<LocEntry> into)
+        {
+            into.Add(new LocEntry(K("player"), playerLabel));
+            into.Add(new LocEntry(K("dragon"), dragonLabel));
+            into.Add(new LocEntry(K("added"), addedFormat));
+            into.Add(new LocEntry(K("cleared"), clearedFormat));
         }
     }
 }

@@ -96,7 +96,7 @@ namespace Dramon
             }
             if (nameLabel != null)
             {
-                nameLabel.text = upgraded ? string.Format(levelNameFormat, data.DisplayName, level) : data.DisplayName;
+                nameLabel.text = upgraded ? string.Format(levelNameFormat, data.LocalizedName, level) : data.LocalizedName;
                 nameLabel.color = upgraded ? upgradedNameColor : baseNameColor;
             }
             if (descriptionLabel != null)
